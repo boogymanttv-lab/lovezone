@@ -39,6 +39,15 @@ export function Badge({ children, tone = "gray" }: { children: React.ReactNode; 
   return <span className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium ${tones[tone]}`}>{children}</span>;
 }
 
+export function StatusPill({ ok, on = "Работи", off = "Не работи" }: { ok: boolean; on?: string; off?: string }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold ${ok ? "bg-[#DDF1DF] text-[#1E6B2B]" : "bg-[#FBE0E0] text-[#A11A1A]"}`}>
+      <span aria-hidden className={`h-2 w-2 rounded-full ${ok ? "bg-[#2FA24A]" : "bg-[#D93636]"}`} />
+      {ok ? on : off}
+    </span>
+  );
+}
+
 export const statusTone = (s: string): keyof typeof tones =>
   ({ new: "wine", confirmed: "gold", processing: "gold", shipped: "ink", delivered: "green", cancelled: "red", returned: "red", refunded: "gray",
      pending: "gold", paid: "green", failed: "red", cash_on_delivery: "gray", collected: "green", partially_refunded: "gold" } as Record<string, keyof typeof tones>)[s] ?? "gray";

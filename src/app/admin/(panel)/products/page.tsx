@@ -115,7 +115,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
                   <p className="text-xs text-ink-mute">JPG/PNG/WebP/AVIF до 6 MB, видео до 25 MB. Сайтът ги сервира автоматично като AVIF/WebP.</p>
                 </form>
               ) : (
-                <p className="text-sm text-ink-soft">Качването изисква Supabase Storage (bucket „media“). Дотогава сложете файловете в папка public/images и ги въведете като /images/име.jpg.</p>
+                <p className="text-sm text-ink-soft">Качването на снимки още не е включено. Дотогава въведете адрес на готова снимка.</p>
               )}
             </Card>
           )}

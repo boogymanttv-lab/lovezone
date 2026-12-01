@@ -8,7 +8,7 @@ import { ADS_ID, ADS_PURCHASE_LABEL, GA4_ID } from "@/lib/analytics/config";
 import { ga4Configured } from "@/lib/analytics/ga4";
 import { uploadsConfigured } from "@/lib/admin/upload";
 import { siteUrl } from "@/lib/seo/site-url";
-import { Badge, Btn, Card, Flash, PageHead, Table, fmtDate, td } from "@/components/admin/ui";
+import { Badge, Btn, StatusPill, Card, Flash, PageHead, Table, fmtDate, td } from "@/components/admin/ui";
 import { pollAction, resolveAction, retryAction, syncAction } from "./actions";
 
 export default async function IntegrationsPage({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
@@ -20,43 +20,75 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
   const hooks = await db`select * from webhook_events order by received_at desc limit 25`;
   const emails = await db`select * from email_log order by created_at desc limit 25`;
   const off = (c: string) => offices.find((o) => o.carrier === c);
-  const rows: [string, boolean, string][] = [
-    ["База данни (DATABASE_URL)", true, "Supabase Postgres"],
-    ["APP_SECRET", (process.env.APP_SECRET ?? "").length >= 32, "Подписване на токени за поръчки"],
-    ["Плащане с карта", Boolean(cardProvider()), `PAYMENT_PROVIDER=${process.env.PAYMENT_PROVIDER || "stripe"}, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET`],
-    ["Имейли (Resend)", emailConfigured(), "RESEND_API_KEY, EMAIL_FROM"],
-    ["Известия към админ", Boolean(process.env.ADMIN_NOTIFICATION_EMAIL), "ADMIN_NOTIFICATION_EMAIL"],
-    ["Еконт API", couriers.econt.configured(), "ECONT_USERNAME, ECONT_PASSWORD (ECONT_API_BASE_URL за demo)"],
-    ["Спиди API", couriers.speedy.configured(), "SPEEDY_USERNAME, SPEEDY_PASSWORD, SPEEDY_SERVICE_ID"],
-    ["Качване на медия", uploadsConfigured(), "NEXT_PUBLIC_SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY + bucket „media“"],
-    ["Google Analytics 4 (директно, без GTM)", Boolean(GA4_ID), "NEXT_PUBLIC_GA4_ID (G-…)"],
-    ["Google Ads — конверсия „Покупка“ + Enhanced Conversions", Boolean(ADS_ID && ADS_PURCHASE_LABEL), "NEXT_PUBLIC_GOOGLE_ADS_ID (AW-…), NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL"],
-    ["GA4 резервен сървърен запис на покупки", ga4Configured() && Boolean(process.env.CRON_SECRET), "GA4_API_SECRET + CRON_SECRET (дневен cron)"],
-    ["Потвърждение на сайта: Google Search Console", Boolean(process.env.GOOGLE_SITE_VERIFICATION), "GOOGLE_SITE_VERIFICATION"],
-    ["Потвърждение на сайта: Bing Webmaster", Boolean(process.env.BING_SITE_VERIFICATION), "BING_SITE_VERIFICATION"],
-    ["Потвърждение на домейна: Meta Business", Boolean(process.env.META_DOMAIN_VERIFICATION), "META_DOMAIN_VERIFICATION"],
-    ["Meta Pixel + CAPI", capiConfigured(), "NEXT_PUBLIC_META_PIXEL_ID, META_CAPI_ACCESS_TOKEN"],
-    ["Cron (статуси от куриери)", Boolean(process.env.CRON_SECRET), "CRON_SECRET (Vercel Cron)"],
+  const groups: { title: string; items: [string, boolean][] }[] = [
+    {
+      title: "Основни",
+      items: [
+        ["База данни", true],
+        ["Сигурност на поръчките", (process.env.APP_SECRET ?? "").length >= 32],
+        ["Качване на снимки", uploadsConfigured()],
+      ],
+    },
+    {
+      title: "Плащане и доставка",
+      items: [
+        ["Плащане с карта", Boolean(cardProvider())],
+        ["Еконт", couriers.econt.configured()],
+        ["Спиди", couriers.speedy.configured()],
+        ["Автоматични статуси на пратки", Boolean(process.env.CRON_SECRET)],
+      ],
+    },
+    {
+      title: "Имейли",
+      items: [
+        ["Изпращане на имейли", emailConfigured()],
+        ["Известия към вас", Boolean(process.env.ADMIN_NOTIFICATION_EMAIL)],
+      ],
+    },
+    {
+      title: "Реклама и статистика",
+      items: [
+        ["Google Analytics", Boolean(GA4_ID)],
+        ["Google Ads", Boolean(ADS_ID && ADS_PURCHASE_LABEL)],
+        ["Резервно отчитане на покупки", ga4Configured() && Boolean(process.env.CRON_SECRET)],
+        ["Meta (Facebook / Instagram)", capiConfigured()],
+      ],
+    },
+    {
+      title: "Потвърждение на сайта",
+      items: [
+        ["Google Search Console", Boolean(process.env.GOOGLE_SITE_VERIFICATION)],
+        ["Bing", Boolean(process.env.BING_SITE_VERIFICATION)],
+        ["Meta Business", Boolean(process.env.META_DOMAIN_VERIFICATION)],
+      ],
+    },
   ];
+  const all = groups.flatMap((g) => g.items);
+  const working = all.filter(([, ok]) => ok).length;
   return (
     <>
-      <PageHead title="Интеграции" sub="Ключовете се задават като променливи на средата (Vercel → Settings → Environment Variables), никога в кода." />
+      <PageHead title="Интеграции" sub={`Работят ${working} от ${all.length}. Червените връзки се настройват от този, който поддържа сайта.`} />
       <Flash ok={sp.ok} err={sp.err} />
+      <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        {groups.map((g) => (
+          <section key={g.title} className="rounded-soft border border-cream-line bg-white p-4">
+            <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">{g.title}</h2>
+            <ul className="space-y-2">
+              {g.items.map(([k, ok]) => (
+                <li key={k} className="flex items-center justify-between gap-3 text-sm">
+                  <span>{k}</span>
+                  <StatusPill ok={ok} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
       <div className="grid gap-6 xl:grid-cols-2">
-        <Card title="Състояние">
-          <ul className="divide-y divide-cream-line text-sm">
-            {rows.map(([k, ok, hint]) => (
-              <li key={k} className="flex items-start justify-between gap-3 py-2">
-                <span>{k}<span className="block text-xs text-ink-mute">{hint}</span></span>
-                <Badge tone={ok ? "green" : "gray"}>{ok ? "Активно" : "Не е настроено"}</Badge>
-              </li>
-            ))}
-          </ul>
-        </Card>
-        <Card title="Google Merchant Center (безплатни показвания в Google Покупки)">
-          <p className="text-sm text-ink-soft">Адрес на продуктовия feed — поставете го в Merchant Center → Products → Feeds → Scheduled fetch:</p>
+        <Card title="Google Покупки (безплатни показвания)">
+          <p className="text-sm text-ink-soft">Адрес на продуктовия feed — добавете го в Google Merchant Center като планирано изтегляне:</p>
           <p className="mt-2 break-all rounded-soft bg-cream p-3 font-mono text-xs">{siteUrl()}/feeds/google-merchant.xml</p>
-          <p className="mt-3 text-xs text-ink-mute">Feed-ът работи само в режим „На живо“ и при потвърдени текстове и съдържа основния (първия) пакет — цената му трябва да е същата като на главната страница. Продукти за лица над 18 г. са с ограничения в политиките на Google — възможно е да бъде отказан. Ако е така, сайтът продължава да работи нормално с реклами в Search.</p>
+          <p className="mt-3 text-xs text-ink-mute">Работи само когато сайтът е „На живо“ и текстовете са потвърдени. Продукти за лица над 18 г. имат ограничения в политиките на Google и е възможен отказ — сайтът продължава да работи нормално.</p>
         </Card>
         <Card title="Куриери">
           {(["econt", "speedy"] as const).map((c) => (
@@ -69,10 +101,10 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
             </form>
           ))}
           <form action={pollAction} className="flex items-center justify-between gap-3 text-sm">
-            <span>Проверка за доставени пратки (автоматично веднъж дневно чрез Cron)</span>
+            <span>Проверка за доставени пратки (автоматично веднъж дневно)</span>
             <Btn variant="ghost">Провери сега</Btn>
           </form>
-          <p className="mt-4 text-xs text-ink-mute">Ръчна процедура при проблем с API: създайте товарителницата в системата на куриера и я въведете в поръчката („Ръчно въведен номер“).</p>
+          <p className="mt-4 text-xs text-ink-mute">При проблем създайте товарителницата в сайта на куриера и въведете номера ѝ в поръчката.</p>
         </Card>
       </div>
 
@@ -96,7 +128,7 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
 
       <div className="mt-10 grid gap-6 xl:grid-cols-2">
         <div>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-ink-soft">Webhook събития</h2>
+          <h2 className="mb-3 text-sm font-semibold uppercase tracking-[0.12em] text-ink-soft">Известия от плащания и куриери</h2>
           <Table head={["Кога", "Тип", "Статус", "Опити"]} empty={!hooks.length}>
             {hooks.map((h) => (
               <tr key={h.id as number}>

@@ -8,7 +8,7 @@ export default async function AuditPage() {
   const short = (v: unknown) => (v ? JSON.stringify(v).slice(0, 220) : "—");
   return (
     <>
-      <PageHead title="Одит" sub="Последните 300 административни действия" />
+      <PageHead title="История" sub="Последните 300 административни действия" />
       <Table head={["Кога", "Кой", "Действие", "Обект", "Преди", "След"]} empty={!rows.length}>
         {rows.map((r) => (
           <tr key={r.id as number}>

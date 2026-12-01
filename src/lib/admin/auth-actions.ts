@@ -17,7 +17,7 @@ export async function setupOwner(f: FormData) {
   const [{ n }] = await db`select count(*)::int as n from admin_users`;
   if (n > 0) fail("Собственикът вече е създаден");
   const token = process.env.ADMIN_SETUP_TOKEN;
-  if (!token || !safeEqual(str(f, "setupToken"), token)) fail("Невалиден ключ за настройка (ADMIN_SETUP_TOKEN)", "setup");
+  if (!token || !safeEqual(str(f, "setupToken"), token)) fail("Невалиден ключ за настройка", "setup");
   const email = str(f, "email").toLowerCase();
   const pw = str(f, "password");
   if (!/^\S+@\S+\.\S+$/.test(email)) fail("Невалиден имейл", "setup");

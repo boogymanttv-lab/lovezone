@@ -64,7 +64,7 @@ export default async function EditPost({ params, searchParams }: { params: Promi
               <label className="block sm:col-span-2">
                 <span className="mb-1 block text-xs font-medium text-ink-soft">Или качете файл (JPG, PNG, WebP до 6 MB)</span>
                 <input type="file" name="cover" accept="image/jpeg,image/png,image/webp" disabled={!uploadsConfigured()} className="text-sm" />
-                {!uploadsConfigured() && <span className="mt-1 block text-[11px] text-ink-mute">Качването изисква Supabase Storage (NEXT_PUBLIC_SUPABASE_URL и SUPABASE_SERVICE_ROLE_KEY). Дотогава поставете готов адрес.</span>}
+                {!uploadsConfigured() && <span className="mt-1 block text-[11px] text-ink-mute">Качването на снимки още не е включено. Дотогава поставете адрес на готова снимка.</span>}
               </label>
             </div>
           </Card>

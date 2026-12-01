@@ -125,7 +125,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                   <form action={waybillAction}>
                     <input type="hidden" name="id" value={o.id} />
                     <Btn className="w-full" disabled={!adapter.configured()}>Създай товарителница през {adapter.name}</Btn>
-                    {!adapter.configured() && <p className="mt-1 text-xs text-ink-mute">API на {adapter.name} не е настроен — използвайте ръчно въвеждане.</p>}
+                    {!adapter.configured() && <p className="mt-1 text-xs text-ink-mute">Връзката с {adapter.name} не работи — въведете номера ръчно.</p>}
                   </form>
                   <form action={manualWaybillAction} className="space-y-2 border-t border-cream-line pt-4">
                     <input type="hidden" name="id" value={o.id} />
@@ -160,7 +160,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
                   <Input label={`Сума за възстановяване (до ${formatMoney(remaining)})`} name="amount" defaultValue={(remaining / 100).toFixed(2).replace(".", ",")} required />
                   <Input label="Причина" name="reason" required />
                   <Select label="Начин" name="method">
-                    {o.payment.provider !== "cod" && <option value="api">През платежния оператор (API)</option>}
+                    {o.payment.provider !== "cod" && <option value="api">Автоматично през плащането</option>}
                     <option value="manual">Ръчно (банков превод) — само записване</option>
                   </Select>
                   <Btn variant="danger" className="w-full">Възстанови сума</Btn>
@@ -170,7 +170,7 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
               {refunds.length > 0 && (
                 <ul className="mt-4 space-y-1 border-t border-cream-line pt-3 text-xs">
                   {refunds.map((r) => (
-                    <li key={r.id as string}>{fmtDate(r.created_at as string)} — {formatMoney(r.amount_minor as number)} ({r.method === "api" ? "API" : "ръчно"}, {r.status as string}): {r.reason as string}</li>
+                    <li key={r.id as string}>{fmtDate(r.created_at as string)} — {formatMoney(r.amount_minor as number)} ({r.method === "api" ? "автоматично" : "ръчно"}, {r.status as string}): {r.reason as string}</li>
                   ))}
                 </ul>
               )}

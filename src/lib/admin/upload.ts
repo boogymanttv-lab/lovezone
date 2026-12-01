@@ -7,7 +7,7 @@ export const uploadsConfigured = () => Boolean(process.env.NEXT_PUBLIC_SUPABASE_
 const ALLOWED: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif", "video/mp4": "mp4", "video/webm": "webm" };
 const MAX = { image: 6 * 1024 * 1024, video: 25 * 1024 * 1024 };
 
-// Качва медия в Supabase Storage (публичен bucket „media“) и връща публичния адрес
+// Качва медия в хранилището и връща публичния адрес
 export async function uploadMedia(file: File): Promise<string> {
   if (!uploadsConfigured()) throw new Error("Качването не е настроено (NEXT_PUBLIC_SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY)");
   const ext = ALLOWED[file.type];
@@ -27,6 +27,6 @@ export async function uploadMedia(file: File): Promise<string> {
   const sb = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
   const path = `${new Date().toISOString().slice(0, 7)}/${randomToken(9)}.${ext}`;
   const { error } = await sb.storage.from("media").upload(path, await file.arrayBuffer(), { contentType: file.type, cacheControl: "31536000", upsert: false });
-  if (error) throw new Error(`Supabase Storage: ${error.message}`);
+  if (error) throw new Error(`Качване: ${error.message}`);
   return sb.storage.from("media").getPublicUrl(path).data.publicUrl;
 }

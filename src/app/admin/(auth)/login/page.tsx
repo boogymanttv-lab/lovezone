@@ -16,9 +16,9 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
     return (
       <Shell title="Първоначална настройка">
         <Flash err={sp.err} />
-        <p className="mb-5 text-sm text-ink-soft">Създайте акаунт на собственика. Нужен е ключът ADMIN_SETUP_TOKEN от настройките на средата.</p>
+        <p className="mb-5 text-sm text-ink-soft">Създайте акаунт на собственика. Нужен е ключът за първоначална настройка.</p>
         <form action={setupOwner} className="space-y-4">
-          <Input label="Ключ за настройка (ADMIN_SETUP_TOKEN)" name="setupToken" type="password" required autoComplete="off" />
+          <Input label="Ключ за първоначална настройка" name="setupToken" type="password" required autoComplete="off" />
           <Input label="Име" name="name" required />
           <Input label="Имейл" name="email" type="email" required autoComplete="username" />
           <Input label="Парола (поне 12 символа, букви и цифри)" name="password" type="password" required minLength={12} autoComplete="new-password" />
