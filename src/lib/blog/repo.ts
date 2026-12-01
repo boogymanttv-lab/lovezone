@@ -1,5 +1,5 @@
 import "server-only";
-import { hasDb, sql } from "@/lib/db/client";
+import { hasDb, sql, withTimeout } from "@/lib/db/client";
 
 export type Post = {
   id: string;
@@ -37,10 +37,10 @@ const map = (r: Record<string, unknown>): Post => ({
 export async function listPublished(limit = 100, excludeSlug?: string): Promise<Post[]> {
   if (!hasDb()) return [];
   try {
-    const rows = await sql()`
+    const rows = await withTimeout(sql()`
       select * from blog_posts
       where status = 'published' and published_at <= now() and slug <> ${excludeSlug ?? ""}
-      order by published_at desc limit ${limit}`;
+      order by published_at desc limit ${limit}`);
     return rows.map(map);
   } catch {
     return [];
@@ -50,7 +50,7 @@ export async function listPublished(limit = 100, excludeSlug?: string): Promise<
 export async function getPublished(slug: string): Promise<Post | null> {
   if (!hasDb()) return null;
   try {
-    const [r] = await sql()`select * from blog_posts where slug = ${slug} and status = 'published' and published_at <= now()`;
+    const [r] = await withTimeout(sql()`select * from blog_posts where slug = ${slug} and status = 'published' and published_at <= now()`);
     return r ? map(r) : null;
   } catch {
     return null;

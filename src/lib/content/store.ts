@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { defaultContent, defaultOffers, defaultProduct, defaultSettings } from "@/data/defaults";
 import type { ClientStore, Content, Offer, Product, PublicReview, Settings, StoreData } from "@/lib/types";
-import { hasDb, sql } from "@/lib/db/client";
+import { hasDb, sql, withTimeout } from "@/lib/db/client";
 
 type Row = Record<string, unknown>;
 
@@ -82,6 +82,15 @@ const fallback = (): StoreData => ({
 export const getStore = cache(async (): Promise<StoreData> => {
   if (!hasDb()) return fallback();
   try {
+    return await withTimeout(readStore());
+  } catch (e) {
+    console.error("[store] грешка при четене от базата, използвам стойности по подразбиране:", (e as Error).message);
+    return fallback();
+  }
+});
+
+async function readStore(): Promise<StoreData> {
+  {
     const db = sql();
     const [p] = await db`select * from products where active order by created_at limit 1`;
     if (!p) return fallback();
@@ -113,11 +122,8 @@ export const getStore = cache(async (): Promise<StoreData> => {
       ),
       fromDatabase: true,
     };
-  } catch (e) {
-    console.error("[store] грешка при четене от базата, използвам стойности по подразбиране:", (e as Error).message);
-    return fallback();
   }
-});
+}
 
 export function toClientStore(s: StoreData): ClientStore {
   const minUnits = Math.min(...s.offers.map((o) => o.units), 1);

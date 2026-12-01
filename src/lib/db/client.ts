@@ -26,6 +26,24 @@ export function sql(): Sql {
   return g.__lzSql!;
 }
 
+// Твърд лимит за заявки към базата: ако връзката увисне, сайтът показва резервните данни, а не чака минути
+export const DB_TIMEOUT_MS = process.env.NEXT_PHASE === "phase-production-build" ? 6000 : 8000;
+export function withTimeout<T>(p: PromiseLike<T>, ms = DB_TIMEOUT_MS): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error("Базата не отговори навреме")), ms);
+    p.then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(t);
+        reject(e);
+      },
+    );
+  });
+}
+
 export class DbUnavailable extends Error {
   constructor() {
     super("DATABASE_URL не е настроен");
