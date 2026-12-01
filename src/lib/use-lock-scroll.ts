@@ -1,14 +1,21 @@
 "use client";
 import { useEffect } from "react";
 
+// Общ брояч: скролът се връща винаги, дори при смяна на страница докато панелът е отворен
+let locks = 0;
+export function lockBodyScroll() {
+  locks++;
+  document.body.style.overflow = "hidden";
+  return () => {
+    locks = Math.max(0, locks - 1);
+    if (locks === 0) document.body.style.removeProperty("overflow");
+  };
+}
+
 export function useLockScroll(locked: boolean) {
   useEffect(() => {
     if (!locked) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = prev;
-    };
+    return lockBodyScroll();
   }, [locked]);
 }
 

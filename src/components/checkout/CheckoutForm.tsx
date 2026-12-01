@@ -45,6 +45,10 @@ function CheckoutInner() {
   const [summaryOpen, setSummaryOpen] = useState(false);
   const cancelToken = params.get("otkaz");
 
+  // Страницата за поръчка винаги се скролира, дори ако панелът за количката е оставил заключване
+  useEffect(() => {
+    document.body.style.removeProperty("overflow");
+  }, []);
   useEffect(() => {
     idem.current = sessionStorage.getItem("lz-idem") || crypto.randomUUID();
     sessionStorage.setItem("lz-idem", idem.current);
