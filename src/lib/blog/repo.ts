@@ -1,5 +1,6 @@
 import "server-only";
 import { hasDb, sql, withTimeout } from "@/lib/db/client";
+import { cached } from "@/lib/db/cache";
 
 export type Post = {
   id: string;
@@ -34,14 +35,30 @@ const map = (r: Record<string, unknown>): Post => ({
 });
 
 // Публично се виждат само публикувани статии с дата, която вече е настъпила (позволява планиране)
+// Вътрешните функции хвърлят при грешка (за да не се кешира празен резултат), външните връщат празно
+const readList = cached(
+  async (limit: number, excludeSlug: string): Promise<Post[]> => {
+    const rows = await withTimeout(sql()`
+      select * from blog_posts
+      where status = 'published' and published_at <= now() and slug <> ${excludeSlug}
+      order by published_at desc limit ${limit}`);
+    return rows.map(map);
+  },
+  "blog-list-v1",
+);
+
+const readOne = cached(
+  async (slug: string): Promise<Post | null> => {
+    const [r] = await withTimeout(sql()`select * from blog_posts where slug = ${slug} and status = 'published' and published_at <= now()`);
+    return r ? map(r) : null;
+  },
+  "blog-post-v1",
+);
+
 export async function listPublished(limit = 100, excludeSlug?: string): Promise<Post[]> {
   if (!hasDb()) return [];
   try {
-    const rows = await withTimeout(sql()`
-      select * from blog_posts
-      where status = 'published' and published_at <= now() and slug <> ${excludeSlug ?? ""}
-      order by published_at desc limit ${limit}`);
-    return rows.map(map);
+    return await readList(limit, excludeSlug ?? "");
   } catch {
     return [];
   }
@@ -50,8 +67,7 @@ export async function listPublished(limit = 100, excludeSlug?: string): Promise<
 export async function getPublished(slug: string): Promise<Post | null> {
   if (!hasDb()) return null;
   try {
-    const [r] = await withTimeout(sql()`select * from blog_posts where slug = ${slug} and status = 'published' and published_at <= now()`);
-    return r ? map(r) : null;
+    return await readOne(slug);
   } catch {
     return null;
   }

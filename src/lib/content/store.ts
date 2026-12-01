@@ -3,6 +3,7 @@ import { cache } from "react";
 import { defaultContent, defaultOffers, defaultProduct, defaultSettings } from "@/data/defaults";
 import type { ClientStore, Content, Offer, Product, PublicReview, Settings, StoreData } from "@/lib/types";
 import { hasDb, sql, withTimeout } from "@/lib/db/client";
+import { cached } from "@/lib/db/cache";
 
 type Row = Record<string, unknown>;
 
@@ -82,12 +83,14 @@ const fallback = (): StoreData => ({
 export const getStore = cache(async (): Promise<StoreData> => {
   if (!hasDb()) return fallback();
   try {
-    return await withTimeout(readStore());
+    return await withTimeout(readStoreCached());
   } catch (e) {
     console.error("[store] грешка при четене от базата, използвам стойности по подразбиране:", (e as Error).message);
     return fallback();
   }
 });
+
+const readStoreCached = cached(() => readStore(), "store-v1");
 
 async function readStore(): Promise<StoreData> {
   {
