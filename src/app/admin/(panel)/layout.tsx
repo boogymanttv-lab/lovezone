@@ -47,7 +47,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     .map((g) => ({ title: g.title, items: g.items.filter((n) => can(u.role, n.perm)).map(({ href, label }) => ({ href, label })) }))
     .filter((g) => g.items.length);
   return (
-    <div className="md:grid md:min-h-screen md:grid-cols-[232px_1fr]">
+    <div className="md:grid md:min-h-screen md:grid-cols-[272px_minmax(0,1fr)]">
       <aside className="border-b border-cream-line bg-cream-deep md:sticky md:top-0 md:h-screen md:overflow-y-auto md:border-b-0 md:border-r">
         <div className="flex items-center justify-between px-5 py-5 md:block">
           <Link href="/admin" className="font-serif text-2xl"><span className="text-wine">Love</span><i>Zone</i> <span className="align-middle text-[10px] uppercase tracking-[0.2em] text-ink-mute">admin</span></Link>

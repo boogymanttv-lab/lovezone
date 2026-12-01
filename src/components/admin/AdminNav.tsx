@@ -47,9 +47,9 @@ export function AdminNav({ groups }: { groups: NavGroup[] }) {
     const active = isActive(i.href);
     return (
       <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined}
-        className={`flex items-center gap-3 whitespace-nowrap rounded-soft px-3 py-2.5 text-sm transition-colors ${active ? "bg-wine font-medium text-cream" : "text-ink-soft hover:bg-cream-deep hover:text-ink"}`}>
+        className={`flex min-w-0 items-center gap-2.5 rounded-soft px-3 py-2.5 text-[13px] leading-tight max-md:whitespace-nowrap transition-colors ${active ? "bg-wine font-medium text-cream" : "text-ink-soft hover:bg-cream-deep hover:text-ink"}`}>
         <Icon href={i.href} />
-        {i.label}
+        <span className="min-w-0 break-words">{i.label}</span>
       </Link>
     );
   };
@@ -63,7 +63,7 @@ export function AdminNav({ groups }: { groups: NavGroup[] }) {
         ])}
       </div>
       {/* Компютър: карта за всяка група */}
-      <div className="hidden space-y-3 px-3 pb-4 md:block">
+      <div className="hidden space-y-3 px-3 pb-4 md:block [&_section]:min-w-0">
         {groups.map((g, gi) => (
           <section key={gi} className="rounded-soft border border-cream-line bg-white p-1.5 shadow-[0_1px_0_rgba(0,0,0,.02)]">
             {g.title && <h2 className="px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-mute">{g.title}</h2>}
