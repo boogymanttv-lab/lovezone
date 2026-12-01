@@ -23,7 +23,7 @@ export function EditorialBenefits({ benefits }: { benefits: Content["benefits"] 
                 <Image src={b.image} alt={b.alt} fill sizes="(min-width: 1320px) 760px, 58vw" className="object-cover" />
               </div>
               <div className={`col-span-4 ${flip ? "order-1 col-start-1" : "col-start-9"}`}>
-                <span className="font-serif text-6xl italic text-gold">0{i + 1}</span>
+                <span className="font-serif text-6xl italic text-gold-dark">0{i + 1}</span>
                 <p className="eyebrow mt-6">{b.eyebrow}</p>
                 <h3 className="mt-3 text-display-m">{b.title}</h3>
                 <div className="rule mt-6" />

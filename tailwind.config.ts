@@ -7,18 +7,18 @@ const config: Config = {
     extend: {
       colors: {
         cream: { DEFAULT: "#FAF8F5", deep: "#F3EEE7", line: "#E8E0D4" },
-        ink: { DEFAULT: "#1A1817", soft: "#4A4542", mute: "#7C756F" },
+        ink: { DEFAULT: "#1A1817", soft: "#4A4542", mute: "#6A635D" },
         wine: { DEFAULT: "#7A1C32", dark: "#5E1426", light: "#F4E7EA" },
-        gold: { DEFAULT: "#C5A065", soft: "#E6D5B5" },
+        gold: { DEFAULT: "#C5A065", dark: "#8A6A2B", soft: "#E6D5B5" },
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
       },
       fontSize: {
-        "display-xl": ["clamp(2.6rem, 5.2vw, 4.6rem)", { lineHeight: "1.02", letterSpacing: "-0.015em" }],
-        "display-l": ["clamp(2rem, 3.6vw, 3.25rem)", { lineHeight: "1.06", letterSpacing: "-0.01em" }],
-        "display-m": ["clamp(1.6rem, 2.4vw, 2.2rem)", { lineHeight: "1.12" }],
+        "display-xl": ["clamp(2rem, 4.3vw, 3.7rem)", { lineHeight: "1.08", letterSpacing: "-0.03em" }],
+        "display-l": ["clamp(1.65rem, 3vw, 2.65rem)", { lineHeight: "1.12", letterSpacing: "-0.025em" }],
+        "display-m": ["clamp(1.35rem, 2vw, 1.85rem)", { lineHeight: "1.18", letterSpacing: "-0.02em" }],
         eyebrow: ["0.72rem", { lineHeight: "1", letterSpacing: "0.22em" }],
       },
       spacing: { header: "52px", "header-lg": "72px", field: "48px" },

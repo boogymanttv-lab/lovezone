@@ -29,7 +29,7 @@ export default async function BlogIndex() {
       />
       {posts.length ? (
         <div className="shell mt-12 grid gap-x-8 gap-y-14 md:grid-cols-3">
-          {posts.map((p, i) => <BlogCard key={p.id} post={p} priority={i < 3} />)}
+          {posts.map((p, i) => <BlogCard key={p.id} post={p} priority={i < 3} heading="h2" />)}
         </div>
       ) : (
         <div className="shell mt-12">
