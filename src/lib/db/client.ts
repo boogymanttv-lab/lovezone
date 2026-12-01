@@ -17,7 +17,8 @@ export function sql(): Sql {
       prepare: false, // нужно за pgbouncer/Supavisor transaction mode
       max: Number(process.env.DATABASE_POOL_MAX || 5),
       idle_timeout: 20,
-      connect_timeout: 10,
+      // При build връзката не бива да виси: недостъпна база = бърз отказ и черновите данни
+      connect_timeout: process.env.NEXT_PHASE === "phase-production-build" ? 4 : 10,
       transform: { undefined: null },
       onnotice: () => {},
     }) as unknown as Sql;
