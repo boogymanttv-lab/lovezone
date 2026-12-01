@@ -16,9 +16,10 @@ export function sql(): Sql {
     g.__lzSql = postgres(process.env.DATABASE_URL, {
       prepare: false, // нужно за pgbouncer/Supavisor transaction mode
       max: Number(process.env.DATABASE_POOL_MAX || 5),
-      idle_timeout: 20,
+      idle_timeout: 10,
+      max_lifetime: 60 * 10,
       // При build връзката не бива да виси: недостъпна база = бърз отказ и черновите данни
-      connect_timeout: process.env.NEXT_PHASE === "phase-production-build" ? 4 : 10,
+      connect_timeout: process.env.NEXT_PHASE === "phase-production-build" ? 4 : 5,
       transform: { undefined: null },
       onnotice: () => {},
     }) as unknown as Sql;
@@ -27,7 +28,7 @@ export function sql(): Sql {
 }
 
 // Твърд лимит за заявки към базата: ако връзката увисне, сайтът показва резервните данни, а не чака минути
-export const DB_TIMEOUT_MS = process.env.NEXT_PHASE === "phase-production-build" ? 6000 : 8000;
+export const DB_TIMEOUT_MS = process.env.NEXT_PHASE === "phase-production-build" ? 6000 : 5000;
 export function withTimeout<T>(p: PromiseLike<T>, ms = DB_TIMEOUT_MS): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const t = setTimeout(() => reject(new Error("Базата не отговори навреме")), ms);

@@ -80,13 +80,19 @@ const fallback = (): StoreData => ({
   fromDatabase: false,
 });
 
+// Последните успешно прочетени данни се пазят в паметта: ако базата се забави, посетителят
+// получава тях веднага, а не чака. Таймаутът е кратък — по-добре стари данни, отколкото въртене.
+const mem = globalThis as unknown as { __lzLastStore?: StoreData };
+
 export const getStore = cache(async (): Promise<StoreData> => {
   if (!hasDb()) return fallback();
   try {
-    return await withTimeout(readStoreCached());
+    const data = await withTimeout(readStoreCached(), 3500);
+    if (data.fromDatabase) mem.__lzLastStore = data;
+    return data;
   } catch (e) {
-    console.error("[store] грешка при четене от базата, използвам стойности по подразбиране:", (e as Error).message);
-    return fallback();
+    console.error("[store] базата не отговори навреме:", (e as Error).message);
+    return mem.__lzLastStore ?? fallback();
   }
 });
 
