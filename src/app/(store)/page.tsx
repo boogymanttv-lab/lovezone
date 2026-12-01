@@ -10,7 +10,6 @@ import { listPublished } from "@/lib/blog/repo";
 import { getStore } from "@/lib/content/store";
 import { buildMeta, productLd } from "@/lib/seo";
 
-export const revalidate = 300;
 
 export async function generateMetadata() {
   const { product } = await getStore();

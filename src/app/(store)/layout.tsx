@@ -8,6 +8,9 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { getStore, toClientStore } from "@/lib/content/store";
 import { organizationLd } from "@/lib/seo";
 
+// Магазинът чете от базата при всяка заявка: билдът не зависи от нея, а промените от админа се виждат веднага
+export const dynamic = "force-dynamic";
+
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const store = await getStore();
   const v = store.settings.store.consentVersion;

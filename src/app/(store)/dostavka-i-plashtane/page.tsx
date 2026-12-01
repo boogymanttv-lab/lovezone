@@ -5,7 +5,6 @@ import { getStore } from "@/lib/content/store";
 import { formatMoney } from "@/lib/money";
 import { breadcrumbLd, buildMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 
 export const generateMetadata = () =>
   buildMeta({

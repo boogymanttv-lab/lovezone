@@ -3,7 +3,7 @@ import { listPublished } from "@/lib/blog/repo";
 import { getStore } from "@/lib/content/store";
 import { siteUrl } from "@/lib/seo/site-url";
 
-export const revalidate = 3600;
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { settings, reviews } = await getStore();

@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { getStore } from "@/lib/content/store";
 import { breadcrumbLd, buildMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 
 // Докато няма реални отзиви, страницата е с малко съдържание — не я пускаме в Google
 export async function generateMetadata() {

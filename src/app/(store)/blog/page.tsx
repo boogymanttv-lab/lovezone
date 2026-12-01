@@ -5,7 +5,6 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { listPublished } from "@/lib/blog/repo";
 import { breadcrumbLd, buildMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 
 // Празен блог не се индексира (тънко съдържание)
 export async function generateMetadata() {

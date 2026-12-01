@@ -10,7 +10,6 @@ import { readingMinutes } from "@/lib/blog/slug";
 import { getStore } from "@/lib/content/store";
 import { articleLd, buildMeta, postBreadcrumbLd } from "@/lib/seo";
 
-export const revalidate = 300;
 
 type Props = { params: Promise<{ slug: string }> };
 

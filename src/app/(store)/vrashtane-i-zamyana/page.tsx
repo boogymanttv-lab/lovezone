@@ -5,7 +5,6 @@ import { Val } from "@/components/shared/Missing";
 import { getStore } from "@/lib/content/store";
 import { breadcrumbLd, buildMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 
 export const generateMetadata = () =>
   buildMeta({

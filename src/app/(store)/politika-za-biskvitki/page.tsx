@@ -3,7 +3,6 @@ import { CookieSettingsLink } from "@/components/shared/CookieBanner";
 import { getStore } from "@/lib/content/store";
 import { buildMeta } from "@/lib/seo";
 
-export const revalidate = 300;
 
 export const generateMetadata = () =>
   buildMeta({

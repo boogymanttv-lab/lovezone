@@ -4,7 +4,6 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { getStore } from "@/lib/content/store";
 import { breadcrumbLd, buildMeta, faqLd } from "@/lib/seo";
 
-export const revalidate = 300;
 
 export const generateMetadata = () =>
   buildMeta({
