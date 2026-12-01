@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Самостоятелно хоствани шрифтове (кирилица + латиница) — без външни заявки */
+@font-face { font-family: "Cormorant"; font-weight: 500; font-style: normal; font-display: swap; src: url(/fonts/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant"; font-weight: 500; font-style: normal; font-display: swap; src: url(/fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant"; font-weight: 600; font-style: normal; font-display: swap; src: url(/fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant"; font-weight: 600; font-style: normal; font-display: swap; src: url(/fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; font-display: swap; src: url(/fonts/cormorant-garamond-cyrillic-500-italic.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Cormorant"; font-weight: 500; font-style: italic; font-display: swap; src: url(/fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(/fonts/inter-cyrillic-400-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url(/fonts/inter-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url(/fonts/inter-cyrillic-500-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 500; font-display: swap; src: url(/fonts/inter-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url(/fonts/inter-cyrillic-600-normal.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url(/fonts/inter-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+:root {
+  --font-serif: "Cormorant", "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { @apply bg-cream text-ink font-sans antialiased; text-rendering: optimizeLegibility; }
+  h1, h2, h3 { @apply font-serif font-medium; }
+  ::selection { @apply bg-wine text-cream; }
+  :focus-visible { outline: 2px solid theme(colors.wine.DEFAULT); outline-offset: 3px; }
+  input, select, textarea { font-size: 16px; } /* без zoom в iOS */
+}
+
+@layer components {
+  .shell { @apply mx-auto w-full max-w-shell px-5 md:px-10; }
+  .eyebrow { @apply font-sans text-eyebrow uppercase text-wine; }
+  .rule { @apply h-px w-16 bg-gold; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-soft font-medium transition-colors duration-200 ease-calm disabled:opacity-50 disabled:cursor-not-allowed; }
+  .btn-primary { @apply btn bg-wine text-cream hover:bg-wine-dark active:bg-wine-dark; }
+  .btn-ghost { @apply btn border border-ink/20 text-ink hover:border-ink; }
+  .link { @apply underline decoration-gold decoration-1 underline-offset-4 hover:text-wine; }
+  .field { @apply h-field w-full rounded-soft border border-cream-line bg-white px-4 text-ink placeholder:text-ink-mute transition-colors focus:border-wine focus:outline-none; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-soft; }
+  .prose-lz { @apply max-w-prose text-[15px] leading-7 text-ink-soft; }
+  .prose-lz h2 { @apply mt-12 mb-4 font-serif text-display-m text-ink; }
+  .prose-lz h3 { @apply mt-8 mb-2 font-sans text-base font-semibold text-ink; }
+  .prose-lz p { @apply mb-4; }
+  .prose-lz ul { @apply mb-4 list-disc pl-5 marker:text-gold; }
+  .prose-lz li { @apply mb-1.5; }
+  .prose-lz a { @apply link; }
+  .prose-lz table { @apply mb-6 w-full border-collapse text-left text-sm; }
+  .prose-lz th, .prose-lz td { @apply border-b border-cream-line py-3 pr-4 align-top; }
+  .prose-lz th { @apply font-semibold text-ink; }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
+}
+
+/* Плавно отваряне на <details> */
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .lz-plus { transform: rotate(45deg); }
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size .3s cubic-bezier(.22,.61,.36,1), content-visibility .3s allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

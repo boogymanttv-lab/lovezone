@@ -1,0 +1,36 @@
+import "server-only";
+import postgres from "postgres";
+
+// Връзка към Supabase Postgres САМО от сървъра.
+// На Vercel използвайте Transaction pooler адреса (порт 6543) от Supabase → Connect.
+type Sql = postgres.Sql<Record<string, never>>;
+const g = globalThis as unknown as { __lzSql?: Sql | null };
+
+export function hasDb() {
+  return Boolean(process.env.DATABASE_URL);
+}
+
+export function sql(): Sql {
+  if (!process.env.DATABASE_URL) throw new DbUnavailable();
+  if (!g.__lzSql) {
+    g.__lzSql = postgres(process.env.DATABASE_URL, {
+      prepare: false, // нужно за pgbouncer/Supavisor transaction mode
+      max: Number(process.env.DATABASE_POOL_MAX || 5),
+      idle_timeout: 20,
+      connect_timeout: 10,
+      transform: { undefined: null },
+      onnotice: () => {},
+    }) as unknown as Sql;
+  }
+  return g.__lzSql!;
+}
+
+export class DbUnavailable extends Error {
+  constructor() {
+    super("DATABASE_URL не е настроен");
+  }
+}
+
+export type Tx = postgres.TransactionSql<Record<string, never>>;
+
+export type Db = Sql | Tx;

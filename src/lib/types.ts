@@ -1,0 +1,120 @@
+export type OfferCode = string;
+
+export type ProductImage = { src: string; alt: string };
+
+export type Product = {
+  id: string;
+  slug: string;
+  name: string;
+  fullName: string;
+  headline: string;
+  subhead: string;
+  description: string;
+  minAge: number | null;
+  images: ProductImage[];
+  video: { src: string; poster: string } | null;
+  gtin: string | null;
+  contentConfirmed: boolean;
+  seoTitle: string | null;
+  seoDescription: string | null;
+};
+
+export type Offer = {
+  id: string;
+  code: OfferCode;
+  title: string;
+  short: string;
+  description: string;
+  units: number;
+  priceMinor: number;
+  compareAtMinor: number | null;
+  sku: string;
+  badge: string | null;
+  active: boolean;
+  sortOrder: number;
+};
+
+export type CarrierCode = "econt" | "speedy";
+export type DeliveryType = "office" | "address";
+export type PaymentMethod = "cod" | "card";
+
+export type ShippingSettings = {
+  freeOverMinor: number | null; // null = без безплатна доставка
+  codFeeMinor: number;
+  handlingText: string; // напр. „Изпращаме до 1 работен ден“
+  transitText: string; // напр. „1 – 3 работни дни“
+  confirmed: boolean; // търговецът е потвърдил тарифите и сроковете
+  sender: { name: string; phone: string; city: string; postcode: string; officeCode: string; address: string };
+  autoCreateWaybill: boolean;
+  parcelWeightKg: number;
+  carriers: Record<CarrierCode, { enabled: boolean; officeMinor: number; addressMinor: number }>;
+};
+
+export type StoreSettings = {
+  mode: "preview" | "live";
+  salesEnabled: boolean;
+  termsVersion: string;
+  consentVersion: string;
+  legalReviewed: boolean;
+  nextOrderPercent: number; // 0 = без код за следваща поръчка
+};
+
+export type CompanySettings = { legalName: string; eik: string; vatNumber: string; address: string; manager: string };
+
+export type ContactSettings = {
+  phone: string;
+  email: string;
+  viber: string;
+  workingHours: string;
+  social: { instagram: string; facebook: string; tiktok: string };
+};
+
+export type Settings = {
+  store: StoreSettings;
+  company: CompanySettings;
+  contact: ContactSettings;
+  shipping: ShippingSettings;
+};
+
+export type Content = {
+  hero: { eyebrow: string; title: string; accent: string; titleEnd: string };
+  trust: string[];
+  benefits: { eyebrow: string; title: string; text: string; image: string; alt: string }[];
+  howItWorks: { title: string; accent: string; intro: string; steps: { title: string; text: string }[] };
+  specs: { title: string; image: string; alt: string; rows: [string, string][] };
+  discreet: { title: string; accent: string; points: string[]; image: string; alt: string };
+  faq: { q: string; a: string }[];
+  finalCta: { eyebrow: string; title: string; accent: string; note: string };
+};
+
+export type PublicReview = {
+  id: string;
+  author: string;
+  city: string | null;
+  rating: number;
+  title: string;
+  body: string;
+  date: string;
+  verified: boolean;
+};
+
+export type StoreData = {
+  product: Product;
+  offers: Offer[];
+  inventory: { stock: number; trackStock: boolean };
+  settings: Settings;
+  content: Content;
+  reviews: PublicReview[];
+  fromDatabase: boolean;
+};
+
+// Публичната (несекретна) част, която се подава на клиентските компоненти
+export type ClientStore = {
+  product: Pick<Product, "name" | "fullName" | "images" | "minAge">;
+  offers: Offer[];
+  shipping: ShippingSettings;
+  salesEnabled: boolean;
+  soldOut: boolean;
+  contact: Pick<ContactSettings, "phone" | "email">;
+  consentVersion: string;
+};
