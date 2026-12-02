@@ -1,4 +1,5 @@
-import { PageIntro } from "@/components/shared/PageIntro";
+import { SplitHero } from "@/components/desktop/SplitHero";
+import { ScrollTopBar } from "@/components/desktop/ScrollTopBar";
 import { BenefitCards } from "@/components/shared/BenefitCards";
 import { StickyBuyBar } from "@/components/mobile/StickyBuyBar";
 import { BoxAndDelivery } from "@/components/shared/BoxAndDelivery";
@@ -23,15 +24,12 @@ export default async function ProductPage() {
     <>
       <JsonLd data={breadcrumbLd("Продукт", "/produkt")} />
       <ViewItem />
-      <PageIntro
-        eyebrow="Продуктът"
-        title={<>Какво включва <span className="italic text-wine">LoveZone</span></>}
-        lead={product.subhead}
-      />
+      <SplitHero store={store} />
       <BenefitCards benefits={content.benefits} />
       <BoxAndDelivery specs={content.specs} discreet={content.discreet} shipping={settings.shipping} />
       <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />
       <StickyBuyBar />
+      <ScrollTopBar />
     </>
   );
 }

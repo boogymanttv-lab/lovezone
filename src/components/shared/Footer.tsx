@@ -5,7 +5,7 @@ import { OpenSubscribe } from "@/components/marketing/SubscribePopup";
 import { CookieSettingsLink } from "./CookieBanner";
 
 const cols: { title: string; links: [string, string][] }[] = [
-  { title: "Магазин", links: [["/magazin", "Всички продукти"], ["/", "LoveZone — играта"], ["/produkt", "Какво включва"], ["/kak-raboti", "Как се играе"], ["/otzivi", "Отзиви"], ["/blog", "Блог"], ["/prosledi-porachka", "Проследи поръчка"]] },
+  { title: "Продукти", links: [["/magazin", "Всички продукти"], ["/", "LoveZone — играта"], ["/produkt", "Какво включва"], ["/kak-raboti", "Как се играе"], ["/otzivi", "Отзиви"], ["/blog", "Блог"], ["/prosledi-porachka", "Проследи поръчка"]] },
   { title: "Помощ", links: [["/dostavka-i-plashtane", "Доставка и плащане"], ["/faq", "Често задавани въпроси"], ["/vrashtane-i-zamyana", "Връщане и замяна"], ["/kontakti", "Контакти"]] },
   { title: "Правна информация", links: [["/obshti-usloviya", "Общи условия"], ["/poveritelnost", "Поверителност"], ["/politika-za-biskvitki", "Политика за бисквитки"]] },
 ];
@@ -35,9 +35,9 @@ export function Footer({ settings, categories = [] }: { settings: Settings; cate
                   <li key={href}><Link href={href} className="hover:text-ink">{label}</Link></li>
                 ))}
                 {col.title === "Правна информация" && <li><CookieSettingsLink /></li>}
-                {col.title === "Магазин" && categories.map((c) => <li key={c.slug}><Link href={`/kategoria/${c.slug}`} className="hover:text-ink">{c.name}</Link></li>)}
-                {col.title === "Магазин" && <li><Link href="/akaunt" className="hover:text-ink">Моят акаунт</Link></li>}
-                {col.title === "Магазин" && <li><OpenSubscribe /></li>}
+                {col.title === "Продукти" && categories.map((c) => <li key={c.slug}><Link href={`/kategoria/${c.slug}`} className="hover:text-ink">{c.name}</Link></li>)}
+                {col.title === "Продукти" && <li><Link href="/akaunt" className="hover:text-ink">Моят акаунт</Link></li>}
+                {col.title === "Продукти" && <li><OpenSubscribe /></li>}
               </ul>
             </div>
           ))}
