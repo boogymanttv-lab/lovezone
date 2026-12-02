@@ -37,6 +37,7 @@ const groups: { title?: string; items: Item[] }[] = [
     title: "Система",
     items: [
       { href: "/admin/settings", label: "Настройки", perm: "settings.manage" },
+      { href: "/admin/api-keys", label: "API", perm: "integrations.manage" },
       { href: "/admin/integrations", label: "Интеграции", perm: "integrations.manage" },
       { href: "/admin/users", label: "Потребители", perm: "users.manage" },
       { href: "/admin/audit", label: "История", perm: "audit.view" },

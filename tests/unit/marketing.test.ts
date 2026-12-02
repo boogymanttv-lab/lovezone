@@ -17,6 +17,10 @@ describe("абонати", () => {
     const { CAMPAIGNS_DDL } = await import("@/lib/marketing/schema");
     expect(CAMPAIGNS_DDL).toBe(readFileSync("supabase/migrations/0008_campaigns.sql", "utf8"));
   });
+  it("SQL за ключовете е същият като в миграцията", async () => {
+    const { KEYS_DDL } = await import("@/lib/integrations/keys");
+    expect(KEYS_DDL).toBe(readFileSync("supabase/migrations/0009_integration_keys.sql", "utf8"));
+  });
   it("SQL за акаунтите е същият като в миграцията", async () => {
     const { ACCOUNTS_DDL } = await import("@/lib/account/schema");
     expect(ACCOUNTS_DDL).toBe(readFileSync("supabase/migrations/0007_accounts.sql", "utf8"));

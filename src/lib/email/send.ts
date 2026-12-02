@@ -1,3 +1,4 @@
+import { ensureKeys } from "@/lib/integrations/keys";
 import "server-only";
 import { Resend } from "resend";
 import { hasDb, sql } from "@/lib/db/client";
@@ -10,6 +11,7 @@ type Msg = { to: string; subject: string; html: string; replyTo?: string; templa
 
 // Изпраща имейл и записва резултата в email_log (без пълния адрес).
 export async function sendEmail(m: Msg): Promise<boolean> {
+  await ensureKeys();
   let logId: number | null = null;
   if (hasDb()) {
     const [r] = await sql()`insert into email_log (order_id, template, to_masked, status, attempts)

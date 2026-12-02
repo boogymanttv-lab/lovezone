@@ -2,21 +2,27 @@
 import Script from "next/script";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ADS_ID, GA4_ID, PIXEL_ID } from "@/lib/analytics/config";
-import { readConsent, setActiveConsent, type ConsentState } from "@/lib/analytics/client";
+import type { AnalyticsIds } from "@/lib/analytics/config";
+import { readConsent, setActiveConsent, setActiveIds, type ConsentState } from "@/lib/analytics/client";
 
 // Google (GA4 + Ads) се зарежда директно с gtag.js, БЕЗ Tag Manager.
 // Нищо незадължително не се зарежда преди валиден избор:
 //  • GA4 — само при аналитично съгласие;  • Google Ads — само при рекламно;  • Meta Pixel — само при рекламно.
 // Consent Mode по подразбиране „denied“ е зададен във <head> (consent-defaults.ts), който дефинира и gtag(),
 // затова командите по-долу се подреждат в dataLayer и се изпълняват, когато gtag.js се зареди.
-export function Analytics({ version }: { version: string }) {
+export function Analytics({ version, ids }: { version: string; ids: AnalyticsIds }) {
+  const GA4_ID = ids.ga4;
+  const ADS_ID = ids.ads;
+  const PIXEL_ID = ids.pixel;
   const [consent, setConsent] = useState<ConsentState | null>(null);
   const pathname = usePathname();
   const done = useRef({ js: false, ga: false, ads: false });
   const lastPath = useRef<string | null>(null);
   const [gaReady, setGaReady] = useState(false);
 
+  useEffect(() => {
+    setActiveIds(ids);
+  }, [ids]);
   useEffect(() => {
     const apply = (c: ConsentState | null) => {
       setConsent(c);

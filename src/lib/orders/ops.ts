@@ -1,3 +1,4 @@
+import { ensureKeys } from "@/lib/integrations/keys";
 import { scheduleReviewRequest } from "@/lib/marketing/automation";
 import "server-only";
 import { sql, type Tx } from "@/lib/db/client";
@@ -113,6 +114,7 @@ export async function createWaybill(orderId: string, actor: Actor | null) {
   if (!order?.shipment) throw new OpError("Няма данни за доставка");
   if (order.shipment.waybill) throw new OpError("Вече има товарителница");
   if (order.paymentMethod === "card" && order.paymentStatus !== "paid") throw new OpError("Поръчката с карта още не е платена");
+  await ensureKeys();
   const adapter = couriers[order.shipping.carrier];
   if (!adapter.configured()) throw new OpError(`${adapter.name}: няма API достъп — въведете товарителницата ръчно`);
   const settings = await loadSettings();

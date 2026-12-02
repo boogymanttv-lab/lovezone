@@ -2,7 +2,7 @@
 // GA4 + Google Ads (директно през gtag.js, без GTM) и Meta Pixel. Без лични данни в събитията.
 // gtag.js и Pixel се зареждат САМО след съгласие (вж. components/shared/Analytics.tsx).
 // Единствено при покупка и рекламно съгласие се подават данни за Enhanced Conversions (хешират се от gtag.js).
-import { ADS_ID, ADS_PURCHASE_LABEL, GA4_ID } from "./config";
+import type { AnalyticsIds } from "./config";
 import type { Offer } from "@/lib/types";
 
 declare global {
@@ -18,6 +18,12 @@ export const CONSENT_KEY = "lz-consent";
 
 // Валидното (за текущата версия) съгласие се задава от <Analytics />; събитията се пращат само ако е дадено
 let active: ConsentState | null = null;
+let ids: AnalyticsIds = { ga4: "", ads: "", adsLabel: "", pixel: "" };
+// Идентификаторите идват от сървъра (въвеждат се от админ панела) — вж. components/shared/Analytics.tsx
+export const setActiveIds = (v: AnalyticsIds) => {
+  ids = v;
+};
+
 export const setActiveConsent = (c: ConsentState | null) => {
   active = c;
 };
@@ -68,8 +74,8 @@ const item = (o: Pick<Offer, "sku" | "title" | "priceMinor">, qty = 1, productNa
 
 // GA4 събитие — само с аналитично съгласие и само към GA4 (не към Google Ads)
 function push(event: string, params: Record<string, unknown>) {
-  if (typeof window === "undefined" || !GA4_ID || !active?.analytics || !window.gtag) return;
-  window.gtag("event", event, { ...params, send_to: GA4_ID });
+  if (typeof window === "undefined" || !ids.ga4 || !active?.analytics || !window.gtag) return;
+  window.gtag("event", event, { ...params, send_to: ids.ga4 });
 }
 
 function pixel(event: string, data: Record<string, unknown>, eventId?: string) {
@@ -81,7 +87,7 @@ type Line = { offer: Offer; qty: number };
 
 // Google Ads конверсия „Покупка“ — само с рекламно съгласие. Enhanced Conversions: gtag.js хешира данните (SHA-256) преди изпращане.
 function adsConversion(p: { transactionId: string; valueMinor: number; customer?: { email?: string | null; phone?: string | null; firstName?: string; lastName?: string; city?: string } }) {
-  if (typeof window === "undefined" || !window.gtag || !ADS_ID || !ADS_PURCHASE_LABEL || !active?.marketing) return;
+  if (typeof window === "undefined" || !window.gtag || !ids.ads || !ids.adsLabel || !active?.marketing) return;
   const c = p.customer;
   if (c) {
     const phone = c.phone ? `+${c.phone.replace(/\D/g, "")}` : undefined;
@@ -96,7 +102,7 @@ function adsConversion(p: { transactionId: string; valueMinor: number; customer?
     window.gtag("set", "user_data", user);
   }
   window.gtag("event", "conversion", {
-    send_to: `${ADS_ID}/${ADS_PURCHASE_LABEL}`,
+    send_to: `${ids.ads}/${ids.adsLabel}`,
     value: eur(p.valueMinor),
     currency: "EUR",
     transaction_id: p.transactionId,

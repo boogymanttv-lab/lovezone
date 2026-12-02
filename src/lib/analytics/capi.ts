@@ -1,10 +1,12 @@
 import "server-only";
 import { createHash } from "crypto";
 import { hasDb, sql } from "@/lib/db/client";
+import { ensureKeys } from "@/lib/integrations/keys";
+import { pixelId } from "./config";
 
 const sha = (v?: string | null) => (v ? createHash("sha256").update(v.trim().toLowerCase()).digest("hex") : undefined);
 
-export const capiConfigured = () => Boolean(process.env.NEXT_PUBLIC_META_PIXEL_ID && process.env.META_CAPI_ACCESS_TOKEN);
+export const capiConfigured = () => Boolean(pixelId() && process.env.META_CAPI_ACCESS_TOKEN);
 
 type Input = {
   orderId: string;
@@ -23,6 +25,7 @@ type Input = {
 // Сървърно Purchase към Meta. Изпраща се ЕДНОКРАТНО (ledger: orders.capi_sent_at) и само при рекламно съгласие.
 // event_id = номер на поръчката → дедупликация с браузърния Pixel.
 export async function sendPurchase(i: Input) {
+  await ensureKeys();
   if (!capiConfigured() || !i.meta) return;
   if (hasDb()) {
     const claimed = await sql()`update orders set capi_sent_at = now() where id = ${i.orderId} and capi_sent_at is null returning id`;
@@ -54,7 +57,7 @@ export async function sendPurchase(i: Input) {
     test_event_code: process.env.META_CAPI_TEST_EVENT_CODE || undefined,
   };
   try {
-    const r = await fetch(`https://graph.facebook.com/v21.0/${process.env.NEXT_PUBLIC_META_PIXEL_ID}/events?access_token=${process.env.META_CAPI_ACCESS_TOKEN}`, {
+    const r = await fetch(`https://graph.facebook.com/v21.0/${pixelId()}/events?access_token=${process.env.META_CAPI_ACCESS_TOKEN}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),

@@ -1,3 +1,4 @@
+import { ensureKeys } from "@/lib/integrations/keys";
 import "server-only";
 import { sql } from "@/lib/db/client";
 import { ensureMarketingTables } from "@/lib/marketing/schema";
@@ -16,6 +17,7 @@ export async function enqueueEmail(m: Queued) {
 // Изпраща порция от опашката. Маркетинговите писма се пращат само на АКТИВНИ абонати в момента на изпращане.
 // Безплатният план на Resend позволява ~100 имейла на ден, затова порцията е ограничена.
 export async function processQueue(limit = 80): Promise<{ sent: number; failed: number; cancelled: number; skipped?: boolean }> {
+  await ensureKeys();
   if (!emailConfigured()) return { sent: 0, failed: 0, cancelled: 0, skipped: true };
   await ensureMarketingTables();
   const db = sql();

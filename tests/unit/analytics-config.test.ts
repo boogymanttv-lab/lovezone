@@ -11,19 +11,19 @@ afterEach(() => vi.unstubAllEnvs());
 describe("analytics config", () => {
   it("приема валидни ID", async () => {
     const c = await load({ NEXT_PUBLIC_GA4_ID: "G-ABC123DEF4", NEXT_PUBLIC_GOOGLE_ADS_ID: "AW-123456789", NEXT_PUBLIC_GOOGLE_ADS_PURCHASE_LABEL: "AbC-dEf_123", NEXT_PUBLIC_META_PIXEL_ID: "1234567890123" });
-    expect(c.GA4_ID).toBe("G-ABC123DEF4");
-    expect(c.ADS_ID).toBe("AW-123456789");
-    expect(c.ADS_PURCHASE_LABEL).toBe("AbC-dEf_123");
-    expect(c.PIXEL_ID).toBe("1234567890123");
+    expect(c.ga4Id()).toBe("G-ABC123DEF4");
+    expect(c.adsId()).toBe("AW-123456789");
+    expect(c.adsPurchaseLabel()).toBe("AbC-dEf_123");
+    expect(c.pixelId()).toBe("1234567890123");
   });
   it("изключва невалидни и опасни стойности", async () => {
     const c = await load({ NEXT_PUBLIC_GA4_ID: "G-X'});alert(1)//", NEXT_PUBLIC_GOOGLE_ADS_ID: "UA-1", NEXT_PUBLIC_META_PIXEL_ID: "abc" });
-    expect(c.GA4_ID).toBe("");
-    expect(c.ADS_ID).toBe("");
-    expect(c.PIXEL_ID).toBe("");
+    expect(c.ga4Id()).toBe("");
+    expect(c.adsId()).toBe("");
+    expect(c.pixelId()).toBe("");
   });
   it("празно = изключено", async () => {
     const c = await load({ NEXT_PUBLIC_GA4_ID: "" });
-    expect(c.GA4_ID).toBe("");
+    expect(c.ga4Id()).toBe("");
   });
 });

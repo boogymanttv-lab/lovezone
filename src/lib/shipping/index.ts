@@ -1,3 +1,4 @@
+import { ensureKeys } from "@/lib/integrations/keys";
 import "server-only";
 import type { CarrierCode } from "@/lib/types";
 import { hasDb, sql } from "@/lib/db/client";
@@ -12,6 +13,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").rep
 
 // Синхронизира офисите от API в локалния кеш (бързо търсене в checkout, без твърдо кодирани списъци)
 export async function syncOffices(carrier: CarrierCode) {
+  await ensureKeys();
   const a = couriers[carrier];
   if (!a.configured() && !a.officesPublic) throw new Error(`${a.name}: нужен е акаунт при куриера`);
   const offices = await a.listOffices();

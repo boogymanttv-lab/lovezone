@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { siteUrl } from "@/lib/seo/site-url";
 import { getStore } from "@/lib/content/store";
+import { ensureKeys } from "@/lib/integrations/keys";
 
 export async function generateMetadata(): Promise<Metadata> {
+  await ensureKeys();
   let icon = "/images/logo.png";
   try {
     icon = (await getStore()).settings.brand.faviconUrl || icon;

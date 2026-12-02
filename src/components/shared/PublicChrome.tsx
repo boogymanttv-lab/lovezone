@@ -1,17 +1,20 @@
 import { Analytics } from "./Analytics";
 import { consentDefaultsScript } from "@/lib/analytics/consent-defaults";
 import { CookieBanner } from "./CookieBanner";
+import { analyticsIds } from "@/lib/analytics/config";
+import { ensureKeys } from "@/lib/integrations/keys";
 
 // Consent Mode по подразбиране + банер + тагове (само за публичните страници, не за /admin)
 export function PublicChromeHead({ version }: { version: string }) {
   return <script dangerouslySetInnerHTML={{ __html: consentDefaultsScript(version) }} />;
 }
 
-export function PublicChromeTail({ version }: { version: string }) {
+export async function PublicChromeTail({ version }: { version: string }) {
+  await ensureKeys();
   return (
     <>
       <CookieBanner version={version} />
-      <Analytics version={version} />
+      <Analytics version={version} ids={analyticsIds()} />
     </>
   );
 }

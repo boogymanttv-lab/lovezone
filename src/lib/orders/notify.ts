@@ -1,3 +1,4 @@
+import { ensureKeys } from "@/lib/integrations/keys";
 import "server-only";
 import { sql } from "@/lib/db/client";
 import { loadSettings } from "@/lib/content/store";
@@ -61,6 +62,7 @@ export async function emailCustomer(o: OrderView, template: Exclude<TemplateName
 }
 
 export async function emailAdminNewOrder(o: OrderView) {
+  await ensureKeys();
   const to = process.env.ADMIN_NOTIFICATION_EMAIL;
   if (!to) return;
   const { ctx: c, nextOrderPercent } = await ctx();
@@ -69,6 +71,7 @@ export async function emailAdminNewOrder(o: OrderView) {
 }
 
 export async function alertAdmin(subject: string, message: string) {
+  await ensureKeys();
   const to = process.env.ADMIN_NOTIFICATION_EMAIL;
   if (!to) return;
   const { ctx: c } = await ctx();

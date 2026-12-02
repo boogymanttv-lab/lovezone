@@ -5,7 +5,7 @@ import { cardProvider } from "@/lib/payments";
 import { couriers } from "@/lib/shipping";
 import { emailConfigured } from "@/lib/email/send";
 import { capiConfigured } from "@/lib/analytics/capi";
-import { ADS_ID, ADS_PURCHASE_LABEL, GA4_ID } from "@/lib/analytics/config";
+import { adsId, adsPurchaseLabel, ga4Id } from "@/lib/analytics/config";
 
 export type CheckItem = { label: string; ok: boolean; blocking: boolean; href: string; hint?: string };
 
@@ -31,8 +31,8 @@ export async function launchChecklist(): Promise<CheckItem[]> {
     { label: "Офиси на куриерите са синхронизирани", ok: offices > 0, blocking: false, href: "/admin/integrations", hint: "Без тях клиентът въвежда офиса ръчно" },
     { label: "API на Еконт или Спиди (товарителници)", ok: couriers.econt.configured() || couriers.speedy.configured(), blocking: false, href: "/admin/integrations" },
     { label: "Данни на подателя за товарителници", ok: Boolean(sh.sender.name && sh.sender.phone), blocking: false, href: "/admin/settings" },
-    { label: "Google Analytics 4", ok: Boolean(GA4_ID), blocking: false, href: "/admin/integrations" },
-    { label: "Google Ads конверсия „Покупка“", ok: Boolean(ADS_ID && ADS_PURCHASE_LABEL), blocking: false, href: "/admin/integrations" },
+    { label: "Google Analytics 4", ok: Boolean(ga4Id()), blocking: false, href: "/admin/integrations" },
+    { label: "Google Ads конверсия „Покупка“", ok: Boolean(adsId() && adsPurchaseLabel()), blocking: false, href: "/admin/integrations" },
     { label: "Google Search Console е потвърден", ok: Boolean(process.env.GOOGLE_SITE_VERIFICATION), blocking: false, href: "/admin/integrations", hint: "Без него не следите индексирането на блога" },
     { label: "Meta (Facebook / Instagram) реклами", ok: capiConfigured(), blocking: false, href: "/admin/integrations" },
     { label: "Двуфакторна защита за собственика", ok: admins2fa > 0, blocking: false, href: "/admin/account" },

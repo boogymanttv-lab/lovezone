@@ -1,3 +1,4 @@
+import { ensureKeys } from "@/lib/integrations/keys";
 import { markCartRecovered } from "@/lib/marketing/automation";
 import "server-only";
 import { sql, type Tx } from "@/lib/db/client";
@@ -25,6 +26,7 @@ export type CreateResult = { orderId: string; number: string; token: string; red
 type Ctx = { ip: string; userAgent: string | null };
 
 export async function createOrder(d: OrderData, ctx: Ctx): Promise<CreateResult> {
+  await ensureKeys();
   const db = sql();
 
   // 1) Идемпотентност: повторена заявка със същия ключ връща същата поръчка

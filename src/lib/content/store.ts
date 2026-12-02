@@ -1,3 +1,4 @@
+import { ensureKeys } from "@/lib/integrations/keys";
 import "server-only";
 import { cache } from "react";
 import { defaultContent, defaultOffers, defaultProduct, defaultSettings } from "@/data/defaults";
@@ -85,6 +86,7 @@ const mem = globalThis as unknown as { __lzLastStore?: StoreData };
 
 export const getStore = cache(async (): Promise<StoreData> => {
   if (!hasDb()) return fallback();
+  await ensureKeys();
   try {
     const data = await retryAtBuild(() => withTimeout(readStore(), 4000));
     if (data.fromDatabase) mem.__lzLastStore = data;

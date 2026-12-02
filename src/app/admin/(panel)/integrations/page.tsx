@@ -4,7 +4,7 @@ import { cardProvider } from "@/lib/payments";
 import { couriers } from "@/lib/shipping";
 import { emailConfigured } from "@/lib/email/send";
 import { capiConfigured } from "@/lib/analytics/capi";
-import { ADS_ID, ADS_PURCHASE_LABEL, GA4_ID } from "@/lib/analytics/config";
+import { adsId, adsPurchaseLabel, ga4Id } from "@/lib/analytics/config";
 import { ga4Configured } from "@/lib/analytics/ga4";
 import { siteUrl } from "@/lib/seo/site-url";
 import { Badge, Btn, StatusPill, Card, Flash, PageHead, Table, fmtDate, td } from "@/components/admin/ui";
@@ -48,8 +48,8 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
     {
       title: "Реклама и статистика",
       items: [
-        ["Google Analytics", Boolean(GA4_ID)],
-        ["Google Ads", Boolean(ADS_ID && ADS_PURCHASE_LABEL)],
+        ["Google Analytics", Boolean(ga4Id())],
+        ["Google Ads", Boolean(adsId() && adsPurchaseLabel())],
         ["Резервно отчитане на покупки", ga4Configured() && Boolean(process.env.CRON_SECRET)],
         ["Meta (Facebook / Instagram)", capiConfigured()],
       ],
@@ -67,7 +67,7 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
   const working = all.filter(([, ok]) => ok).length;
   return (
     <>
-      <PageHead title="Интеграции" sub={`Работят ${working} от ${all.length}. Червените връзки се настройват от този, който поддържа сайта.`} />
+      <PageHead title="Интеграции" sub={`Работят ${working} от ${all.length}. Червените връзки се настройват от менюто „API“.`} />
       <Flash ok={sp.ok} err={sp.err} />
       <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {groups.map((g) => (

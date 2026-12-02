@@ -1,3 +1,4 @@
+import { ensureKeys } from "@/lib/integrations/keys";
 import "server-only";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
@@ -56,6 +57,7 @@ export async function currentAdmin(): Promise<AdminUser | null> {
 
 // За Server Components и Server Actions в /admin
 export async function requireAdmin(permission?: Permission): Promise<AdminUser> {
+  await ensureKeys();
   const u = await currentAdmin();
   if (!u) redirect("/admin/login");
   if (u.totpEnabled && !u.mfaPassed) redirect("/admin/login?step=mfa");
@@ -65,6 +67,7 @@ export async function requireAdmin(permission?: Permission): Promise<AdminUser> 
 
 // За API route handlers — връща null вместо redirect
 export async function adminFromRequest(permission?: Permission) {
+  await ensureKeys();
   const u = await currentAdmin();
   if (!u || (u.totpEnabled && !u.mfaPassed)) return null;
   if (permission && !can(u.role, permission)) return null;
