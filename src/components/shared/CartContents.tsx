@@ -80,7 +80,7 @@ export function CartContents({ onClose }: { onClose: () => void }) {
       <div className="border-t border-wine/25 px-5 pb-safe pt-4 md:px-6 md:pb-6">
         <div className="flex items-baseline justify-between">
           <span className="text-sm text-ink-soft">Междинна сума</span>
-          <span className="neon-text font-serif text-3xl font-bold tabular-nums">{formatMoney(subtotal)}</span>
+          <span className="font-serif text-3xl font-bold text-ink tabular-nums">{formatMoney(subtotal)}</span>
         </div>
         <p className="mt-1 text-xs text-ink-mute">Доставката и отстъпките се изчисляват при поръчка.</p>
         <Link
