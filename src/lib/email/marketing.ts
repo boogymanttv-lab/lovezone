@@ -101,3 +101,15 @@ export const reviewRequestEmail = (ctx: EmailCtx, o: { firstName: string; review
     o.optoutUrl,
   ),
 });
+
+// Вход в акаунта — служебно писмо (не е маркетингово)
+export const accountLoginEmail = (ctx: EmailCtx, loginUrl: string) => ({
+  subject: "Вашият вход в LoveZone",
+  html: shell(
+    ctx,
+    "Вход в акаунта",
+    `<p style="font-size:15px;line-height:1.7;color:#4A4542">Натиснете бутона, за да влезете. Линкът важи 20 минути и може да се използва само веднъж.</p>
+     ${button(loginUrl, "Вход в акаунта")}
+     <p style="font-size:13px;line-height:1.6;color:#7C756F">Ако не сте го поискали вие, просто игнорирайте това писмо — никой няма достъп без този линк.</p>`,
+  ),
+});

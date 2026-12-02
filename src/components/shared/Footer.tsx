@@ -35,6 +35,7 @@ export function Footer({ settings }: { settings: Settings }) {
                   <li key={href}><Link href={href} className="hover:text-ink">{label}</Link></li>
                 ))}
                 {col.title === "Правна информация" && <li><CookieSettingsLink /></li>}
+                {col.title === "Магазин" && <li><Link href="/akaunt" className="hover:text-ink">Моят акаунт</Link></li>}
                 {col.title === "Магазин" && <li><OpenSubscribe /></li>}
               </ul>
             </div>

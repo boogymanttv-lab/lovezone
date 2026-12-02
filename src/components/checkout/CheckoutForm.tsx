@@ -37,6 +37,9 @@ function CheckoutInner() {
   const [adult, setAdult] = useState(false);
   const [marketing, setMarketing] = useState(false);
   const [remind, setRemind] = useState(false);
+  type SavedAddr = { id: string; carrier: CarrierCode; deliveryType: DeliveryType; officeCode: string; officeName: string; city: string; postcode: string; address: string; addressNote: string };
+  const [acc, setAcc] = useState<{ addresses: SavedAddr[] } | null>(null);
+  const [saveAddr, setSaveAddr] = useState(true);
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState<{ rule: DiscountRule; label: string } | null>(null);
   const [promoMsg, setPromoMsg] = useState("");
@@ -63,6 +66,23 @@ function CheckoutInner() {
       return null;
     }
   }, [lines, store.offers, shipping, carrier, deliveryType, payment, promo]);
+
+  // Влязъл клиент: попълваме данните и предлагаме запазените адреси
+  useEffect(() => {
+    fetch("/api/account/me").then((r) => r.json()).then((d) => {
+      if (!d?.loggedIn) return;
+      setF((x) => ({ ...x, firstName: x.firstName || d.firstName, lastName: x.lastName || d.lastName, phone: x.phone || d.phone, email: x.email || d.email }));
+      setAcc({ addresses: d.addresses ?? [] });
+    }).catch(() => {});
+  }, []);
+  const applyAddr = (id: string) => {
+    const a = acc?.addresses.find((x) => x.id === id);
+    if (!a) return;
+    setCarrier(a.carrier);
+    setDeliveryType(a.deliveryType);
+    setOffice(a.deliveryType === "office" ? { code: a.officeCode, name: a.officeName, city: "" } : null);
+    setF((x) => ({ ...x, city: a.city, postcode: a.postcode, address: a.address, addressNote: a.addressNote }));
+  };
 
   // Напомняне за изоставена количка — само с изрична отметка и валиден имейл
   useEffect(() => {
@@ -146,6 +166,7 @@ function CheckoutInner() {
           terms,
           adult,
           marketing,
+          saveAddress: Boolean(acc && saveAddr),
           lines: lines.map((l) => ({ code: l.code, qty: l.qty })),
           consent: { analytics: Boolean(consent?.analytics), marketing: Boolean(consent?.marketing) },
           attribution: attributionForOrder(consent),
@@ -258,6 +279,12 @@ function CheckoutInner() {
 
         <section className="mt-10 space-y-4" aria-labelledby="d-h">
           <h2 id="d-h" className="eyebrow font-sans">2 · Доставка</h2>
+          {acc && acc.addresses.length > 0 && (
+            <select className="field" aria-label="Запазени адреси" defaultValue="" onChange={(e) => applyAddr(e.target.value)}>
+              <option value="">Изберете запазен адрес…</option>
+              {acc.addresses.map((a) => <option key={a.id} value={a.id}>{a.carrier === "econt" ? "Еконт" : "Спиди"} · {a.deliveryType === "office" ? a.officeName : `${a.city}, ${a.address}`}</option>)}
+            </select>
+          )}
           <Choice
             name="carrier"
             legend="Куриер"
@@ -354,6 +381,12 @@ function CheckoutInner() {
           </label>
         </div>
 
+        {acc && (
+          <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm text-ink-soft">
+            <input type="checkbox" checked={saveAddr} onChange={(e) => setSaveAddr(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-wine" />
+            <span>Запази адреса за следващи поръчки в акаунта ми.</span>
+          </label>
+        )}
         <button type="submit" disabled={sending || salesOff} aria-busy={sending} className="btn-primary mt-6 h-14 w-full text-base">
           {sending ? "Изпращане…" : payment === "card" ? `Поръчка със задължение за плащане · ${formatMoney(q.totalMinor)}` : `Поръчка със задължение за плащане · ${formatMoney(q.totalMinor)}`}
         </button>

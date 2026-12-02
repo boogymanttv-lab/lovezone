@@ -8,7 +8,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
   const { settings } = await getStore();
   if (settings.store.mode !== "live") return { rules: [{ userAgent: "*", disallow: "/" }] };
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/porachka", "/prosledi-porachka", "/api/", "/admin"] }],
+    rules: [{ userAgent: "*", allow: "/", disallow: ["/porachka", "/akaunt", "/prosledi-porachka", "/api/", "/admin"] }],
     sitemap: `${siteUrl()}/sitemap.xml`,
   };
 }
