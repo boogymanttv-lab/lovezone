@@ -36,6 +36,9 @@ export function sql(): Sql {
   if (!g.__lzSql) {
     const raw = postgres(process.env.DATABASE_URL, {
       prepare: false, // нужно за pgbouncer/Supavisor transaction mode
+      // По една заявка на връзка (без pipelining): Supavisor в режим „транзакция“ не отговаря, когато по една
+      // връзка се пращат няколко заявки наведнъж. Останалите чакат на опашка в приложението.
+      max_pipeline: 1,
       max: isBuild() ? 2 : Number(process.env.DATABASE_POOL_MAX || 5),
       idle_timeout: 10,
       max_lifetime: 60 * 10,
