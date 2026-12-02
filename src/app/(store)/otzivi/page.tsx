@@ -23,8 +23,8 @@ export default async function ReviewsPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd("Отзиви", "/otzivi")} />
-      <PageIntro eyebrow="Отзиви" title={<>Мнения на <span className="italic text-wine">двойките</span></>} />
-      <Reviews reviews={reviews} email={settings.contact.email} />
+      <PageIntro eyebrow="Отзиви" title={<>Мнения на <span className="italic text-wine">двойките</span></>} lead="Само реални отзиви от клиенти, публикувани с тяхно разрешение." />
+      <Reviews reviews={reviews} email={settings.contact.email} standalone />
       <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />
       <StickyBuyBar />
     </>

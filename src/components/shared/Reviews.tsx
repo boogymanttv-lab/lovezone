@@ -7,17 +7,19 @@ const Stars = ({ n }: { n: number }) => (
   </span>
 );
 
-export function Reviews({ reviews, email }: { reviews: PublicReview[]; email: string }) {
+export function Reviews({ reviews, email, standalone = false }: { reviews: PublicReview[]; email: string; standalone?: boolean }) {
   const list = reviews;
   const avg = list.length ? list.reduce((s, r) => s + r.rating, 0) / list.length : 0;
 
   return (
-    <section id="otzivi" aria-labelledby="otzivi-h" className="shell mt-20 scroll-mt-24 md:mt-32">
+    <section id="otzivi" aria-labelledby="otzivi-h" className={`shell scroll-mt-24 ${standalone ? "mt-8 md:mt-10" : "mt-14 md:mt-20"}`}>
       <div className="md:flex md:items-end md:justify-between">
-        <div>
-          <p className="eyebrow">Отзиви</p>
-          <h2 id="otzivi-h" className="mt-3 text-[2rem] leading-[1.08] md:text-display-l">Какво казват двойките</h2>
-        </div>
+        {standalone ? <h2 id="otzivi-h" className="sr-only">Отзиви</h2> : (
+          <div>
+            <p className="eyebrow">Отзиви</p>
+            <h2 id="otzivi-h" className="mt-2 text-[1.6rem] leading-tight md:text-display-l">Какво казват двойките</h2>
+          </div>
+        )}
         {list.length > 0 && (
           <p className="mt-4 flex items-center gap-3 text-sm text-ink-soft md:mt-0">
             <span className="font-serif text-4xl text-ink">{avg.toFixed(1).replace(".", ",")}</span>
@@ -27,7 +29,7 @@ export function Reviews({ reviews, email }: { reviews: PublicReview[]; email: st
       </div>
 
       {list.length ? (
-        <div className="no-scrollbar -mx-5 mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-12 md:gap-6 md:overflow-visible md:px-0">
+        <div className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 md:mx-0 md:grid md:grid-cols-12 md:gap-6 md:overflow-visible md:px-0">
           {list.map((r, i) => (
             <figure
               key={r.id}
@@ -45,12 +47,12 @@ export function Reviews({ reviews, email }: { reviews: PublicReview[]; email: st
           ))}
         </div>
       ) : (
-        <div className="mt-10 border-y border-cream-line py-10 md:grid md:grid-cols-12 md:gap-10">
-          <p className="font-serif text-[1.6rem] italic leading-snug md:col-span-7">
+        <div className="neon-card mt-2 p-6 md:grid md:grid-cols-12 md:items-center md:gap-10 md:p-8">
+          <p className="font-serif text-[1.3rem] italic leading-snug md:col-span-8 md:text-[1.5rem]">
             Събираме първите отзиви от нашите клиенти. Ако вече сте играли LoveZone — ще се радваме да споделите.
           </p>
           {email && (
-            <div className="mt-6 md:col-span-4 md:col-start-9 md:mt-0">
+            <div className="mt-5 md:col-span-4 md:mt-0 md:text-right">
               <a href={`mailto:${email}?subject=Отзив за LoveZone`} className="btn-ghost h-12 px-6 text-sm">Напишете отзив</a>
             </div>
           )}

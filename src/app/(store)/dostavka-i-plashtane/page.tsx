@@ -23,41 +23,46 @@ export default async function DeliveryPage() {
     <>
       <JsonLd data={breadcrumbLd("Доставка и плащане", "/dostavka-i-plashtane")} />
       <PageIntro eyebrow="Доставка и плащане" title={<>Ясни цени и <span className="italic text-wine">неутрална опаковка</span></>} lead={`${sh.handlingText}. Доставката отнема ${sh.transitText}.`} />
-      <div className="shell mt-12 md:grid md:grid-cols-12 md:gap-10">
-        <div className="prose-lz md:col-span-7">
-          <h2>Цени за доставка</h2>
-          <table>
-            <thead><tr><th>Куриер</th><th>До офис / автомат</th><th>До адрес</th></tr></thead>
+      <div className="shell mt-8 grid gap-5 md:grid-cols-2">
+        <section className="neon-card p-5 md:p-6" aria-labelledby="ceni-h">
+          <h2 id="ceni-h" className="text-[1.3rem] md:text-[1.5rem]">Цени за доставка</h2>
+          <table className="mt-3 w-full border-collapse text-left text-sm">
+            <thead><tr className="text-ink-mute"><th className="py-2 pr-3 font-medium">Куриер</th><th className="py-2 pr-3 font-medium">До офис / автомат</th><th className="py-2 font-medium">До адрес</th></tr></thead>
             <tbody>
               {carriers.map((c) => (
-                <tr key={c}><td>{names[c]}</td><td>{formatMoney(sh.carriers[c].officeMinor)}</td><td>{formatMoney(sh.carriers[c].addressMinor)}</td></tr>
+                <tr key={c} className="border-t border-cream-line"><td className="py-2.5 pr-3">{names[c]}</td><td className="py-2.5 pr-3">{formatMoney(sh.carriers[c].officeMinor)}</td><td className="py-2.5">{formatMoney(sh.carriers[c].addressMinor)}</td></tr>
               ))}
             </tbody>
           </table>
-          {sh.freeOverMinor !== null && <p><b>Безплатна доставка</b> за поръчки над {formatMoney(sh.freeOverMinor)} (след приложени отстъпки).</p>}
-          <p>Крайната сума с доставката се вижда в поръчката преди потвърждение.</p>
+          {sh.freeOverMinor !== null && <p className="mt-3 text-sm text-ink-soft"><b className="text-ink">Безплатна доставка</b> над {formatMoney(sh.freeOverMinor)} (след отстъпки). Крайната сума се вижда в поръчката преди потвърждение.</p>}
+        </section>
 
-          <h2>Срокове</h2>
-          <ul>
-            <li>{sh.handlingText}.</li>
-            <li>Доставка: {sh.transitText} в страната.</li>
-            <li>Ще получите номер на товарителница и можете да следите пратката в <a href="/prosledi-porachka">Проследи поръчка</a>.</li>
+        <section className="neon-card p-5 md:p-6" aria-labelledby="srok-h">
+          <h2 id="srok-h" className="text-[1.3rem] md:text-[1.5rem]">Срокове</h2>
+          <ul className="mt-3 space-y-2.5 text-[14px] leading-6 text-ink-soft">
+            <li className="border-l border-gold pl-3">{sh.handlingText}.</li>
+            <li className="border-l border-gold pl-3">Доставка: {sh.transitText} в страната.</li>
+            <li className="border-l border-gold pl-3">Получавате номер на товарителница и следите пратката в <a href="/prosledi-porachka" className="link">Проследи поръчка</a>.</li>
           </ul>
+        </section>
 
-          <h2>Начини на плащане</h2>
-          <h3>Наложен платеж</h3>
-          <p>Плащате на куриера при получаване.{sh.codFeeMinor ? ` Такса за наложен платеж: ${formatMoney(sh.codFeeMinor)}.` : ""}</p>
-          <h3>Банкова карта</h3>
-          <p>Плащането се обработва от сертифициран платежен оператор на неговата защитена страница. Сайтът не получава и не съхранява данни за карти.</p>
-
-          <h2>Опаковка</h2>
-          <ul>{content.discreet.points.map((p) => <li key={p}>{p}</li>)}</ul>
-        </div>
-        <aside className="mt-12 md:col-span-4 md:col-start-9 md:mt-16">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-cream-deep">
-            <FitImage src={content.discreet.image} alt={content.discreet.alt} sizes="(min-width: 768px) 30vw, 100vw" />
+        <section className="neon-card p-5 md:p-6" aria-labelledby="plashtane-h">
+          <h2 id="plashtane-h" className="text-[1.3rem] md:text-[1.5rem]">Начини на плащане</h2>
+          <div className="mt-3 space-y-3 text-[14px] leading-6 text-ink-soft">
+            <p><b className="text-ink">Наложен платеж.</b> Плащате на куриера при получаване.{sh.codFeeMinor ? ` Такса: ${formatMoney(sh.codFeeMinor)}.` : ""}</p>
+            <p><b className="text-ink">Банкова карта.</b> Плащането е на защитената страница на сертифициран оператор. Сайтът не получава и не съхранява данни за карти.</p>
           </div>
-        </aside>
+        </section>
+
+        <section className="neon-card overflow-hidden md:grid md:grid-cols-[2fr_3fr]" aria-labelledby="opakovka-h">
+          <div className="relative aspect-[16/9] bg-cream-deep md:aspect-auto">
+            <FitImage src={content.discreet.image} alt={content.discreet.alt} sizes="(min-width: 768px) 20vw, 100vw" />
+          </div>
+          <div className="p-5 md:p-6">
+            <h2 id="opakovka-h" className="text-[1.3rem] md:text-[1.5rem]">Опаковка</h2>
+            <ul className="mt-3 space-y-2 text-[14px] leading-6 text-ink-soft">{content.discreet.points.map((p) => <li key={p} className="border-l border-gold pl-3">{p}</li>)}</ul>
+          </div>
+        </section>
       </div>
     </>
   );

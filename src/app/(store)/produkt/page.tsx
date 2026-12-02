@@ -1,9 +1,7 @@
 import { PageIntro } from "@/components/shared/PageIntro";
-import { EditorialBenefits } from "@/components/desktop/EditorialBenefits";
-import { BenefitSlides } from "@/components/mobile/BenefitSlides";
+import { BenefitCards } from "@/components/shared/BenefitCards";
 import { StickyBuyBar } from "@/components/mobile/StickyBuyBar";
-import { InTheBox } from "@/components/shared/InTheBox";
-import { DiscreetDelivery } from "@/components/shared/DiscreetDelivery";
+import { BoxAndDelivery } from "@/components/shared/BoxAndDelivery";
 import { FinalCta } from "@/components/shared/FinalCta";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { ViewItem } from "@/components/shared/ViewItem";
@@ -30,10 +28,8 @@ export default async function ProductPage() {
         title={<>Какво включва <span className="italic text-wine">LoveZone</span></>}
         lead={product.subhead}
       />
-      <BenefitSlides benefits={content.benefits} />
-      <EditorialBenefits benefits={content.benefits} />
-      <InTheBox data={content.specs} />
-      <DiscreetDelivery data={content.discreet} shipping={settings.shipping} />
+      <BenefitCards benefits={content.benefits} />
+      <BoxAndDelivery specs={content.specs} discreet={content.discreet} shipping={settings.shipping} />
       <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />
       <StickyBuyBar />
     </>

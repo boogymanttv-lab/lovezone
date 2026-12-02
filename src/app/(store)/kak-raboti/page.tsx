@@ -26,7 +26,7 @@ export default async function HowPage() {
         lead="От отварянето на кутията до първата ви вечер — накратко и без сложни правила."
       />
       <HowItWorks data={content.howItWorks} />
-      <p className="shell mt-10 text-sm text-ink-soft">
+      <p className="shell mt-6 text-sm text-ink-soft">
         Имате още въпроси? Вижте <Link href="/faq" className="link">често задаваните въпроси</Link> или ни <Link href="/kontakti" className="link">пишете</Link>.
       </p>
       <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />

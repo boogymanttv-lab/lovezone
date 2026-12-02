@@ -15,10 +15,10 @@ export function Footer({ settings }: { settings: Settings }) {
   const social = Object.entries(contact.social).filter(([, v]) => v) as [string, string][];
   const names: Record<string, string> = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
   return (
-    <footer className="mt-24 border-t border-cream-line bg-cream-deep pb-28 pt-16 md:pb-12">
+    <footer className="mt-14 border-t border-cream-line bg-cream-deep pb-28 pt-10 md:mt-20 md:pb-10 md:pt-14">
       <div className="shell">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
-          <div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
+          <div className="col-span-2 md:col-span-1">
             <Logo className="text-[34px]" scale={1.1} />
             <p className="mt-4 max-w-xs text-sm leading-6 text-ink-soft">Настолна игра за двойки. Изпращаме в неутрална опаковка.</p>
             <div className="mt-6 space-y-1 text-sm">
@@ -29,8 +29,8 @@ export function Footer({ settings }: { settings: Settings }) {
           </div>
           {cols.map((col) => (
             <div key={col.title}>
-              <h2 className="eyebrow mb-5 font-sans">{col.title}</h2>
-              <ul className="space-y-3 text-sm text-ink-soft">
+              <h2 className="eyebrow mb-3 font-sans md:mb-5">{col.title}</h2>
+              <ul className="space-y-2 text-sm text-ink-soft md:space-y-3">
                 {col.links.map(([href, label]) => (
                   <li key={href}><Link href={href} className="hover:text-ink">{label}</Link></li>
                 ))}
@@ -41,7 +41,7 @@ export function Footer({ settings }: { settings: Settings }) {
             </div>
           ))}
         </div>
-        <div className="mt-14 flex flex-col gap-4 border-t border-cream-line pt-6 text-xs text-ink-mute md:flex-row md:items-center md:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-cream-line md:mt-12 pt-6 text-xs text-ink-mute md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {[c.legalName, c.eik && `ЕИК ${c.eik}`, c.address].filter(Boolean).join(" · ") || "LoveZone"}
           </p>
