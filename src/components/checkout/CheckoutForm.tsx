@@ -36,6 +36,7 @@ function CheckoutInner() {
   const [terms, setTerms] = useState(false);
   const [adult, setAdult] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  const [remind, setRemind] = useState(false);
   const [promoInput, setPromoInput] = useState("");
   const [promo, setPromo] = useState<{ rule: DiscountRule; label: string } | null>(null);
   const [promoMsg, setPromoMsg] = useState("");
@@ -62,6 +63,15 @@ function CheckoutInner() {
       return null;
     }
   }, [lines, store.offers, shipping, carrier, deliveryType, payment, promo]);
+
+  // Напомняне за изоставена количка — само с изрична отметка и валиден имейл
+  useEffect(() => {
+    if (!remind || !lines.length || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) return;
+    const t = setTimeout(() => {
+      fetch("/api/cart-reminder", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: f.email.trim(), lines, consent: true }) }).catch(() => {});
+    }, 1500);
+    return () => clearTimeout(t);
+  }, [remind, f.email, lines]);
 
   // GA4: add_shipping_info / add_payment_info при избор
   const trackedShip = useRef("");
@@ -239,6 +249,10 @@ function CheckoutInner() {
           <Field label={payment === "card" ? "Имейл" : "Имейл (препоръчително)"} error={err("email")} hint="За потвърждение на поръчката и линк за проследяване.">
             <input name="email" type="email" inputMode="email" className="field" autoComplete="email" value={f.email} onChange={set("email")} aria-invalid={Boolean(err("email"))} />
           </Field>
+          <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-soft">
+            <input name="remind" type="checkbox" checked={remind} onChange={(e) => setRemind(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-wine" />
+            <span>Искам да получа напомняне по имейл, ако не завърша поръчката. (Можете да се откажете по всяко време.)</span>
+          </label>
           <input name="website" tabIndex={-1} autoComplete="off" className="hidden" value={f.website} onChange={set("website")} aria-hidden />
         </section>
 

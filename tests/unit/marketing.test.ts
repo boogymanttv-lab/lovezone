@@ -1,6 +1,6 @@
 import { readFileSync } from "fs";
 import { describe, expect, it } from "vitest";
-import { MARKETING_DDL } from "@/lib/marketing/schema";
+import { AUTOMATION_DDL, MARKETING_DDL } from "@/lib/marketing/schema";
 import { isEmail, normalizeEmail } from "@/lib/marketing/subscribers";
 import { marketingEmail, subscribeWelcomeEmail } from "@/lib/email/marketing";
 
@@ -9,6 +9,9 @@ const ctx = { siteUrl: "https://x.bg", companyLine: "Фирма", contactLine: "
 describe("абонати", () => {
   it("SQL за автоматичното създаване е същият като в миграцията", () => {
     expect(MARKETING_DDL).toBe(readFileSync("supabase/migrations/0005_marketing.sql", "utf8"));
+  });
+  it("SQL за автоматизациите е същият като в миграцията", () => {
+    expect(AUTOMATION_DDL).toBe(readFileSync("supabase/migrations/0006_automation.sql", "utf8"));
   });
   it("проверка на имейл", () => {
     expect(normalizeEmail("  Ivan@Mail.BG ")).toBe("ivan@mail.bg");

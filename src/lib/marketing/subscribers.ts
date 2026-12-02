@@ -3,7 +3,7 @@ import { createHash } from "crypto";
 import { sql } from "@/lib/db/client";
 import { friendlyCode, randomToken, sha256 } from "@/lib/security/tokens";
 import { siteUrl } from "@/lib/seo/site-url";
-import { loadSettings } from "@/lib/content/store";
+import { emailCtx } from "./ctx";
 import { sendEmail } from "@/lib/email/send";
 import { SUB_CONSENT_TEXT, SUB_CONSENT_VERSION, SUB_DISCOUNT_DAYS, SUB_DISCOUNT_PERCENT } from "./consent";
 import { ensureMarketingTables } from "./schema";
@@ -14,10 +14,7 @@ export const isEmail = (v: string) => v.length <= 160 && /^[^\s@]+@[^\s@]+\.[^\s
 
 const ipHash = (ip: string) => createHash("sha256").update(`${ip}|${process.env.APP_SECRET ?? ""}`).digest("hex");
 
-async function ctx() {
-  const s = await loadSettings();
-  return { siteUrl: siteUrl(), companyLine: s.company.legalName, contactLine: s.contact.email ?? "" };
-}
+const ctx = emailCtx;
 
 export type SubscribeResult = { ok: true; sent: boolean } | { ok: false; error: string };
 

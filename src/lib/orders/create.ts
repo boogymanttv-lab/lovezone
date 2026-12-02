@@ -1,3 +1,4 @@
+import { markCartRecovered } from "@/lib/marketing/automation";
 import "server-only";
 import { sql, type Tx } from "@/lib/db/client";
 import { loadSettings, mapOffer } from "@/lib/content/store";
@@ -170,6 +171,7 @@ export async function createOrder(d: OrderData, ctx: Ctx): Promise<CreateResult>
   }
 
   const order = (await loadOrder(db, { id: orderId }))!;
+  await markCartRecovered(d.email);
 
   if (d.payment === "card") {
     const url = await startCardPayment(order.id);

@@ -1,4 +1,5 @@
 
+import { formatMoney } from "@/lib/money";
 import { siteUrl } from "@/lib/seo/site-url";
 import type { EmailCtx } from "./templates";
 
@@ -55,3 +56,48 @@ export const marketingEmail = (ctx: EmailCtx, o: { subject: string; title: strin
 });
 
 
+
+type CartItem = { title: string; qty: number; lineMinor: number };
+
+// Напомняне за изоставена количка. Без фалшив недостиг: кодът в 3-то писмо е истински и има реален срок.
+export const cartReminderEmail = (
+  ctx: EmailCtx,
+  o: { step: 1 | 2 | 3; items: CartItem[]; totalMinor: number; recoverUrl: string; optoutUrl: string; code?: { value: string; percent: number; endsAt: Date } | null },
+) => {
+  const copy = {
+    1: { subject: "Количката ви още ви чака", title: "Оставихте нещо в количката", lead: "Всичко е запазено — можете да довършите поръчката с няколко клика." },
+    2: { subject: "Имате въпроси? Тук сме", title: "Вашата вечер е почти готова", lead: "Ако нещо ви спря — цена, доставка или въпрос — отговорете на това писмо и ще ви помогнем. Плащането е при получаване, а опаковката е неутрална." },
+    3: { subject: o.code ? `Малък жест: −${o.code.percent}% за вашата поръчка` : "Последно напомняне за количката", title: "Последно напомняне", lead: o.code ? "Запазихме количката ви и ви оставяме личен код за отстъпка." : "Количката ви още е запазена." },
+  }[o.step];
+  const rows = o.items.map((i) => `<tr><td style="padding:8px 0;border-bottom:1px solid #E8E0D4">${esc(i.title)} × ${i.qty}</td><td style="padding:8px 0;border-bottom:1px solid #E8E0D4;text-align:right">${formatMoney(i.lineMinor)}</td></tr>`).join("");
+  const code = o.step === 3 && o.code
+    ? `<p style="margin:20px 0 6px;font-size:14px;color:#4A4542">Вашият личен код (еднократен, важи до <b>${o.code.endsAt.toLocaleDateString("bg-BG", { day: "numeric", month: "long", timeZone: "Europe/Sofia" })}</b>):</p>
+       <p style="margin:0 0 16px;padding:14px;border:2px dashed #E5163F;text-align:center;font-size:24px;letter-spacing:4px;font-weight:bold;color:#D6173F">${esc(o.code.value)}</p>`
+    : "";
+  return {
+    subject: copy.subject,
+    html: shell(
+      ctx,
+      copy.title,
+      `<p style="font-size:15px;line-height:1.7;color:#4A4542">${copy.lead}</p>
+       <table style="width:100%;border-collapse:collapse;font-size:14px;margin-top:12px">${rows}
+         <tr><td style="padding:10px 0;font-weight:bold">Общо</td><td style="padding:10px 0;text-align:right;font-weight:bold">${formatMoney(o.totalMinor)}</td></tr></table>
+       ${code}${button(o.recoverUrl, "Довърши поръчката")}
+       <p style="font-size:12px;line-height:1.6;color:#7C756F">Получавате това писмо, защото сте поискали напомняне при поръчка.</p>`,
+      o.optoutUrl,
+    ),
+  };
+};
+
+// Покана за отзив след доставка — един бутон към страница с форма
+export const reviewRequestEmail = (ctx: EmailCtx, o: { firstName: string; reviewUrl: string; optoutUrl: string }) => ({
+  subject: "Как мина вечерта? Споделете мнението си",
+  html: shell(
+    ctx,
+    `${esc(o.firstName)}, как беше?`,
+    `<p style="font-size:15px;line-height:1.7;color:#4A4542">Надяваме се, че LoveZone ви е подарила хубава вечер. Ще ни помогне много, ако споделите честно мнение — отнема по-малко от минута.</p>
+     <p style="font-size:14px;line-height:1.7;color:#4A4542">Публикуваме отзива само с вашето разрешение и можете да изберете как да се подпишете (например само с малко име).</p>
+     ${button(o.reviewUrl, "Напишете отзив")}`,
+    o.optoutUrl,
+  ),
+});

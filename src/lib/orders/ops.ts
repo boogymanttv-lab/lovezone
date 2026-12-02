@@ -1,3 +1,4 @@
+import { scheduleReviewRequest } from "@/lib/marketing/automation";
 import "server-only";
 import { sql, type Tx } from "@/lib/db/client";
 import { loadSettings } from "@/lib/content/store";
@@ -46,7 +47,10 @@ export async function changeStatus(orderId: string, to: OrderStatus, actor: Acto
   });
   const order = (await loadOrder(db, { id: orderId }))!;
   if (to === "shipped") await emailCustomer(order, "shipped");
-  if (to === "delivered") await emailCustomer(order, "delivered");
+  if (to === "delivered") {
+    await emailCustomer(order, "delivered");
+    await scheduleReviewRequest(orderId);
+  }
   if (to === "cancelled") await emailCustomer(order, "cancelled");
 }
 

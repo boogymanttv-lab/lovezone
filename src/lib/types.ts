@@ -71,9 +71,18 @@ export type ContactSettings = {
 
 export type BrandSettings = { logoUrl: string; logoHeight: number; faviconUrl: string };
 
+export type AutomationSettings = {
+  cartEnabled: boolean;
+  cartDelaysHours: [number, number, number]; // след колко часа се пращат 3-те напомняния
+  cartDiscountPercent: number; // 0 = без код в третото писмо
+  reviewEnabled: boolean;
+  reviewDelayDays: number; // след колко дни от доставката се иска отзив
+};
+
 export type Settings = {
   store: StoreSettings;
   brand: BrandSettings;
+  automation: AutomationSettings;
   company: CompanySettings;
   contact: ContactSettings;
   shipping: ShippingSettings;
