@@ -19,8 +19,8 @@ export function EditorialBenefits({ benefits }: { benefits: Content["benefits"] 
           const flip = i % 2 === 1;
           return (
             <article key={b.title} className="grid grid-cols-12 items-center gap-10">
-              <div className={`relative col-span-7 aspect-[5/4] overflow-hidden bg-cream-deep ${flip ? "order-2 col-start-6" : ""}`}>
-                <Image src={b.image} alt={b.alt} fill sizes="(min-width: 1320px) 760px, 58vw" className="object-cover" />
+              <div className={`relative col-span-7 aspect-[4/3] overflow-hidden bg-cream-deep ${flip ? "order-2 col-start-6" : ""}`}>
+                <Image src={b.image} alt={b.alt} fill sizes="(min-width: 1536px) 1000px, 58vw" className="object-cover" />
               </div>
               <div className={`col-span-4 ${flip ? "order-1 col-start-1" : "col-start-9"}`}>
                 <span className="font-serif text-6xl italic text-gold-dark">0{i + 1}</span>

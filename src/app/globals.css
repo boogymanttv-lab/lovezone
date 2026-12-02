@@ -23,7 +23,7 @@
 }
 
 @layer components {
-  .shell { @apply mx-auto w-full max-w-shell px-5 md:px-10; }
+  .shell { @apply mx-auto w-full max-w-shell px-5 md:px-12 2xl:px-16; }
   .eyebrow { @apply font-sans text-eyebrow uppercase text-wine; }
   .rule { @apply h-px w-16 bg-gold; }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-soft font-medium transition-colors duration-200 ease-calm disabled:opacity-50 disabled:cursor-not-allowed; }

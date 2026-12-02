@@ -47,7 +47,7 @@ export function CookieBanner({ version }: { version: string }) {
   if (!visible) return null;
 
   return (
-    <div role="dialog" aria-modal="false" aria-labelledby="cookie-h" className="fixed inset-x-3 bottom-3 z-[70] animate-fade md:inset-x-auto md:bottom-6 md:left-6 md:w-[440px]">
+    <div role="dialog" aria-modal="false" aria-labelledby="cookie-h" className="fixed inset-x-3 bottom-[calc(70px+env(safe-area-inset-bottom))] z-[70] animate-fade md:inset-x-auto md:bottom-6 md:left-6 md:w-[440px]">
       <div className="rounded-soft border border-cream-line bg-cream p-5 shadow-[0_18px_50px_-20px_rgba(26,24,23,.35)]">
         <p id="cookie-h" className="font-serif text-xl">Бисквитки</p>
         <p className="mt-2 text-[13px] leading-5 text-ink-soft">

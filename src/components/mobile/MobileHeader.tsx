@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Logo } from "../shared/Logo";
 import { CartButton } from "../shared/CartButton";
-import { MobileMenu } from "./MobileMenu";
 
 export function MobileHeader() {
   return (
@@ -12,7 +11,6 @@ export function MobileHeader() {
           Поръчай
         </Link>
         <CartButton />
-        <MobileMenu />
       </div>
     </div>
   );

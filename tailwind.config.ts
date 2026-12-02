@@ -22,7 +22,7 @@ const config: Config = {
         eyebrow: ["0.72rem", { lineHeight: "1", letterSpacing: "0.22em" }],
       },
       spacing: { header: "52px", "header-lg": "72px", field: "48px" },
-      maxWidth: { shell: "1320px", prose: "68ch" },
+      maxWidth: { shell: "1840px", prose: "68ch" },
       borderRadius: { soft: "3px" },
       transitionTimingFunction: { calm: "cubic-bezier(.22,.61,.36,1)" },
       keyframes: {

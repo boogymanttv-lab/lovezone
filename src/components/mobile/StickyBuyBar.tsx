@@ -12,7 +12,7 @@ export function StickyBuyBar() {
   const show = passed && !open;
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-50 border-t border-cream-line bg-cream pb-safe shadow-[0_-8px_24px_-16px_rgba(26,24,23,.25)] transition-transform duration-300 ease-calm md:hidden ${show ? "translate-y-0" : "translate-y-full"}`}
+      className={`fixed inset-x-0 bottom-[calc(58px+env(safe-area-inset-bottom))] z-[49] border-t border-cream-line bg-cream shadow-[0_-8px_24px_-16px_rgba(26,24,23,.25)] transition-transform duration-300 ease-calm md:hidden ${show ? "translate-y-0" : "translate-y-[calc(100%+58px+env(safe-area-inset-bottom))]"}`}
       aria-hidden={!show}
       inert={!show}
     >

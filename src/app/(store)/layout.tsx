@@ -1,5 +1,6 @@
 import { Header } from "@/components/shared/Header";
 import { Footer } from "@/components/shared/Footer";
+import { BottomNav } from "@/components/mobile/BottomNav";
 import { BottomSheetCart } from "@/components/mobile/BottomSheetCart";
 import { CartDrawer } from "@/components/desktop/CartDrawer";
 import { StoreProvider } from "@/components/shared/StoreProvider";
@@ -24,7 +25,10 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <PreviewBanner mode={store.settings.store.mode} fromDatabase={store.fromDatabase} />
       <Header />
       <main id="main">{children}</main>
-      <Footer settings={store.settings} />
+      <div className="pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0">
+        <Footer settings={store.settings} />
+      </div>
+      <BottomNav />
       <BottomSheetCart />
       <CartDrawer />
       <PublicChromeTail version={v} />
