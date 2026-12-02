@@ -4,7 +4,7 @@ import postgres from "postgres";
 // Връзка към Supabase Postgres САМО от сървъра.
 // На Vercel използвайте Transaction pooler адреса (порт 6543) от Supabase → Connect.
 type Sql = postgres.Sql<Record<string, never>>;
-const g = globalThis as unknown as { __lzSql?: Sql | null; __lzRaw?: Sql | null; __lzBuildDbDown?: boolean };
+const g = globalThis as unknown as { __lzSql?: Sql | null; __lzRaw?: Sql | null; __lzBuildDbDown?: boolean; __lzBuildFails?: number; __lzBuildLastFail?: number };
 
 export const isBuild = () => process.env.NEXT_PHASE === "phase-production-build";
 
@@ -16,8 +16,15 @@ export function hasDb() {
 // true = при този build базата спря да отговаря
 export const buildDbDown = () => isBuild() && Boolean(g.__lzBuildDbDown);
 
+// При build даваме на базата 3 шанса (всеки път с нови връзки), след това спираме да я питаме
 export function markBuildDbDown() {
-  if (isBuild()) g.__lzBuildDbDown = true;
+  if (!isBuild()) return;
+  const now = Date.now();
+  if (now - (g.__lzBuildLastFail ?? 0) < 2000) return; // едновременните откази на няколко страници са един опит
+  g.__lzBuildLastFail = now;
+  g.__lzBuildFails = (g.__lzBuildFails ?? 0) + 1;
+  if (g.__lzBuildFails >= 3) g.__lzBuildDbDown = true;
+  else resetPool(); // следващият опит е с нови връзки
 }
 
 // Кога грешка от базата се заменя с резервни данни: при build и в dev.
@@ -52,7 +59,6 @@ function resetPool() {
   const old = g.__lzRaw;
   g.__lzSql = null;
   g.__lzRaw = null;
-  markBuildDbDown();
   void old?.end({ timeout: 0 }).catch(() => {});
 }
 
