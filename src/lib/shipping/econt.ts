@@ -5,13 +5,15 @@ import type { CourierAdapter } from "./types";
 // ВАЖНО: проверете полетата в demo средата с вашия акаунт преди production.
 const base = () => (process.env.ECONT_API_BASE_URL || "https://ee.econt.com/services/").replace(/\/?$/, "/");
 
-async function call<T>(path: string, body: unknown): Promise<T> {
-  const auth = Buffer.from(`${process.env.ECONT_USERNAME}:${process.env.ECONT_PASSWORD}`).toString("base64");
+async function call<T>(path: string, body: unknown, publicCall = false): Promise<T> {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (!publicCall && process.env.ECONT_USERNAME && process.env.ECONT_PASSWORD)
+    headers.Authorization = `Basic ${Buffer.from(`${process.env.ECONT_USERNAME}:${process.env.ECONT_PASSWORD}`).toString("base64")}`;
   const r = await fetch(base() + path, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Basic ${auth}` },
+    headers,
     body: JSON.stringify(body),
-    signal: AbortSignal.timeout(20000),
+    signal: AbortSignal.timeout(45000),
   });
   const j = (await r.json().catch(() => ({}))) as T & { message?: string; type?: string };
   if (!r.ok || (j as { type?: string }).type === "ExInvalidParam") throw new Error(`Еконт: ${j.message ?? r.status}`);
@@ -24,9 +26,10 @@ export const econt: CourierAdapter = {
   code: "econt",
   name: "Еконт",
   configured: () => Boolean(process.env.ECONT_USERNAME && process.env.ECONT_PASSWORD),
+  officesPublic: true,
 
   async listOffices() {
-    const j = await call<{ offices: EcontOffice[] }>("Nomenclatures/NomenclaturesService.getOffices.json", { countryCode: "BGR" });
+    const j = await call<{ offices: EcontOffice[] }>("Nomenclatures/NomenclaturesService.getOffices.json", { countryCode: "BGR" }, true);
     return (j.offices ?? []).map((o) => ({
       code: String(o.code),
       name: o.name,

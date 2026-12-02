@@ -11,6 +11,8 @@ import { siteUrl } from "@/lib/seo/site-url";
 import { Badge, Btn, StatusPill, Card, Flash, PageHead, Table, fmtDate, td } from "@/components/admin/ui";
 import { pollAction, resolveAction, retryAction, syncAction } from "./actions";
 
+export const maxDuration = 60;
+
 export default async function IntegrationsPage({ searchParams }: { searchParams: Promise<{ ok?: string; err?: string }> }) {
   await requireAdmin("integrations.manage");
   const sp = await searchParams;
@@ -97,7 +99,7 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
               <span>
                 <b>{couriers[c].name}</b>: {off(c) ? `${off(c)!.n} офиса/автомата, обновено ${fmtDate(off(c)!.at as string)}` : "няма синхронизирани офиси (клиентите въвеждат офиса ръчно)"}
               </span>
-              <Btn variant="ghost" disabled={!couriers[c].configured()}>Синхронизирай</Btn>
+              <Btn variant="ghost" disabled={!couriers[c].configured() && !couriers[c].officesPublic}>Синхронизирай</Btn>
             </form>
           ))}
           <form action={pollAction} className="flex items-center justify-between gap-3 text-sm">

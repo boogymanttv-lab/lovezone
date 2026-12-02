@@ -22,6 +22,8 @@ export interface CourierAdapter {
   code: CarrierCode;
   name: string;
   configured(): boolean;
+  // true = списъкът с офиси е публичен и се тегли без акаунт
+  officesPublic?: boolean;
   listOffices(): Promise<CourierOffice[]>;
   createWaybill(r: WaybillRequest): Promise<WaybillResult>;
   // Връща номерата на товарителниците, които куриерът отчита като доставени

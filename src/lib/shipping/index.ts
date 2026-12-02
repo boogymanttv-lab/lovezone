@@ -13,7 +13,7 @@ const norm = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N} ]/gu, " ").rep
 // Синхронизира офисите от API в локалния кеш (бързо търсене в checkout, без твърдо кодирани списъци)
 export async function syncOffices(carrier: CarrierCode) {
   const a = couriers[carrier];
-  if (!a.configured()) throw new Error(`${a.name}: липсват API данни за достъп`);
+  if (!a.configured() && !a.officesPublic) throw new Error(`${a.name}: нужен е акаунт при куриера`);
   const offices = await a.listOffices();
   if (!offices.length) throw new Error(`${a.name}: API върна празен списък`);
   const db = sql();
@@ -51,4 +51,23 @@ export async function getOffice(carrier: CarrierCode, code: string) {
   if (!hasDb() || !code) return null;
   const [r] = await sql()`select code, name, city, postcode, address, kind from courier_offices where carrier = ${carrier} and code = ${code}`;
   return (r as unknown as CourierOffice) ?? null;
+}
+
+// Обновява офисите веднъж седмично (вика се от дневния cron). Грешките не спират останалото.
+export async function refreshOfficesIfStale(days = 7) {
+  const out: Record<string, number | string> = {};
+  for (const c of Object.keys(couriers) as CarrierCode[]) {
+    const a = couriers[c];
+    if (!a.configured() && !a.officesPublic) continue;
+    const [r] = await sql()`select max(updated_at) as at from courier_offices where carrier = ${c}`;
+    const at = r?.at ? new Date(r.at as string).getTime() : 0;
+    if (Date.now() - at < days * 86_400_000) continue;
+    try {
+      out[c] = await syncOffices(c);
+    } catch (e) {
+      out[c] = (e as Error).message;
+      await sql()`insert into integration_errors (integration, operation, message) values (${c}, 'syncOffices', ${(e as Error).message})`.catch(() => {});
+    }
+  }
+  return out;
 }
