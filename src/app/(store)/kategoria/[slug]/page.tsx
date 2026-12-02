@@ -2,12 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/shared/PageIntro";
-import { ProductCard } from "@/components/shared/ProductCard";
-import { CategoryChips } from "@/components/shared/CategoryChips";
+import { CatalogView } from "@/components/shared/CatalogView";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { getStore } from "@/lib/content/store";
 import { categoryPath } from "@/lib/catalog/paths";
-import { childrenOf, countByCategory, productsIn, trail } from "@/lib/catalog/tree";
+import { productsIn, trail } from "@/lib/catalog/tree";
 import { breadcrumbLd, buildMeta } from "@/lib/seo";
 
 export const dynamicParams = true;
@@ -36,8 +35,6 @@ export default async function CategoryPage({ params }: P) {
   const cat = categories.find((c) => c.slug === slug);
   if (!cat) notFound();
   const list = productsIn(catalog, categories, cat.id);
-  const counts = countByCategory(catalog, categories);
-  const subs = childrenOf(categories, cat.id).filter((c) => (counts.get(c.id) ?? 0) > 0);
   const path = trail(categories, cat.id);
   const parent = path.length > 1 ? path[path.length - 2] : null;
   return (
@@ -51,19 +48,19 @@ export default async function CategoryPage({ params }: P) {
           </div>
         </div>
       )}
-      <CategoryChips items={subs} active={null} allLabel="Всички" showAll={false} />
-      {list.length ? (
-        <ul className="shell mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-4 md:gap-5 xl:grid-cols-5">
-          {list.map((c, i) => (
-            <li key={c.product.id}><ProductCard entry={c} flagshipSlug={store.product.slug} priority={i < 4} /></li>
-          ))}
-        </ul>
-      ) : (
-        <div className="shell mt-12">
-          <p className="max-w-xl font-serif text-[1.6rem] italic leading-snug">Скоро тук ще има продукти.</p>
-          <Link href="/magazin" className="btn-ghost mt-8 h-12 px-6 text-sm">Към продуктите</Link>
-        </div>
-      )}
+      <CatalogView
+        list={list}
+        categories={categories}
+        catalog={catalog}
+        flagshipSlug={store.product.slug}
+        activeId={cat.id}
+        empty={
+          <div>
+            <p className="max-w-xl font-serif text-[1.6rem] italic leading-snug">Скоро тук ще има продукти.</p>
+            <Link href="/magazin" className="btn-ghost mt-8 h-12 px-6 text-sm">Към продуктите</Link>
+          </div>
+        }
+      />
     </>
   );
 }
