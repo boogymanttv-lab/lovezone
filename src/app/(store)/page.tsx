@@ -1,7 +1,6 @@
 import { SplitHero } from "@/components/desktop/SplitHero";
 import { ScrollTopBar } from "@/components/desktop/ScrollTopBar";
 import { StickyBuyBar } from "@/components/mobile/StickyBuyBar";
-import { HeroLines } from "@/components/shared/HeroLines";
 import { TrustStrip } from "@/components/shared/TrustStrip";
 import { HomeShop } from "@/components/shared/HomeShop";
 import { HomeExplore, LatestPosts } from "@/components/shared/HomeExplore";
@@ -31,10 +30,7 @@ export default async function HomePage() {
     <>
       <JsonLd data={productLd(store)} />
       <ViewItem />
-      <div className="relative">
-        <HeroLines />
-        <SplitHero store={store} />
-      </div>
+      <SplitHero store={store} />
       <TrustStrip items={content.trust} />
       <HomeExplore />
       <HomeShop store={store} />
