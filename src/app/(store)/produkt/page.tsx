@@ -13,7 +13,7 @@ import { breadcrumbLd, buildMeta } from "@/lib/seo";
 export const generateMetadata = () =>
   buildMeta({
     title: "Какво включва LoveZone — настолна игра за двойки",
-    description: "Какво има в кутията, за кого е подходяща LoveZone и защо двойките я избират за вечер само за двама. Дискретна доставка.",
+    description: "Какво има в кутията, за кого е подходяща LoveZone и защо двойките я избират за вечер само за двама. Пакети, цени и дискретна доставка с Еконт и Спиди.",
     path: "/produkt",
   });
 

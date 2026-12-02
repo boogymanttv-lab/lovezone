@@ -11,7 +11,7 @@ import { breadcrumbLd, buildMeta } from "@/lib/seo";
 export const generateMetadata = () =>
   buildMeta({
     title: "Как се играе LoveZone — стъпка по стъпка",
-    description: "Правилата на LoveZone накратко: как започвате, как протича вечерта и какво ви трябва. Игра за двама, без подготовка.",
+    description: "Правилата на LoveZone накратко: как започвате, как протича вечерта и какво ви трябва. Игра с въпроси и малки предизвикателства само за двама, без подготовка.",
     path: "/kak-raboti",
   });
 

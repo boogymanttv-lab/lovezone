@@ -6,8 +6,8 @@ import { buildMeta } from "@/lib/seo";
 
 export const generateMetadata = () =>
   buildMeta({
-    title: "Общи условия | LoveZone",
-    description: "Общи условия на онлайн магазина LoveZone — данни за търговеца, поръчка, цени, доставка, право на отказ и рекламации.",
+    title: "Общи условия на онлайн магазина | LoveZone",
+    description: "Общи условия на онлайн магазина LoveZone — данни за търговеца, поръчка, цени, доставка, право на отказ, рекламации и разрешаване на спорове.",
     path: "/obshti-usloviya",
   });
 

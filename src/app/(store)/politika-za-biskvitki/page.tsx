@@ -7,7 +7,7 @@ import { buildMeta } from "@/lib/seo";
 export const generateMetadata = () =>
   buildMeta({
     title: "Политика за бисквитки | LoveZone",
-    description: "Какви бисквитки и подобни технологии използва LoveZone, кои доставчици, за колко време и как да промените избора си.",
+    description: "Какви бисквитки и подобни технологии използва LoveZone, кои доставчици ги поставят, за колко време се пазят и как да промените съгласието си.",
     path: "/politika-za-biskvitki",
   });
 

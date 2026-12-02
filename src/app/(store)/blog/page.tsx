@@ -11,7 +11,7 @@ export async function generateMetadata() {
   const posts = await listPublished(1);
   return buildMeta({
     title: "Блог за двойки — идеи за вечери и игри | LoveZone",
-    description: "Идеи за вечери само за двама, въпроси за разговор и съвети как да прекарвате качествено време заедно.",
+    description: "Идеи за вечери само за двама, въпроси за разговор, подаръци за половинката и съвети как да прекарвате качествено време заедно — от екипа на LoveZone.",
     path: "/blog",
     noindex: posts.length === 0,
   });

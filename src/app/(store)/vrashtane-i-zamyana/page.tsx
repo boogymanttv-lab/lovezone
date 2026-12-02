@@ -9,7 +9,7 @@ import { breadcrumbLd, buildMeta } from "@/lib/seo";
 export const generateMetadata = () =>
   buildMeta({
     title: "Връщане и замяна — право на отказ 14 дни | LoveZone",
-    description: "Право на отказ от договора в 14-дневен срок, стандартен формуляр, рекламации и онлайн заявка за връщане на LoveZone.",
+    description: "Право на отказ от договора в 14-дневен срок, стандартен формуляр, рекламации и онлайн заявка за връщане или замяна на поръчка от LoveZone.",
     path: "/vrashtane-i-zamyana",
   });
 

@@ -7,7 +7,7 @@ import { buildMeta } from "@/lib/seo";
 export const generateMetadata = () =>
   buildMeta({
     title: "Политика за поверителност | LoveZone",
-    description: "Как LoveZone обработва личните данни на клиентите: цели, основания, получатели, срокове и права по GDPR.",
+    description: "Как LoveZone обработва личните данни на клиентите: цели и основания, получатели, срокове за съхранение и правата ви по GDPR, включително достъп и изтриване.",
     path: "/poveritelnost",
   });
 

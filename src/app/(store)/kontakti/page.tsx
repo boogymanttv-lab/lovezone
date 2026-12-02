@@ -8,8 +8,8 @@ import { breadcrumbLd, buildMeta } from "@/lib/seo";
 
 export const generateMetadata = () =>
   buildMeta({
-    title: "Контакти | LoveZone",
-    description: "Свържете се с LoveZone по телефон, имейл или чрез формата. Данни за търговеца и работно време.",
+    title: "Контакти и обратна връзка | LoveZone",
+    description: "Свържете се с LoveZone по телефон, имейл или чрез формата за контакт. Данни за търговеца, адрес и работно време — отговаряме в рамките на работния ден.",
     path: "/kontakti",
   });
 

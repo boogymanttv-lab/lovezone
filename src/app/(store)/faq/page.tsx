@@ -7,8 +7,8 @@ import { breadcrumbLd, buildMeta, faqLd } from "@/lib/seo";
 
 export const generateMetadata = () =>
   buildMeta({
-    title: "Често задавани въпроси | LoveZone",
-    description: "Отговори за играта LoveZone, доставката, опаковката, плащането и връщането.",
+    title: "Често задавани въпроси за играта и доставката | LoveZone",
+    description: "Отговори на най-честите въпроси за играта LoveZone: какво има в кутията, как се играе, доставка, дискретна опаковка, плащане и връщане.",
     path: "/faq",
   });
 

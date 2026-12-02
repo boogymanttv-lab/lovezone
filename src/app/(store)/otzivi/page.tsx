@@ -12,7 +12,7 @@ export async function generateMetadata() {
   const { reviews } = await getStore();
   return buildMeta({
     title: "Отзиви за LoveZone от реални двойки",
-    description: "Какво казват двойките, които вече са играли LoveZone. Само реални отзиви с разрешение за публикуване.",
+    description: "Какво казват двойките, които вече са играли LoveZone. Само реални отзиви от клиенти, публикувани с тяхно разрешение, без измислени оценки.",
     path: "/otzivi",
     noindex: reviews.length === 0,
   });

@@ -8,7 +8,7 @@ import { breadcrumbLd, buildMeta } from "@/lib/seo";
 export const generateMetadata = () =>
   buildMeta({
     title: "Продукти — игри и подаръци за двойки | LoveZone",
-    description: "Всички продукти на LoveZone на едно място: настолни игри и подаръци за двойки. Дискретна доставка с Еконт и Спиди.",
+    description: "Всички продукти на LoveZone на едно място: настолни игри и подаръци за двойки. Дискретна доставка с Еконт и Спиди, наложен платеж или карта.",
     path: "/magazин".replace("магазин", "magazin"),
   });
 
