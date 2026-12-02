@@ -17,11 +17,23 @@ export function QtyStepper({ value, onChange, label }: { value: number; onChange
   );
 }
 
-export function FreeShippingMeter({ amountMinor }: { amountMinor: number }) {
+export function FreeShippingMeter({ amountMinor, compact = false, note }: { amountMinor: number; compact?: boolean; note?: string }) {
   const { shipping } = useStore();
   if (shipping.freeOverMinor === null) return null;
   const left = Math.max(0, shipping.freeOverMinor - amountMinor);
   const pct = Math.min(100, (amountMinor / shipping.freeOverMinor) * 100);
+  if (compact)
+    return (
+      <div>
+        <p className="text-xs text-ink-soft">
+          {left > 0 ? <>Още <b className="font-semibold text-ink">{formatMoney(left)}</b> до безплатна доставка</> : <span className="font-semibold text-wine">Доставката е безплатна</span>}
+          {note ? <span className="text-ink-mute"> · {note}</span> : null}
+        </p>
+        <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-white/10" aria-hidden>
+          <div className="h-full rounded-full bg-wine transition-[width] duration-700 ease-calm" style={{ width: `${Math.max(pct, 4)}%` }} />
+        </div>
+      </div>
+    );
   return (
     <div className="rounded-2xl border border-wine/30 bg-wine/10 px-4 py-3">
       <p className="text-[13px] text-ink-soft">

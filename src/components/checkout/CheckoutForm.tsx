@@ -229,8 +229,8 @@ function CheckoutInner() {
   const salesOff = !store.salesEnabled || anySoldOut;
 
   return (
-    <form onSubmit={submit} noValidate className="shell pb-10 pt-6 md:grid md:grid-cols-[1fr_420px] md:gap-16 md:pt-12 lg:grid-cols-[1fr_460px]">
-      <div className="-mx-5 mb-6 border-b border-cream-line bg-cream-deep px-5 md:hidden">
+    <form onSubmit={submit} noValidate className="shell pb-8 pt-4 md:grid md:grid-cols-[1fr_360px] md:items-start md:gap-10 md:pt-8 lg:grid-cols-[1fr_400px] [&_.field]:h-11">
+      <div className="-mx-5 mb-4 border-b border-cream-line bg-cream-deep px-5 md:hidden">
         <button type="button" onClick={() => setSummaryOpen((v) => !v)} className="flex w-full items-center justify-between py-4 text-sm" aria-expanded={summaryOpen} aria-controls="m-summary">
           <span className="text-wine underline decoration-gold underline-offset-4">{summaryOpen ? "Скрий" : "Покажи"} поръчката</span>
           <span className="font-serif text-xl tabular-nums">{formatMoney(q.totalMinor)}</span>
@@ -244,18 +244,19 @@ function CheckoutInner() {
       </div>
 
       <div>
-        <h1 className="text-[2.1rem] leading-tight md:text-display-l">Завършете поръчката</h1>
-        <p className="mt-2 text-sm text-ink-soft">Една стъпка — без регистрация.</p>
+        <h1 className="text-[1.6rem] leading-tight md:text-[2rem]">Завършете поръчката</h1>
+        <p className="mt-1 text-sm text-ink-soft">Една стъпка — без регистрация.</p>
 
         {cancelToken && (
-          <div className="mt-6 border-l-2 border-gold bg-cream-deep px-4 py-3 text-sm">
+          <div className="mt-4 border-l-2 border-gold bg-cream-deep px-4 py-3 text-sm">
             Плащането с карта не беше завършено. <button type="button" onClick={retryPayment} className="link">Опитай плащането отново</button> или направете нова поръчка.
           </div>
         )}
-        {salesOff && <p role="alert" className="mt-6 border-l-2 border-wine bg-wine-light px-4 py-3 text-sm text-wine">{anySoldOut ? "Някой от продуктите в количката временно е изчерпан. Премахнете го, за да продължите." : "Онлайн поръчките временно не са активни."}</p>}
-        {formError && <p role="alert" className="mt-6 border-l-2 border-wine bg-wine-light px-4 py-3 text-sm text-wine">{formError}</p>}
+        {salesOff && <p role="alert" className="mt-4 border-l-2 border-wine bg-wine-light px-4 py-3 text-sm text-wine">{anySoldOut ? "Някой от продуктите в количката временно е изчерпан. Премахнете го, за да продължите." : "Онлайн поръчките временно не са активни."}</p>}
+        {formError && <p role="alert" className="mt-4 border-l-2 border-wine bg-wine-light px-4 py-3 text-sm text-wine">{formError}</p>}
 
-        <section className="mt-8 space-y-4" aria-labelledby="k-h">
+        <div className="mt-5 grid gap-x-10 gap-y-6 lg:grid-cols-2">
+        <section className="space-y-3 lg:col-start-1 lg:row-start-1" aria-labelledby="k-h">
           <h2 id="k-h" className="eyebrow font-sans">1 · Данни за контакт</h2>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Име" error={err("firstName")}>
@@ -265,20 +266,22 @@ function CheckoutInner() {
               <input name="lastName" className="field" autoComplete="family-name" value={f.lastName} onChange={set("lastName")} aria-invalid={Boolean(err("lastName"))} required />
             </Field>
           </div>
-          <Field label="Телефон" error={err("phone")} hint="За връзка с куриера.">
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <Field label="Телефон" error={err("phone")}>
             <input name="phone" type="tel" inputMode="tel" className="field" autoComplete="tel" placeholder="08X XXX XXXX" value={f.phone} onChange={set("phone")} aria-invalid={Boolean(err("phone"))} required />
           </Field>
-          <Field label={payment === "card" ? "Имейл" : "Имейл (препоръчително)"} error={err("email")} hint="За потвърждение на поръчката и линк за проследяване.">
+          <Field label={payment === "card" ? "Имейл" : "Имейл (препоръчително)"} error={err("email")}>
             <input name="email" type="email" inputMode="email" className="field" autoComplete="email" value={f.email} onChange={set("email")} aria-invalid={Boolean(err("email"))} />
           </Field>
-          <label className="flex cursor-pointer items-start gap-3 text-sm text-ink-soft">
-            <input name="remind" type="checkbox" checked={remind} onChange={(e) => setRemind(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-wine" />
-            <span>Искам да получа напомняне по имейл, ако не завърша поръчката. (Можете да се откажете по всяко време.)</span>
+          </div>
+          <label className="flex cursor-pointer items-center gap-3 text-sm text-ink-soft">
+            <input name="remind" type="checkbox" checked={remind} onChange={(e) => setRemind(e.target.checked)} className="h-5 w-5 shrink-0 accent-wine" />
+            <span>Напомняне по имейл, ако не завърша поръчката.</span>
           </label>
           <input name="website" tabIndex={-1} autoComplete="off" className="hidden" value={f.website} onChange={set("website")} aria-hidden />
         </section>
 
-        <section className="mt-10 space-y-4" aria-labelledby="d-h">
+        <section className="space-y-3 lg:col-start-2 lg:row-start-1 lg:row-span-2" aria-labelledby="d-h">
           <h2 id="d-h" className="eyebrow font-sans">2 · Доставка</h2>
           {acc && acc.addresses.length > 0 && (
             <select className="field" aria-label="Запазени адреси" defaultValue="" onChange={(e) => applyAddr(e.target.value)}>
@@ -303,11 +306,11 @@ function CheckoutInner() {
             onChange={setDeliveryType}
             cols={1}
             options={[
-              { value: "office", title: "До офис или автомат", note: shipping.transitText, aside: free ? "Безплатно" : formatMoney(c.officeMinor) },
-              { value: "address", title: "До адрес", note: shipping.transitText, aside: free ? "Безплатно" : formatMoney(c.addressMinor) },
+              { value: "office", title: "До офис или автомат", aside: free ? "Безплатно" : formatMoney(c.officeMinor) },
+              { value: "address", title: "До адрес", aside: free ? "Безплатно" : formatMoney(c.addressMinor) },
             ]}
           />
-          <FreeShippingMeter amountMinor={afterDiscount} />
+          <FreeShippingMeter compact amountMinor={afterDiscount} note={shipping.transitText} />
           {deliveryType === "office" ? (
             <OfficePicker carrier={carrier} value={office} onChange={(v) => setOffice(v)} error={err("officeName")} />
           ) : (
@@ -323,21 +326,18 @@ function CheckoutInner() {
               <Field label="Улица и номер" error={err("address")}>
                 <input name="address" className="field" autoComplete="street-address" value={f.address} onChange={set("address")} aria-invalid={Boolean(err("address"))} />
               </Field>
-              <Field label="Блок, вход, етаж, ап. / указания (по желание)">
+              <Field label="Блок, вход, етаж, указания (по желание)">
                 <input name="addressNote" className="field" value={f.addressNote} onChange={set("addressNote")} />
               </Field>
             </>
           )}
-          <label className="flex cursor-pointer items-start gap-3 rounded-soft border border-cream-line bg-cream-deep p-4">
-            <input type="checkbox" checked={discreet} onChange={(e) => setDiscreet(e.target.checked)} className="mt-0.5 h-5 w-5 accent-wine" />
-            <span className="text-sm leading-5">
-              <span className="font-medium">Неутрална опаковка без лого</span>
-              <span className="block text-ink-mute">Без допълнително заплащане. Данните на подателя присъстват, както изисква куриерът.</span>
-            </span>
+          <label className="flex cursor-pointer items-center gap-3 text-sm">
+            <input type="checkbox" checked={discreet} onChange={(e) => setDiscreet(e.target.checked)} className="h-5 w-5 shrink-0 accent-wine" />
+            <span>Неутрална опаковка без лого <span className="text-ink-mute">· безплатно</span></span>
           </label>
         </section>
 
-        <section className="mt-10 space-y-4" aria-labelledby="p-h">
+        <section className="space-y-3 lg:col-start-1 lg:row-start-2" aria-labelledby="p-h">
           <h2 id="p-h" className="eyebrow font-sans">3 · Плащане</h2>
           <Choice
             name="payment"
@@ -351,21 +351,19 @@ function CheckoutInner() {
             ]}
           />
           <div>
-            <label htmlFor="promo" className="label">Промо код</label>
             <div className="flex gap-2">
-              <input id="promo" className="field uppercase" value={promoInput} onChange={(e) => setPromoInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), applyPromo())} />
-              <button type="button" onClick={applyPromo} className="btn-secondary h-field shrink-0 px-5 text-sm">Приложи</button>
+              <input id="promo" aria-label="Промо код" placeholder="Промо код" className="field uppercase" value={promoInput} onChange={(e) => setPromoInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), applyPromo())} />
+              <button type="button" onClick={applyPromo} className="btn-secondary h-11 shrink-0 px-5 text-sm">Приложи</button>
             </div>
             {(promoMsg || err("discountCode")) && <p className={`mt-1.5 text-xs ${promo && !err("discountCode") ? "text-ink-soft" : "text-wine"}`} role="status">{err("discountCode") ?? promoMsg}</p>}
           </div>
-          <Field label="Бележка към поръчката (по желание)">
-            <textarea name="notes" rows={2} className="field h-auto py-3" value={f.notes} onChange={set("notes")} />
-          </Field>
+          <textarea name="notes" rows={1} aria-label="Бележка към поръчката" placeholder="Бележка (по желание)" className="field !h-auto py-2.5" value={f.notes} onChange={set("notes")} />
         </section>
+        </div>
 
-        <div className="mt-8 md:hidden"><SummaryTotals t={q} promoLabel={promo?.label} /></div>
+        <div className="mt-5 md:hidden"><SummaryTotals t={q} promoLabel={promo?.label} /></div>
 
-        <div className="mt-8 space-y-3 text-sm leading-5">
+        <div className="mt-5 space-y-2 text-[13px] leading-5">
           <label className="flex cursor-pointer items-start gap-3">
             <input name="terms" type="checkbox" checked={terms} onChange={(e) => setTerms(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-wine" aria-invalid={Boolean(err("terms"))} />
             <span>Приемам <Link href="/obshti-usloviya" target="_blank" className="link">Общите условия</Link> и съм запознат/а с <Link href="/poveritelnost" target="_blank" className="link">Политиката за поверителност</Link>.</span>
@@ -378,7 +376,7 @@ function CheckoutInner() {
           {err("adult") && <p className="text-xs text-wine" role="alert">{err("adult")}</p>}
           <label className="flex cursor-pointer items-start gap-3 text-ink-soft">
             <input name="marketing" type="checkbox" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} className="mt-0.5 h-5 w-5 shrink-0 accent-wine" />
-            <span>Искам да получавам новини и оферти по имейл (по желание, можете да се откажете по всяко време).</span>
+            <span>Искам новини и оферти по имейл (по желание).</span>
           </label>
         </div>
 
@@ -388,21 +386,21 @@ function CheckoutInner() {
             <span>Запази адреса за следващи поръчки в акаунта ми.</span>
           </label>
         )}
-        <button type="submit" disabled={sending || salesOff} aria-busy={sending} className="btn-primary mt-6 h-14 w-full text-base">
+        <button type="submit" disabled={sending || salesOff} aria-busy={sending} className="btn-primary mt-4 min-h-12 w-full px-4 py-2 text-sm leading-tight md:text-base">
           {sending ? "Изпращане…" : payment === "card" ? `Поръчка със задължение за плащане · ${formatMoney(q.totalMinor)}` : `Поръчка със задължение за плащане · ${formatMoney(q.totalMinor)}`}
         </button>
-        <p className="mt-3 text-center text-xs text-ink-mute">{payment === "card" ? "Ще бъдете пренасочени към защитената страница на платежния оператор." : "Плащате на куриера при получаване."}</p>
+        <p className="mt-2 text-center text-xs text-ink-mute">{payment === "card" ? "Ще бъдете пренасочени към защитената страница на платежния оператор." : "Плащате на куриера при получаване."}</p>
       </div>
 
       <aside className="hidden md:block">
-        <div className="sticky top-8 bg-cream-deep p-8">
-          <h2 className="font-serif text-2xl">Вашата поръчка</h2>
-          <div className="mt-2"><SummaryLines lines={lines} onQty={setQty} /></div>
+        <div className="sticky top-6 bg-cream-deep p-5">
+          <h2 className="font-serif text-xl">Вашата поръчка</h2>
+          <div className="mt-1"><SummaryLines lines={lines} onQty={setQty} /></div>
           <SummaryTotals t={q} promoLabel={promo?.label} />
-          <ul className="mt-8 space-y-4 border-t border-cream-line pt-6">
+          <ul className="mt-5 space-y-3 border-t border-cream-line pt-4">
             {[
-              ["Неутрална опаковка", "Без лого и без изображения на продукта."],
-              ["Сигурно плащане", "Наложен платеж или карта при платежния оператор. Не съхраняваме данни за карти."],
+              ["Неутрална опаковка", "Без лого и без изображения."],
+              ["Сигурно плащане", "Наложен платеж или карта. Не съхраняваме данни за карти."],
               ["14 дни право на отказ", "Подробности в „Връщане и замяна“."],
             ].map(([h, p]) => (
               <li key={h} className="border-l border-gold pl-4">

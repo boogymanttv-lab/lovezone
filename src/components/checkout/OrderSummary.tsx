@@ -10,15 +10,15 @@ export function SummaryLines({ lines, image, onQty }: { lines: { code: string; q
   return (
     <ul className="divide-y divide-cream-line">
       {lines.map((l) => (
-        <li key={l.code} className="flex items-center gap-4 py-4">
-          <div className="relative h-[72px] w-[58px] shrink-0 overflow-hidden bg-cream-deep">
-            {(l.image ?? image) && <Image src={(l.image ?? image)!} alt="" fill sizes="58px" className="object-cover" />}
+        <li key={l.code} className="flex items-center gap-3 py-3">
+          <div className="relative h-[60px] w-[48px] shrink-0 overflow-hidden bg-cream-deep">
+            {(l.image ?? image) && <Image src={(l.image ?? image)!} alt="" fill sizes="48px" className="object-cover" />}
             <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1 text-[11px] font-semibold text-[#04121f]">{l.qty}</span>
           </div>
           <div className="flex-1">
-            <p className="font-serif text-lg leading-tight">{l.offer.title}</p>
+            <p className="font-serif text-base leading-tight">{l.offer.title}</p>
             <p className="text-xs text-ink-mute">{l.offer.short}</p>
-            {onQty && <div className="mt-2"><QtyStepper value={l.qty} label={l.offer.title} onChange={(n) => onQty(l.code, n)} /></div>}
+            {onQty && <div className="mt-1.5"><QtyStepper value={l.qty} label={l.offer.title} onChange={(n) => onQty(l.code, n)} /></div>}
           </div>
           <span className="text-sm tabular-nums">{formatMoney(l.offer.priceMinor * l.qty)}</span>
         </li>
@@ -29,7 +29,7 @@ export function SummaryLines({ lines, image, onQty }: { lines: { code: string; q
 
 export function SummaryTotals({ t, promoLabel, shippingKnown = true }: { t: T; promoLabel?: string; shippingKnown?: boolean }) {
   const row = (k: string, v: string, cls = "") => (
-    <div className={`flex justify-between py-1.5 text-sm ${cls}`}>
+    <div className={`flex justify-between py-1 text-sm ${cls}`}>
       <span className="text-ink-soft">{k}</span>
       <span className="tabular-nums">{v}</span>
     </div>

@@ -20,13 +20,13 @@ export function Choice<T extends string>({
   return (
     <fieldset>
       <legend className="label">{legend}</legend>
-      <div className={`grid gap-2.5 ${cols === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
+      <div className={`grid gap-2 ${cols === 2 ? "grid-cols-2" : "grid-cols-1"}`}>
         {options.map((o) => {
           const active = o.value === value;
           return (
             <label
               key={o.value}
-              className={`relative flex min-h-[56px] cursor-pointer items-center gap-3 rounded-soft border bg-cream-deep px-4 py-3 transition-all duration-200 ${
+              className={`relative flex min-h-[48px] cursor-pointer items-center gap-3 rounded-soft border bg-cream-deep px-3.5 py-2.5 transition-all duration-200 ${
                 active ? "border-wine" : "border-cream-line hover:border-ink/30"
               }`}
             >
