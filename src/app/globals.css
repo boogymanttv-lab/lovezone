@@ -13,7 +13,7 @@
   /* Палитра: неоново синьо (акценти), бордо (основни бутони и панели), съвсем леко розово (детайли) */
   --c-cream: 8 5 15; --c-cream-deep: 20 9 26; --c-cream-line: 62 28 54;
   --c-ink: 250 242 248; --c-ink-soft: 220 210 230; --c-ink-mute: 152 142 172;
-  --c-wine: 40 190 255; --c-wine-dark: 18 150 230; --c-wine-light: 6 30 48;
+  --c-wine: 0 209 255; --c-wine-dark: 0 150 255; --c-wine-light: 0 24 40;
   --c-gold: 255 200 222; --c-gold-dark: 255 168 200; --c-gold-soft: 255 226 238;
   --c-snow: 255 255 255;
   --r-soft: 14px;
@@ -42,32 +42,32 @@
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-shell px-5 md:px-12 2xl:px-16; }
-  .eyebrow { @apply font-sans text-eyebrow uppercase text-wine; }
-  .rule { @apply h-px w-16 bg-gradient-to-r from-wine to-gold; box-shadow: 0 0 10px rgb(40 190 255 / .7); }
+  .eyebrow { @apply font-sans text-eyebrow uppercase text-wine; text-shadow: 0 0 14px rgb(0 209 255 / .55); }
+  .rule { @apply h-px w-16 bg-gradient-to-r from-wine to-gold; box-shadow: 0 0 10px rgb(0 209 255 / .7); }
   /* Бутони — три нива:
      1) основен (бордо, леко сияние) — главното действие: „Добави в количката“, „Към поръчка“;
      2) вторичен (неоново синьо, контур) — „Купи сега“ и допълващи действия;
      3) тих (почти без рамка) — навигационни и второстепенни действия. */
   .btn { @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold transition-all duration-300 ease-calm disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn text-snow; background: linear-gradient(110deg, #6d0c2a, #8f1239 50%, #6d0c2a 100%); background-size: 220% 100%; box-shadow: 0 0 0 1px rgb(255 200 222 / .28) inset, 0 8px 28px -10px rgb(143 18 57 / .9), 0 0 20px -8px rgb(40 190 255 / .35); animation: flow 9s ease-in-out infinite; }
+  .btn-primary { @apply btn text-snow; background: linear-gradient(110deg, #6d0c2a, #8f1239 50%, #6d0c2a 100%); background-size: 220% 100%; box-shadow: 0 0 0 1px rgb(255 200 222 / .28) inset, 0 8px 28px -10px rgb(143 18 57 / .9), 0 0 20px -8px rgb(0 209 255 / .35); animation: flow 9s ease-in-out infinite; }
   .btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 226 238 / .28) 50%, transparent 62%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
-  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 0 1px rgb(255 200 222 / .5) inset, 0 12px 36px -10px rgb(160 20 66 / .95), 0 0 28px -4px rgb(40 190 255 / .5); }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 0 1px rgb(255 200 222 / .5) inset, 0 12px 36px -10px rgb(160 20 66 / .95), 0 0 28px -4px rgb(0 209 255 / .5); }
   .btn-primary:hover:not(:disabled)::after { transform: translateX(120%); }
   .btn-primary:active:not(:disabled) { transform: translateY(0) scale(.98); }
-  .btn-secondary { @apply btn border text-wine; border-color: rgb(40 190 255 / .75); background: rgb(40 190 255 / .08); box-shadow: 0 0 18px -6px rgb(40 190 255 / .55), 0 0 12px -6px rgb(40 190 255 / .45) inset; }
-  .btn-secondary:hover:not(:disabled) { background: rgb(40 190 255 / .18); color: #fff; border-color: rgb(120 215 255); box-shadow: 0 0 30px -4px rgb(40 190 255 / .75); }
+  .btn-secondary { @apply btn border text-wine; border-color: rgb(0 209 255 / .75); background: rgb(0 209 255 / .08); box-shadow: 0 0 18px -6px rgb(0 209 255 / .55), 0 0 12px -6px rgb(0 209 255 / .45) inset; }
+  .btn-secondary:hover:not(:disabled) { background: rgb(0 209 255 / .18); color: #fff; border-color: rgb(110 232 255); box-shadow: 0 0 34px -2px rgb(0 209 255 / .85); }
   .btn-ghost { @apply btn border border-cream-line bg-white/[.03] text-ink; }
-  .btn-ghost:hover:not(:disabled) { border-color: rgb(40 190 255 / .6); background: rgb(40 190 255 / .08); }
+  .btn-ghost:hover:not(:disabled) { border-color: rgb(0 209 255 / .6); background: rgb(0 209 255 / .08); }
   .btn-light { @apply btn bg-white; color: #6d0c2a; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .6); }
   .btn-light:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 40px -8px rgb(255 255 255 / .35); }
   /* Стъклени панели и неонови карти */
-  .glass { background: linear-gradient(160deg, rgb(48 10 30 / .8), rgb(12 6 18 / .88)); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgb(40 190 255 / .35); box-shadow: 0 0 0 1px rgb(255 255 255 / .04) inset, 0 0 60px -14px rgb(40 190 255 / .4), 0 30px 80px -20px rgb(0 0 0 / .8); }
+  .glass { background: linear-gradient(160deg, rgb(48 10 30 / .8), rgb(12 6 18 / .88)); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgb(0 209 255 / .35); box-shadow: 0 0 0 1px rgb(255 255 255 / .04) inset, 0 0 60px -14px rgb(0 209 255 / .4), 0 30px 80px -20px rgb(0 0 0 / .8); }
   .neon-card { @apply rounded-soft border border-cream-line bg-cream-deep/70; transition: border-color .3s, box-shadow .3s; }
-  .neon-card:hover { border-color: rgb(40 190 255 / .55); box-shadow: 0 0 30px -10px rgb(40 190 255 / .45); }
-  .neon-text { background: linear-gradient(100deg, #28beff, #7fdcff 55%, #ffc8de); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s ease-in-out infinite; }
-  .neon-panel { background: linear-gradient(120deg, #4f0820, #7d0f31 55%, #5a0a25); box-shadow: 0 0 60px -14px rgb(40 190 255 / .45), 0 0 0 1px rgb(40 190 255 / .25) inset; }
+  .neon-card:hover { border-color: rgb(0 209 255 / .55); box-shadow: 0 0 30px -10px rgb(0 209 255 / .45); }
+  .neon-text { background: linear-gradient(100deg, #00d9ff, #3d9bff 55%, #ffc8de); background-size: 200% 100%; filter: drop-shadow(0 0 10px rgb(0 209 255 / .5)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s ease-in-out infinite; }
+  .neon-panel { background: linear-gradient(120deg, #4f0820, #7d0f31 55%, #5a0a25); box-shadow: 0 0 60px -14px rgb(0 209 255 / .45), 0 0 0 1px rgb(0 209 255 / .25) inset; }
   .link { @apply underline decoration-gold decoration-1 underline-offset-4 hover:text-wine; }
-  .field { @apply h-field w-full rounded-soft border border-cream-line bg-cream-deep px-4 text-ink placeholder:text-ink-mute transition-all focus:border-wine focus:outline-none focus:shadow-[0_0_0_3px_rgb(40_190_255/.25)]; }
+  .field { @apply h-field w-full rounded-soft border border-cream-line bg-cream-deep px-4 text-ink placeholder:text-ink-mute transition-all focus:border-wine focus:outline-none focus:shadow-[0_0_0_3px_rgb(0_209_255/.25)]; }
   .label { @apply mb-1.5 block text-sm font-medium text-ink-soft; }
   .prose-lz { @apply max-w-prose text-[15px] leading-7 text-ink-soft; }
   .prose-lz h2 { @apply mt-12 mb-4 font-serif text-display-m text-ink; }
@@ -97,6 +97,7 @@ body::before { content: ""; position: fixed; inset: -10%; z-index: -1; pointer-e
 .theme-light .btn-ghost:hover:not(:disabled) { @apply border-ink bg-transparent; box-shadow: none; }
 .theme-light .field { @apply bg-white focus:shadow-none; }
 .theme-light .rule { box-shadow: none; }
+.theme-light .eyebrow { text-shadow: none; }
 
 /* Плавно отваряне на <details> */
 details > summary { list-style: none; cursor: pointer; }

@@ -27,7 +27,7 @@ export function Choice<T extends string>({
             <label
               key={o.value}
               className={`relative flex min-h-[56px] cursor-pointer items-center gap-3 rounded-soft border bg-cream-deep px-4 py-3 transition-all duration-200 ${
-                active ? "border-wine shadow-[0_0_0_1px_theme(colors.wine.DEFAULT),0_0_28px_-6px_rgb(40_190_255/.5)]" : "border-cream-line hover:border-ink/30"
+                active ? "border-wine shadow-[0_0_0_1px_theme(colors.wine.DEFAULT),0_0_28px_-6px_rgb(0_209_255/.5)]" : "border-cream-line hover:border-ink/30"
               }`}
             >
               <input type="radio" name={name} value={o.value} checked={active} onChange={() => onChange(o.value)} className="sr-only" />

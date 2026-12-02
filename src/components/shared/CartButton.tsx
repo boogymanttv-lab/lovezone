@@ -24,7 +24,7 @@ export function CartButton() {
       {count > 0 && (
         <span
           key={bump}
-          className="absolute right-0.5 top-1 flex h-[18px] min-w-[18px] animate-pop items-center justify-center rounded-full bg-wine px-1 text-[10px] shadow-[0_0_12px_rgba(40,190,255,.9)] font-semibold text-snow"
+          className="absolute right-0.5 top-1 flex h-[18px] min-w-[18px] animate-pop items-center justify-center rounded-full bg-wine px-1 text-[10px] shadow-[0_0_12px_rgba(0,209,255,.9)] font-semibold text-snow"
         >
           {count}
         </span>
