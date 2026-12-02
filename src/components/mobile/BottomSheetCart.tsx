@@ -18,7 +18,7 @@ export function BottomSheetCart() {
 
   return (
     <div className="fixed inset-0 z-[60] md:hidden" role="dialog" aria-modal="true" aria-label="Количка">
-      <button type="button" aria-label="Затвори" className="absolute inset-0 animate-fade bg-black/65 backdrop-blur-[3px]" onClick={close} />
+      <button type="button" aria-label="Затвори" className="absolute inset-0 animate-fade bg-black/65" onClick={close} />
       <div
         ref={sheet}
         className="absolute inset-x-0 bottom-0 flex max-h-[88vh] animate-rise flex-col rounded-t-[28px] transition-transform glass border-b-0"

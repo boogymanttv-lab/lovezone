@@ -18,7 +18,7 @@ export function CartDrawer() {
         type="button"
         tabIndex={open ? 0 : -1}
         aria-label="Затвори"
-        className={`absolute inset-0 bg-black/60 backdrop-blur-[3px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         onClick={close}
       />
       <aside

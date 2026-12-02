@@ -61,7 +61,7 @@
   .btn-light { @apply btn bg-white; color: #6d0c2a; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .6); }
   .btn-light:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 40px -8px rgb(255 255 255 / .35); }
   /* Стъклени панели и неонови карти */
-  .glass { background: linear-gradient(160deg, rgb(48 10 30 / .8), rgb(12 6 18 / .88)); -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%); border: 1px solid rgb(0 209 255 / .35); box-shadow: 0 0 0 1px rgb(255 255 255 / .04) inset, 0 0 60px -14px rgb(0 209 255 / .4), 0 30px 80px -20px rgb(0 0 0 / .8); }
+  .glass { background: linear-gradient(160deg, rgb(48 10 30 / .8), rgb(12 6 18 / .88)); border: 1px solid rgb(0 209 255 / .35); box-shadow: 0 0 0 1px rgb(255 255 255 / .04) inset, 0 0 60px -14px rgb(0 209 255 / .4), 0 30px 80px -20px rgb(0 0 0 / .8); }
   .neon-card { @apply rounded-soft border border-cream-line bg-cream-deep/70; transition: border-color .3s, box-shadow .3s; }
   .neon-card:hover { border-color: rgb(0 209 255 / .55); box-shadow: 0 0 30px -10px rgb(0 209 255 / .45); }
   .neon-text { background: linear-gradient(100deg, #00d9ff, #3d9bff 55%, #ffc8de); background-size: 200% 100%; filter: drop-shadow(0 0 10px rgb(0 209 255 / .5)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s ease-in-out infinite; }
