@@ -43,7 +43,7 @@ ${product.images.slice(1, 10).map((i) => `      <g:additional_image_link>${esc(a
       <g:brand>LoveZone</g:brand>
 ${product.gtin ? `      <g:gtin>${esc(product.gtin)}</g:gtin>` : "      <g:identifier_exists>no</g:identifier_exists>"}
       <g:google_product_category>Toys &amp; Games &gt; Games &gt; Board Games</g:google_product_category>
-      <g:product_type>Настолни игри за двойки</g:product_type>${product.minAge && product.minAge >= 18 ? "\n      <g:adult>yes</g:adult>" : ""}
+      <g:product_type>Настолни игри за двойки</g:product_type>${product.adultContent ? "\n      <g:adult>yes</g:adult>" : ""}
 ${shipping ? `      ${shipping}\n` : ""}    </item>`;
     })
     .join("\n");

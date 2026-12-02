@@ -21,6 +21,7 @@ create index if not exists categories_parent_idx on categories (parent_id);
 alter table products add column if not exists category_id uuid references categories(id) on delete set null;
 alter table products add column if not exists sort_order int not null default 0;
 alter table products add column if not exists short_text text not null default '';
+alter table products add column if not exists adult_content boolean not null default false;  -- за Google Merchant: само ако продуктът е сексуално внушаващ
 create index if not exists products_category_idx on products (category_id) where active;
 
 do $$

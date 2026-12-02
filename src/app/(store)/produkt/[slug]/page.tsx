@@ -60,8 +60,7 @@ export default async function CatalogProductPage({ params }: P) {
       <section aria-label={product.name} className="md:shell md:grid md:grid-cols-[55fr_45fr] md:gap-14 md:pt-8 lg:gap-20">
         <ProductGallery video={product.video} images={product.images} />
         <div className="px-5 pt-6 md:sticky md:top-[96px] md:self-start md:px-0 md:pt-0">
-          {product.minAge && <p className="eyebrow">{product.minAge}+</p>}
-          <h1 className="mt-2 font-serif text-[2.1rem] leading-[1.06] md:text-display-l">{product.fullName || product.name}</h1>
+          <h1 className="mt-0 font-serif text-[2.1rem] leading-[1.06] md:text-display-l">{product.fullName || product.name}</h1>
           <SelectedPrice className="mt-3 font-serif text-[1.9rem] md:text-[2.2rem]" />
           {product.subhead && <p className="mt-3 max-w-[46ch] text-[15px] leading-7 text-ink-soft">{product.subhead}</p>}
           <div id="paketi" className="mt-6 scroll-mt-24">

@@ -82,6 +82,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
                   <Input label="Ред в магазина (по-малко = по-напред)" name="sortOrder" type="number" defaultValue={p.sortOrder} />
                   <div className="flex flex-col justify-end gap-2">
                     <Check label="Активен (видим в магазина)" name="active" defaultChecked={pr.active as boolean} />
+                    <Check label="Сексуално внушаващ продукт (за Google: adult=yes, ограничава показването)" name="adultContent" defaultChecked={p.adultContent} />
                     <Check label="Потвърждавам, че текстовете и характеристиките отговарят на реалния продукт" name="contentConfirmed" defaultChecked={p.contentConfirmed} />
                   </div>
                 </div>

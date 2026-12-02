@@ -27,6 +27,7 @@ export const defaultProduct: Product = {
   categoryId: null,
   shortText: "Настолна игра за двойки с карти в няколко нива.",
   sortOrder: 0,
+  adultContent: false,
   seoTitle: "LoveZone — настолна игра за двойки | Дискретна доставка",
   seoDescription:
     "LoveZone е настолна игра за двойки с карти в няколко нива. Дискретна опаковка, доставка с Еконт и Спиди, наложен платеж или карта.",

@@ -26,6 +26,7 @@ export const mapProduct = (r: Row): Product => ({
   categoryId: (r.category_id as string | null) ?? null,
   shortText: (r.short_text as string | null) ?? "",
   sortOrder: (r.sort_order as number | null) ?? 0,
+  adultContent: Boolean(r.adult_content),
 });
 
 export const mapCategory = (r: Row): Category => ({

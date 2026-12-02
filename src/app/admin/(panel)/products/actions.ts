@@ -64,6 +64,7 @@ export async function saveProduct(f: FormData) {
     category_id: str(f, "categoryId") || null,
     sort_order: int(f, "sortOrder") || 0,
     active: bool(f, "active"),
+    adult_content: bool(f, "adultContent"),
   };
   if (!after.name || !after.full_name) back(P0, { err: "Името е задължително" });
   if (!isValidSlug(after.slug)) back(P0, { err: "Адресът (slug) е с малки латински букви, цифри и тирета" });

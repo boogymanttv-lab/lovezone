@@ -20,6 +20,7 @@ export type Product = {
   categoryId: string | null;
   shortText: string;
   sortOrder: number;
+  adultContent: boolean; // само за Google Merchant (adult=yes)
 };
 
 export type Category = {
