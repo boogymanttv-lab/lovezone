@@ -6,8 +6,8 @@ type Redirect = { source: string; destination: string; permanent: true };
 export const shopifyRedirects: Redirect[] = [
   // Продукти и колекции -> главната продуктова страница
   { source: "/products/:slug*", destination: "/", permanent: true },
-  { source: "/collections/:slug*", destination: "/", permanent: true },
-  { source: "/collections", destination: "/", permanent: true },
+  { source: "/collections/:slug*", destination: "/magazin", permanent: true },
+  { source: "/collections", destination: "/magazin", permanent: true },
   // Количка / checkout на Shopify
   { source: "/cart", destination: "/porachka", permanent: true },
   { source: "/checkouts/:path*", destination: "/porachka", permanent: true },

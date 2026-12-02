@@ -6,13 +6,13 @@ import { QtyStepper } from "../shared/CartContents";
 
 type T = { subtotalMinor: number; discountMinor: number; shippingMinor: number; codFeeMinor: number; totalMinor: number };
 
-export function SummaryLines({ lines, image, onQty }: { lines: { code: string; qty: number; offer: Offer }[]; image?: string; onQty?: (code: string, n: number) => void }) {
+export function SummaryLines({ lines, image, onQty }: { lines: { code: string; qty: number; offer: Offer; image?: string | null }[]; image?: string; onQty?: (code: string, n: number) => void }) {
   return (
     <ul className="divide-y divide-cream-line">
       {lines.map((l) => (
         <li key={l.code} className="flex items-center gap-4 py-4">
           <div className="relative h-[72px] w-[58px] shrink-0 overflow-hidden bg-cream-deep">
-            {image && <Image src={image} alt="" fill sizes="58px" className="object-cover" />}
+            {(l.image ?? image) && <Image src={(l.image ?? image)!} alt="" fill sizes="58px" className="object-cover" />}
             <span className="absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-wine px-1 text-[11px] text-snow">{l.qty}</span>
           </div>
           <div className="flex-1">

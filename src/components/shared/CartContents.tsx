@@ -38,7 +38,6 @@ export function FreeShippingMeter({ amountMinor }: { amountMinor: number }) {
 }
 
 export function CartContents({ onClose }: { onClose: () => void }) {
-  const { product } = useStore();
   const lines = useCartLines();
   const setQty = useCart((s) => s.setQty);
   const subtotal = lines.reduce((s, l) => s + l.offer.priceMinor * l.qty, 0);
@@ -60,13 +59,13 @@ export function CartContents({ onClose }: { onClose: () => void }) {
         {lines.map((l) => (
           <li key={l.code} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 shadow-[0_0_24px_-12px_rgba(255,45,85,.5)]">
             <div className="relative h-24 w-[76px] shrink-0 overflow-hidden rounded-xl bg-cream-deep ring-1 ring-wine/40">
-              {product.images[0] && <Image src={product.images[0].src} alt="" fill sizes="76px" className="object-cover" />}
+              {l.image && <Image src={l.image} alt="" fill sizes="76px" className="object-cover" />}
             </div>
             <div className="flex flex-1 flex-col">
               <div className="flex justify-between gap-3">
                 <div>
                   <p className="font-serif text-base font-semibold leading-tight">{l.offer.title}</p>
-                  <p className="mt-0.5 text-xs text-ink-mute">{l.offer.short}</p>
+                  <p className="mt-0.5 text-xs text-ink-mute">{[l.productName !== l.offer.title ? l.productName : "", l.offer.short].filter(Boolean).join(" · ")}</p>
                 </div>
                 <p className="text-sm font-semibold tabular-nums text-ink">{formatMoney(l.offer.priceMinor * l.qty)}</p>
               </div>

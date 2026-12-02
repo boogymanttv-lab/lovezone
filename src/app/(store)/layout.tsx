@@ -9,6 +9,7 @@ import { SubscribePopup } from "@/components/marketing/SubscribePopup";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { getStore, toClientStore } from "@/lib/content/store";
 import { organizationLd } from "@/lib/seo";
+import { countByCategory, topLevel } from "@/lib/catalog/tree";
 
 // Готови (статични) страници: обновяват се веднага при запис в админа и най-много на 5 минути
 export const revalidate = 300;
@@ -16,6 +17,7 @@ export const revalidate = 300;
 export default async function StoreLayout({ children }: { children: React.ReactNode }) {
   const store = await getStore();
   const v = store.settings.store.consentVersion;
+  const counts = countByCategory(store.catalog, store.categories);
   return (
     <StoreProvider value={toClientStore(store)}>
       <PublicChromeHead version={v} />
@@ -27,7 +29,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <Header />
       <main id="main">{children}</main>
       <div className="pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0">
-        <Footer settings={store.settings} />
+        <Footer settings={store.settings} categories={topLevel(store.categories).filter((c) => (counts.get(c.id) ?? 0) > 0)} />
       </div>
       <BottomNav />
       <BottomSheetCart />

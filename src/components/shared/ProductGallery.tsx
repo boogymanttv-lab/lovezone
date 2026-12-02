@@ -5,13 +5,14 @@ import { FitImage } from "./FitImage";
 import { useStore } from "./StoreProvider";
 
 // Една галерия за всички устройства: на мобилен — плъзгане с палец (4:5), на десктоп — голяма снимка + миниатюри.
-export function ProductGallery({ video }: { video?: { src: string; poster: string } | null }) {
+export function ProductGallery({ video, images }: { video?: { src: string; poster: string } | null; images?: { src: string; alt: string }[] }) {
   const { product } = useStore();
+  const list = images ?? product.images;
   const track = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const slides = [
-    ...product.images.map((i) => ({ kind: "image" as const, ...i })),
-    ...(video ? [{ kind: "video" as const, src: video.src, alt: "Видео на LoveZone", poster: video.poster }] : []),
+    ...list.map((i) => ({ kind: "image" as const, ...i })),
+    ...(video ? [{ kind: "video" as const, src: video.src, alt: "Видео на продукта", poster: video.poster }] : []),
   ];
 
   useEffect(() => {

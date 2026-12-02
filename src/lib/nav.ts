@@ -1,6 +1,6 @@
 // Основна навигация — общо за хедъра (десктоп и мобилно меню)
 export const mainNav: { href: string; label: string }[] = [
-  { href: "/produkt", label: "Продукт" },
+  { href: "/magazin", label: "Магазин" },
   { href: "/kak-raboti", label: "Как работи" },
   { href: "/otzivi", label: "Отзиви" },
   { href: "/dostavka-i-plashtane", label: "Доставка" },

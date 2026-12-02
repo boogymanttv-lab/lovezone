@@ -9,8 +9,9 @@ import { useSelectedOffer, useStore } from "./StoreProvider";
 type Props = { mode?: "cart" | "checkout"; className?: string; label?: string; id?: string };
 
 export function AddToCartButton({ mode = "cart", className = "", label, id }: Props) {
-  const { offers, salesEnabled, soldOut } = useStore();
+  const { offers, products, salesEnabled } = useStore();
   const offer = useSelectedOffer();
+  const soldOut = Boolean(products[offer.productId]?.soldOut);
   const add = useCart((s) => s.add);
   const setOpen = useCart((s) => s.setOpen);
   const router = useRouter();

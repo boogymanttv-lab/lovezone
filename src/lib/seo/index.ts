@@ -3,7 +3,8 @@ import type { Metadata } from "next";
 import { cache } from "react";
 import { failSoft, hasDb, markBuildDbDown, retryAtBuild, sql } from "@/lib/db/client";
 import { getStore } from "@/lib/content/store";
-import type { Content, Settings, StoreData } from "@/lib/types";
+import type { CatalogProduct, Content, Settings, StoreData } from "@/lib/types";
+import { productPath } from "@/lib/catalog/paths";
 import { siteUrl } from "./site-url";
 
 type MetaInput = {
@@ -75,11 +76,15 @@ export function organizationLd(s: Settings) {
   };
 }
 
-export function productLd(store: StoreData) {
-  const { product, offers, settings, reviews } = store;
+export function productLd(store: StoreData, entry?: CatalogProduct) {
+  const { settings } = store;
+  const flagship = !entry || entry.product.id === store.product.id;
+  const { product, offers, inventory } = entry ?? { product: store.product, offers: store.offers, inventory: store.inventory };
+  const reviews = flagship ? store.reviews : []; // отзивите са за водещия продукт
+  const path = productPath(product.slug, store.product.slug);
   const sh = settings.shipping;
   const multi = offers.length > 1;
-  const availability = store.inventory.trackStock && store.inventory.stock <= 0 ? "https://schema.org/OutOfStock" : "https://schema.org/InStock";
+  const availability = inventory.trackStock && inventory.stock <= 0 ? "https://schema.org/OutOfStock" : "https://schema.org/InStock";
   // Условията за доставка/връщане се публикуват само ако търговецът ги е потвърдил
   const shippingDetails = sh.confirmed
     ? {
@@ -105,7 +110,7 @@ export function productLd(store: StoreData) {
     priceCurrency: "EUR",
     availability,
     itemCondition: "https://schema.org/NewCondition",
-    url: siteUrl(),
+    url: abs(path),
     seller: { "@id": abs("/#organization") },
     ...(shippingDetails ? { shippingDetails } : {}),
     ...(returnPolicy ? { hasMerchantReturnPolicy: returnPolicy } : {}),
@@ -113,7 +118,7 @@ export function productLd(store: StoreData) {
   const ld: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": abs("/#product"),
+    "@id": abs(`${flagship ? "/" : path}#product`),
     name: product.fullName,
     description: product.subhead,
     brand: { "@type": "Brand", name: "LoveZone" },

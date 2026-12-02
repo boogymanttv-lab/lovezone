@@ -19,9 +19,9 @@ const I = ({ k }: { k: Icon }) => (
   </svg>
 );
 
-const tabs: { href: string; label: string; icon: Icon }[] = [
+const tabs: { href: string; label: string; icon: Icon; also?: string[] }[] = [
   { href: "/", label: "Начало", icon: "home" },
-  { href: "/produkt", label: "Продукт", icon: "box" },
+  { href: "/magazin", label: "Магазин", icon: "box", also: ["/produkt", "/kategoria"] },
   { href: "/blog", label: "Блог", icon: "pen" },
 ];
 
@@ -54,7 +54,7 @@ export function BottomNav() {
     };
   }, [open]);
 
-  const active = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+  const active = (href: string, also: string[] = []) => (href === "/" ? path === "/" : [href, ...also].some((h) => path.startsWith(h)));
   const inMore = more.some((m) => path.startsWith(m.href));
   const cls = (on: boolean) => `flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] ${on ? "text-wine" : "text-ink-soft"}`;
 
@@ -66,7 +66,7 @@ export function BottomNav() {
       >
         <div className="flex h-[58px]">
           {tabs.map((t) => (
-            <Link key={t.href} href={t.href} aria-current={active(t.href) ? "page" : undefined} className={cls(active(t.href))}>
+            <Link key={t.href} href={t.href} aria-current={active(t.href, t.also) ? "page" : undefined} className={cls(active(t.href, t.also))}>
               <I k={t.icon} />
               {t.label}
             </Link>

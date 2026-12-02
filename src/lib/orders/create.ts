@@ -53,9 +53,9 @@ export async function createOrder(d: OrderData, ctx: Ctx): Promise<CreateResult>
 
   try {
     await db.begin(async (tx: Tx) => {
-      const [product] = await tx`select id from products where active order by created_at limit 1`;
-      if (!product) throw new OrderError("Продуктът не е наличен", 503);
-      const offers = (await tx`select * from product_offers where product_id = ${product.id as string} and active`).map(mapOffer);
+      // Пакети от всички активни продукти — в една поръчка могат да са смесени
+      const offers = (await tx`select po.* from product_offers po join products p on p.id = po.product_id where po.active and p.active`).map(mapOffer);
+      if (!offers.length) throw new OrderError("Продуктът не е наличен", 503);
 
       // Отстъпка — заключваме реда, за да не се надвиши лимитът при паралелни поръчки
       let discount = null as Awaited<ReturnType<typeof findDiscount>> | null;
@@ -69,11 +69,21 @@ export async function createOrder(d: OrderData, ctx: Ctx): Promise<CreateResult>
       const q = quote({ lines: d.lines, offers, shipping: settings.shipping, carrier: d.carrier, deliveryType: d.deliveryType, payment: d.payment, discount: rule });
       if (q.discountError) throw new OrderError(q.discountError, 400, { discountCode: q.discountError });
 
-      // Наличност (заключване на реда)
-      const units = q.items.reduce((s, i) => s + i.offer.units * i.qty, 0);
-      const [inv] = await tx`select stock, track_stock from inventory where product_id = ${product.id as string} for update`;
-      if (inv?.track_stock && (inv.stock as number) < units)
-        throw new OrderError((inv.stock as number) > 0 ? `Наличността е ${inv.stock} бр. Намалете количеството.` : "Продуктът временно е изчерпан.", 409);
+      // Наличност по продукт (заключваме редовете в еднакъв ред, за да няма взаимно блокиране)
+      const unitsByProduct = new Map<string, number>();
+      for (const i of q.items) unitsByProduct.set(i.offer.productId, (unitsByProduct.get(i.offer.productId) ?? 0) + i.offer.units * i.qty);
+      const tracked = new Map<string, number>(); // productId → единици за изписване
+      for (const productId of [...unitsByProduct.keys()].sort()) {
+        const units = unitsByProduct.get(productId)!;
+        const [inv] = await tx`select stock, track_stock from inventory where product_id = ${productId} for update`;
+        if (!inv?.track_stock) continue;
+        if ((inv.stock as number) < units) {
+          const [pr] = await tx`select name from products where id = ${productId}`;
+          const name = (pr?.name as string) ?? "Продуктът";
+          throw new OrderError((inv.stock as number) > 0 ? `${name}: наличността е ${inv.stock} бр. Намалете количеството.` : `${name} временно е изчерпан.`, 409);
+        }
+        tracked.set(productId, units);
+      }
 
       const [customer] = await tx`
         insert into customers (phone, first_name, last_name, email)
@@ -148,9 +158,9 @@ export async function createOrder(d: OrderData, ctx: Ctx): Promise<CreateResult>
         await tx`insert into discount_redemptions (code_id, order_id, customer_phone) values (${discount.id}, ${orderId}, ${d.phone})`;
       }
 
-      if (inv?.track_stock) {
-        const [after] = await tx`update inventory set stock = stock - ${units}, updated_at = now() where product_id = ${product.id as string} returning stock`;
-        await tx`insert into stock_movements (product_id, delta, reason, order_id, stock_after) values (${product.id as string}, ${-units}, 'order', ${orderId}, ${after.stock as number})`;
+      for (const [productId, units] of tracked) {
+        const [after] = await tx`update inventory set stock = stock - ${units}, updated_at = now() where product_id = ${productId} returning stock`;
+        await tx`insert into stock_movements (product_id, delta, reason, order_id, stock_after) values (${productId}, ${-units}, 'order', ${orderId}, ${after.stock as number})`;
       }
 
       if (settings.store.nextOrderPercent > 0) {

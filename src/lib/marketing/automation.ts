@@ -1,6 +1,6 @@
 import "server-only";
 import { sql } from "@/lib/db/client";
-import { loadSettings, getStore } from "@/lib/content/store";
+import { allOffers, loadSettings, getStore } from "@/lib/content/store";
 import { buildItems, PricingError, type CartLine } from "@/lib/pricing";
 import { friendlyCode, randomToken } from "@/lib/security/tokens";
 import { hmac, orderToken } from "@/lib/security/secret";
@@ -54,7 +54,7 @@ export async function captureCart(rawEmail: string, rawLines: CartLine[]): Promi
   if (!auto.cartEnabled) return { ok: true, scheduled: false };
   let items;
   try {
-    items = buildItems(Array.isArray(rawLines) ? rawLines.slice(0, 10).map((l) => ({ code: String(l.code), qty: Number(l.qty) })) : [], store.offers);
+    items = buildItems(Array.isArray(rawLines) ? rawLines.slice(0, 10).map((l) => ({ code: String(l.code), qty: Number(l.qty) })) : [], allOffers(store));
   } catch (e) {
     return { ok: false, error: e instanceof PricingError ? e.message : "Невалидна количка" };
   }

@@ -17,10 +17,27 @@ export type Product = {
   contentConfirmed: boolean;
   seoTitle: string | null;
   seoDescription: string | null;
+  categoryId: string | null;
+  shortText: string;
+  sortOrder: number;
+};
+
+export type Category = {
+  id: string;
+  parentId: string | null;
+  slug: string;
+  name: string;
+  description: string;
+  image: string;
+  seoTitle: string | null;
+  seoDescription: string | null;
+  sortOrder: number;
+  active: boolean;
 };
 
 export type Offer = {
   id: string;
+  productId: string;
   code: OfferCode;
   title: string;
   short: string;
@@ -126,10 +143,19 @@ export type PublicReview = {
   verified: boolean;
 };
 
+export type Inventory = { stock: number; trackStock: boolean };
+
+// Продукт с пакетите и наличността му
+export type CatalogProduct = { product: Product; offers: Offer[]; inventory: Inventory };
+
 export type StoreData = {
+  // Основният (водещ) продукт — показва се на началната страница
   product: Product;
   offers: Offer[];
-  inventory: { stock: number; trackStock: boolean };
+  inventory: Inventory;
+  // Всички активни продукти (включително водещия) и категориите
+  catalog: CatalogProduct[];
+  categories: Category[];
   settings: Settings;
   content: Content;
   reviews: PublicReview[];
@@ -139,10 +165,13 @@ export type StoreData = {
 // Публичната (несекретна) част, която се подава на клиентските компоненти
 export type ClientStore = {
   product: Pick<Product, "name" | "fullName" | "images" | "minAge">;
+  // Пакетите на ВСИЧКИ активни продукти (количката може да е смесена)
   offers: Offer[];
+  // За ред в количката: име/снимка по продукт
+  products: Record<string, { name: string; slug: string; image: string | null; soldOut: boolean }>;
   shipping: ShippingSettings;
   salesEnabled: boolean;
-  soldOut: boolean;
+  mainProductId: string;
   contact: Pick<ContactSettings, "phone" | "email">;
   consentVersion: string;
 };

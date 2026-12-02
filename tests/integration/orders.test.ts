@@ -59,7 +59,7 @@ run("поръчки срещу реален Postgres", () => {
     const r = await createOrder(input({ lines: [{ code: "duo", qty: 1 }] }), ctx);
     const [{ stock: after }] = await db`select stock from inventory`;
     expect(after).toBe(before - 2);
-    await expect(createOrder(input({ lines: [{ code: "single", qty: 10 }] }), ctx)).rejects.toThrow(/Наличността|изчерпан/);
+    await expect(createOrder(input({ lines: [{ code: "single", qty: 10 }] }), ctx)).rejects.toThrow(/аличността|изчерпан/);
     await changeStatus(r.orderId, "cancelled", actor, "тест");
     const [{ stock: restored }] = await db`select stock from inventory`;
     expect(restored).toBe(before);

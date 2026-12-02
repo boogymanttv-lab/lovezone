@@ -22,6 +22,19 @@ export function useStore() {
   return v;
 }
 
+// Страница на продукт задава за кой продукт са селекторът за пакети, цената и бутоните; извън нея — водещият продукт
+const ScopeCtx = createContext<string | null>(null);
+export function ProductScope({ productId, children }: { productId: string; children: React.ReactNode }) {
+  return <ScopeCtx.Provider value={productId}>{children}</ScopeCtx.Provider>;
+}
+
+export function useScopeOffers(): Offer[] {
+  const { offers, mainProductId } = useStore();
+  const scope = useContext(ScopeCtx) ?? mainProductId;
+  const own = offers.filter((o) => o.productId === scope);
+  return own.length ? own : offers;
+}
+
 export const defaultOffer = (offers: Offer[]) => offers.find((o) => o.badge) ?? offers[0];
 
 export function useMounted() {
@@ -31,7 +44,7 @@ export function useMounted() {
 }
 
 export function useSelectedOffer(): Offer {
-  const { offers } = useStore();
+  const offers = useScopeOffers();
   const selected = useCart((s) => s.selected);
   const mounted = useMounted();
   const found = mounted && selected ? offers.find((o) => o.code === selected) : null;
@@ -40,12 +53,13 @@ export function useSelectedOffer(): Offer {
 
 // Редовете в количката, свързани с актуалните пакети (след mount, за да няма hydration разлики)
 export function useCartLines() {
-  const { offers } = useStore();
+  const { offers, products } = useStore();
   const lines = useCart((s) => s.lines);
   const mounted = useMounted();
   if (!mounted) return [];
   return lines.flatMap((l) => {
     const offer = offers.find((o) => o.code === l.code);
-    return offer ? [{ ...l, offer }] : [];
+    const pr = offer ? products[offer.productId] : undefined;
+    return offer ? [{ ...l, offer, image: pr?.image ?? null, productName: pr?.name ?? "", soldOut: Boolean(pr?.soldOut) }] : [];
   });
 }

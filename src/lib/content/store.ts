@@ -2,7 +2,8 @@ import { ensureKeys } from "@/lib/integrations/keys";
 import "server-only";
 import { cache } from "react";
 import { defaultContent, defaultOffers, defaultProduct, defaultSettings } from "@/data/defaults";
-import type { ClientStore, Content, Offer, Product, PublicReview, Settings, StoreData } from "@/lib/types";
+import type { CatalogProduct, Category, ClientStore, Content, Inventory, Offer, Product, PublicReview, Settings, StoreData } from "@/lib/types";
+import { ensureCatalogTables } from "@/lib/catalog/schema";
 import { failSoft, hasDb, markBuildDbDown, retryAtBuild, sql, withTimeout } from "@/lib/db/client";
 
 type Row = Record<string, unknown>;
@@ -22,10 +23,27 @@ export const mapProduct = (r: Row): Product => ({
   contentConfirmed: Boolean(r.content_confirmed),
   seoTitle: (r.seo_title as string | null) ?? null,
   seoDescription: (r.seo_description as string | null) ?? null,
+  categoryId: (r.category_id as string | null) ?? null,
+  shortText: (r.short_text as string | null) ?? "",
+  sortOrder: (r.sort_order as number | null) ?? 0,
+});
+
+export const mapCategory = (r: Row): Category => ({
+  id: r.id as string,
+  parentId: (r.parent_id as string | null) ?? null,
+  slug: r.slug as string,
+  name: r.name as string,
+  description: (r.description as string) ?? "",
+  image: (r.image as string) ?? "",
+  seoTitle: (r.seo_title as string | null) ?? null,
+  seoDescription: (r.seo_description as string | null) ?? null,
+  sortOrder: (r.sort_order as number) ?? 0,
+  active: Boolean(r.active),
 });
 
 export const mapOffer = (r: Row): Offer => ({
   id: r.id as string,
+  productId: r.product_id as string,
   code: r.code as string,
   title: r.title as string,
   short: r.short as string,
@@ -74,6 +92,8 @@ const fallback = (): StoreData => ({
   product: defaultProduct,
   offers: defaultOffers,
   inventory: { stock: 0, trackStock: false },
+  catalog: [{ product: defaultProduct, offers: defaultOffers, inventory: { stock: 0, trackStock: false } }],
+  categories: [],
   settings: defaultSettings,
   content: defaultContent,
   reviews: [],
@@ -101,49 +121,73 @@ export const getStore = cache(async (): Promise<StoreData> => {
 });
 
 async function readStore(): Promise<StoreData> {
-  {
-    const db = sql();
-    const [p] = await db`select * from products where active order by created_at limit 1`;
-    if (!p) return fallback();
-    const [offers, inv, settings, content, reviews] = await Promise.all([
-      db`select * from product_offers where product_id = ${p.id as string} and active order by sort_order, price_minor`,
-      db`select stock, track_stock from inventory where product_id = ${p.id as string}`,
-      loadSettings(),
-      loadContent(),
-      db`select id, author, city, rating, title, body, review_date, verified_purchase from reviews
-         where status = 'approved' and permission order by review_date desc limit 30`,
-    ]);
-    return {
+  const db = sql();
+  await ensureCatalogTables();
+  const prods = await db`select * from products where active order by sort_order, created_at`;
+  if (!prods.length) return fallback();
+  const ids = prods.map((p) => p.id as string);
+  const [offers, inv, cats, settings, content, reviews] = await Promise.all([
+    db`select * from product_offers where product_id in ${db(ids)} and active order by sort_order, price_minor`,
+    db`select product_id, stock, track_stock from inventory where product_id in ${db(ids)}`,
+    db`select * from categories where active order by sort_order, name`,
+    loadSettings(),
+    loadContent(),
+    db`select id, author, city, rating, title, body, review_date, verified_purchase from reviews
+       where status = 'approved' and permission order by review_date desc limit 30`,
+  ]);
+  const invBy = new Map<string, Inventory>(inv.map((i) => [i.product_id as string, { stock: i.stock as number, trackStock: Boolean(i.track_stock) }]));
+  const catalog: CatalogProduct[] = prods
+    .map((p) => ({
       product: mapProduct(p),
-      offers: offers.map(mapOffer),
-      inventory: inv[0] ? { stock: inv[0].stock as number, trackStock: Boolean(inv[0].track_stock) } : { stock: 0, trackStock: false },
-      settings,
-      content,
-      reviews: reviews.map(
-        (r): PublicReview => ({
-          id: r.id as string,
-          author: r.author as string,
-          city: (r.city as string | null) ?? null,
-          rating: r.rating as number,
-          title: r.title as string,
-          body: r.body as string,
-          date: new Date(r.review_date as string).toISOString().slice(0, 10),
-          verified: Boolean(r.verified_purchase),
-        }),
-      ),
-      fromDatabase: true,
-    };
-  }
+      offers: offers.filter((o) => o.product_id === p.id).map(mapOffer),
+      inventory: invBy.get(p.id as string) ?? { stock: 0, trackStock: false },
+    }))
+    .filter((c) => c.offers.length > 0);
+  // Продукт без активни пакети не може да се купи, но остава видим само ако е водещият
+  const flagship = catalog[0] ?? { product: mapProduct(prods[0]), offers: [], inventory: { stock: 0, trackStock: false } };
+  return {
+    product: flagship.product,
+    offers: flagship.offers,
+    inventory: flagship.inventory,
+    catalog,
+    categories: cats.map(mapCategory),
+    settings,
+    content,
+    reviews: reviews.map(
+      (r): PublicReview => ({
+        id: r.id as string,
+        author: r.author as string,
+        city: (r.city as string | null) ?? null,
+        rating: r.rating as number,
+        title: r.title as string,
+        body: r.body as string,
+        date: new Date(r.review_date as string).toISOString().slice(0, 10),
+        verified: Boolean(r.verified_purchase),
+      }),
+    ),
+    fromDatabase: true,
+  };
 }
 
+export const allOffers = (s: StoreData): Offer[] => s.catalog.flatMap((c) => c.offers);
+
+// Продуктът е изчерпан, ако следим наличността и не стигат дори за най-малкия пакет
+export const isSoldOut = (c: CatalogProduct) => {
+  if (!c.inventory.trackStock) return false;
+  const min = Math.min(...c.offers.map((o) => o.units), 1);
+  return c.inventory.stock < min;
+};
+
 export function toClientStore(s: StoreData): ClientStore {
-  const minUnits = Math.min(...s.offers.map((o) => o.units), 1);
+  const products: ClientStore["products"] = {};
+  for (const c of s.catalog) products[c.product.id] = { name: c.product.name, slug: c.product.slug, image: c.product.images[0]?.src ?? null, soldOut: isSoldOut(c) };
   return {
     product: { name: s.product.name, fullName: s.product.fullName, images: s.product.images, minAge: s.product.minAge },
-    offers: s.offers,
+    offers: s.catalog.flatMap((c) => c.offers),
+    products,
     shipping: s.settings.shipping,
     salesEnabled: s.settings.store.salesEnabled && s.fromDatabase,
-    soldOut: s.inventory.trackStock && s.inventory.stock < minUnits,
+    mainProductId: s.product.id,
     contact: { phone: s.settings.contact.phone, email: s.settings.contact.email },
     consentVersion: s.settings.store.consentVersion,
   };

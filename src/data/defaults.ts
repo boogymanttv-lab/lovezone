@@ -24,15 +24,18 @@ export const defaultProduct: Product = {
   video: null,
   gtin: null,
   contentConfirmed: false,
+  categoryId: null,
+  shortText: "Настолна игра за двойки с карти в няколко нива.",
+  sortOrder: 0,
   seoTitle: "LoveZone — настолна игра за двойки | Дискретна доставка",
   seoDescription:
     "LoveZone е настолна игра за двойки с карти в няколко нива. Дискретна опаковка, доставка с Еконт и Спиди, наложен платеж или карта.",
 };
 
 export const defaultOffers: Offer[] = [
-  { id: "00000000-0000-0000-0000-0000000000a1", code: "single", title: "LoveZone", short: "1 игра", description: "Пълната игра в една кутия.", units: 1, priceMinor: 2990, compareAtMinor: null, sku: "LZ-1", badge: null, active: true, sortOrder: 1 },
-  { id: "00000000-0000-0000-0000-0000000000a2", code: "duo", title: "За нас и приятелите", short: "2 игри", description: "Една за вас и една за подарък на приятелска двойка.", units: 2, priceMinor: 4990, compareAtMinor: 5980, sku: "LZ-2", badge: "Най-изгоден", active: true, sortOrder: 2 },
-  { id: "00000000-0000-0000-0000-0000000000a3", code: "gift", title: "Подаръчен сет", short: "Подарък", description: "Играта в подаръчна опаковка с картичка.", units: 1, priceMinor: 3990, compareAtMinor: null, sku: "LZ-GIFT", badge: "За подарък", active: true, sortOrder: 3 },
+  { id: "00000000-0000-0000-0000-0000000000a1", productId: "00000000-0000-0000-0000-000000000001", code: "single", title: "LoveZone", short: "1 игра", description: "Пълната игра в една кутия.", units: 1, priceMinor: 2990, compareAtMinor: null, sku: "LZ-1", badge: null, active: true, sortOrder: 1 },
+  { id: "00000000-0000-0000-0000-0000000000a2", productId: "00000000-0000-0000-0000-000000000001", code: "duo", title: "За нас и приятелите", short: "2 игри", description: "Една за вас и една за подарък на приятелска двойка.", units: 2, priceMinor: 4990, compareAtMinor: 5980, sku: "LZ-2", badge: "Най-изгоден", active: true, sortOrder: 2 },
+  { id: "00000000-0000-0000-0000-0000000000a3", productId: "00000000-0000-0000-0000-000000000001", code: "gift", title: "Подаръчен сет", short: "Подарък", description: "Играта в подаръчна опаковка с картичка.", units: 1, priceMinor: 3990, compareAtMinor: null, sku: "LZ-GIFT", badge: "За подарък", active: true, sortOrder: 3 },
 ];
 
 export const defaultSettings: Settings = {

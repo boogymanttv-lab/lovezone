@@ -17,7 +17,7 @@ const cookie = (n: string) => document.cookie.split("; ").find((c) => c.startsWi
 
 function CheckoutInner() {
   const store = useStore();
-  const { shipping, product } = store;
+  const { shipping } = store;
   const router = useRouter();
   const params = useSearchParams();
   const mounted = useMounted();
@@ -225,7 +225,8 @@ function CheckoutInner() {
   const c = shipping.carriers[carrier];
   const afterDiscount = q.subtotalMinor - q.discountMinor;
   const free = shipping.freeOverMinor !== null && afterDiscount >= shipping.freeOverMinor;
-  const salesOff = !store.salesEnabled || store.soldOut;
+  const anySoldOut = lines.some((l) => l.soldOut);
+  const salesOff = !store.salesEnabled || anySoldOut;
 
   return (
     <form onSubmit={submit} noValidate className="shell pb-10 pt-6 md:grid md:grid-cols-[1fr_420px] md:gap-16 md:pt-12 lg:grid-cols-[1fr_460px]">
@@ -236,7 +237,7 @@ function CheckoutInner() {
         </button>
         <div id="m-summary" className={`grid transition-[grid-template-rows] duration-300 ease-calm ${summaryOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
           <div className="overflow-hidden">
-            <SummaryLines lines={lines} image={product.images[0]?.src} onQty={setQty} />
+            <SummaryLines lines={lines} onQty={setQty} />
             <div className="pb-4"><SummaryTotals t={q} promoLabel={promo?.label} /></div>
           </div>
         </div>
@@ -251,7 +252,7 @@ function CheckoutInner() {
             Плащането с карта не беше завършено. <button type="button" onClick={retryPayment} className="link">Опитай плащането отново</button> или направете нова поръчка.
           </div>
         )}
-        {salesOff && <p role="alert" className="mt-6 border-l-2 border-wine bg-wine-light px-4 py-3 text-sm text-wine">{store.soldOut ? "Продуктът временно е изчерпан." : "Онлайн поръчките временно не са активни."}</p>}
+        {salesOff && <p role="alert" className="mt-6 border-l-2 border-wine bg-wine-light px-4 py-3 text-sm text-wine">{anySoldOut ? "Някой от продуктите в количката временно е изчерпан. Премахнете го, за да продължите." : "Онлайн поръчките временно не са активни."}</p>}
         {formError && <p role="alert" className="mt-6 border-l-2 border-wine bg-wine-light px-4 py-3 text-sm text-wine">{formError}</p>}
 
         <section className="mt-8 space-y-4" aria-labelledby="k-h">
@@ -396,7 +397,7 @@ function CheckoutInner() {
       <aside className="hidden md:block">
         <div className="sticky top-8 bg-cream-deep p-8">
           <h2 className="font-serif text-2xl">Вашата поръчка</h2>
-          <div className="mt-2"><SummaryLines lines={lines} image={product.images[0]?.src} onQty={setQty} /></div>
+          <div className="mt-2"><SummaryLines lines={lines} onQty={setQty} /></div>
           <SummaryTotals t={q} promoLabel={promo?.label} />
           <ul className="mt-8 space-y-4 border-t border-cream-line pt-6">
             {[

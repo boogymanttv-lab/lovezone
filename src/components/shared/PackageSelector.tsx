@@ -2,10 +2,10 @@
 import { formatMoney } from "@/lib/money";
 import { useCart } from "@/lib/cart-store";
 import { track } from "@/lib/analytics/client";
-import { useSelectedOffer, useStore } from "./StoreProvider";
+import { useScopeOffers, useSelectedOffer } from "./StoreProvider";
 
 export function PackageSelector({ name, compact = false }: { name: string; compact?: boolean }) {
-  const { offers } = useStore();
+  const offers = useScopeOffers();
   const current = useSelectedOffer();
   const select = useCart((s) => s.select);
 

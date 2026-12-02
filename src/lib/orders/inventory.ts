@@ -9,7 +9,7 @@ export async function releaseOrderResources(tx: Tx, orderId: string, reason: str
   for (const [productId, units] of byProduct) {
     const [inv] = await tx`select track_stock from inventory where product_id = ${productId} for update`;
     if (!inv?.track_stock) continue;
-    const already = await tx`select 1 from stock_movements where order_id = ${orderId} and reason = 'cancel' limit 1`;
+    const already = await tx`select 1 from stock_movements where order_id = ${orderId} and product_id = ${productId} and reason = 'cancel' limit 1`;
     if (already.length) continue;
     const [after] = await tx`update inventory set stock = stock + ${units}, updated_at = now() where product_id = ${productId} returning stock`;
     await tx`insert into stock_movements (product_id, delta, reason, order_id, actor_id, note, stock_after)

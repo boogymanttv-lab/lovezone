@@ -2,6 +2,7 @@ import { SplitHero } from "@/components/desktop/SplitHero";
 import { ScrollTopBar } from "@/components/desktop/ScrollTopBar";
 import { StickyBuyBar } from "@/components/mobile/StickyBuyBar";
 import { TrustStrip } from "@/components/shared/TrustStrip";
+import { HomeShop } from "@/components/shared/HomeShop";
 import { HomeExplore, LatestPosts } from "@/components/shared/HomeExplore";
 import { FinalCta } from "@/components/shared/FinalCta";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -32,6 +33,7 @@ export default async function HomePage() {
       <SplitHero store={store} />
       <TrustStrip items={content.trust} />
       <HomeExplore />
+      <HomeShop store={store} />
       <LatestPosts posts={posts} />
       <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />
       <StickyBuyBar />
