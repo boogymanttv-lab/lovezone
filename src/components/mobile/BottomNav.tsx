@@ -21,7 +21,7 @@ const I = ({ k }: { k: Icon }) => (
 
 const tabs: { href: string; label: string; icon: Icon; also?: string[] }[] = [
   { href: "/", label: "Начало", icon: "home" },
-  { href: "/magazin", label: "Магазин", icon: "box", also: ["/produkt", "/kategoria"] },
+  { href: "/magazin", label: "Продукти", icon: "box", also: ["/produkt", "/kategoria"] },
   { href: "/blog", label: "Блог", icon: "pen" },
 ];
 

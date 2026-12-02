@@ -9,7 +9,7 @@ import { breadcrumbLd, buildMeta } from "@/lib/seo";
 
 export const generateMetadata = () =>
   buildMeta({
-    title: "Магазин — игри и подаръци за двойки | LoveZone",
+    title: "Продукти — игри и подаръци за двойки | LoveZone",
     description: "Всички продукти на LoveZone на едно място: настолни игри и подаръци за двойки. Дискретна доставка с Еконт и Спиди.",
     path: "/magazин".replace("магазин", "magazin"),
   });
@@ -21,15 +21,15 @@ export default async function ShopPage() {
   const chips = topLevel(categories).filter((c) => (counts.get(c.id) ?? 0) > 0);
   return (
     <>
-      <JsonLd data={breadcrumbLd("Магазин", "/magazin")} />
+      <JsonLd data={breadcrumbLd("Продукти", "/magazin")} />
       <PageIntro
-        eyebrow="Магазин"
+        eyebrow="Продукти"
         title={<>Всичко за <span className="neon-text italic">вашата вечер</span></>}
         lead="Игри и подаръци за двойки — във всяка поръчка можете да комбинирате различни продукти."
       />
       <CategoryChips items={chips} />
       {catalog.length ? (
-        <ul className="shell mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+        <ul className="shell mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-4 md:gap-5 xl:grid-cols-5">
           {catalog.map((c, i) => (
             <li key={c.product.id}><ProductCard entry={c} flagshipSlug={store.product.slug} priority={i < 4} /></li>
           ))}

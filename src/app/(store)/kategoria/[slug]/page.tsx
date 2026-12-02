@@ -53,7 +53,7 @@ export default async function CategoryPage({ params }: P) {
       )}
       <CategoryChips items={subs} active={null} allLabel="Всички" showAll={false} />
       {list.length ? (
-        <ul className="shell mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-3 md:gap-6 lg:grid-cols-4">
+        <ul className="shell mt-8 grid grid-cols-2 gap-3 md:mt-10 md:grid-cols-4 md:gap-5 xl:grid-cols-5">
           {list.map((c, i) => (
             <li key={c.product.id}><ProductCard entry={c} flagshipSlug={store.product.slug} priority={i < 4} /></li>
           ))}
@@ -61,7 +61,7 @@ export default async function CategoryPage({ params }: P) {
       ) : (
         <div className="shell mt-12">
           <p className="max-w-xl font-serif text-[1.6rem] italic leading-snug">Скоро тук ще има продукти.</p>
-          <Link href="/magazin" className="btn-ghost mt-8 h-12 px-6 text-sm">Към магазина</Link>
+          <Link href="/magazin" className="btn-ghost mt-8 h-12 px-6 text-sm">Към продуктите</Link>
         </div>
       )}
     </>

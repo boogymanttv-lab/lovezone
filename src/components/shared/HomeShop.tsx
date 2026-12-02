@@ -10,7 +10,7 @@ export function HomeShop({ store }: { store: StoreData }) {
     <section className="shell mt-14 md:mt-20" aria-labelledby="magazin-h">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="eyebrow">Магазин</p>
+          <p className="eyebrow">Продукти</p>
           <h2 id="magazin-h" className="mt-2 text-[1.6rem] leading-tight md:text-display-l">Още за вашата вечер</h2>
         </div>
         <Link href="/magazin" className="link shrink-0 text-sm">Всички продукти →</Link>

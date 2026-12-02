@@ -31,7 +31,7 @@ test("менюто води към отделните страници", async (
   const mobile = info.project.name === "mobile";
   await acceptCookies(page);
   await page.goto("/");
-  for (const [label, url] of [["Магазин", /\/magazin$/], ["Как работи", /\/kak-raboti$/], ["Отзиви", /\/otzivi$/], ["Блог", /\/blog$/]] as const) {
+  for (const [label, url] of [["Продукти", /\/magazin$/], ["Как работи", /\/kak-raboti$/], ["Отзиви", /\/otzivi$/], ["Блог", /\/blog$/]] as const) {
     if (mobile) {
       await page.getByRole("button", { name: "Отвори менюто" }).click();
       await page.getByRole("dialog", { name: "Меню" }).getByRole("link", { name: label }).click();

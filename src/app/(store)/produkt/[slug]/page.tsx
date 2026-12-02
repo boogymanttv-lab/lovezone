@@ -51,7 +51,7 @@ export default async function CatalogProductPage({ params }: P) {
       <ViewItem />
       <div className="shell pt-6 md:pt-8">
         <nav aria-label="Път" className="text-[13px] text-ink-mute">
-          <Link href="/magazin" className="hover:text-ink">Магазин</Link>
+          <Link href="/magazin" className="hover:text-ink">Продукти</Link>
           {crumbs.map((c) => (
             <span key={c.id}> / <Link href={categoryPath(c.slug)} className="hover:text-ink">{c.name}</Link></span>
           ))}
