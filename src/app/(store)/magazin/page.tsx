@@ -24,9 +24,8 @@ export default async function ShopPage() {
         lead="Игри и подаръци за двойки — във всяка поръчка можете да комбинирате различни продукти."
       />
       <CatalogView
-        list={catalog}
-        categories={categories}
         catalog={catalog}
+        categories={categories}
         flagshipSlug={store.product.slug}
         empty={
           <div>

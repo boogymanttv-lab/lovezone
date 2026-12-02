@@ -34,7 +34,6 @@ export default async function CategoryPage({ params }: P) {
   const { categories, catalog } = store;
   const cat = categories.find((c) => c.slug === slug);
   if (!cat) notFound();
-  const list = productsIn(catalog, categories, cat.id);
   const path = trail(categories, cat.id);
   const parent = path.length > 1 ? path[path.length - 2] : null;
   return (
@@ -49,11 +48,10 @@ export default async function CategoryPage({ params }: P) {
         </div>
       )}
       <CatalogView
-        list={list}
-        categories={categories}
         catalog={catalog}
+        categories={categories}
         flagshipSlug={store.product.slug}
-        activeId={cat.id}
+        initial={[cat.id]}
         empty={
           <div>
             <p className="max-w-xl font-serif text-[1.6rem] italic leading-snug">Скоро тук ще има продукти.</p>
