@@ -6,12 +6,12 @@ import { SelectedPrice } from "./Price";
 
 export function FinalCta({ data, image }: { data: Content["finalCta"]; image?: ProductImage }) {
   return (
-    <section aria-labelledby="final-h" className="shell mt-10 md:mt-14">
+    <section aria-labelledby="final-h" className="shell mt-10 md:mt-12">
       <div className="neon-panel grid overflow-hidden rounded-[24px] text-snow md:grid-cols-[4fr_8fr]">
-        <div className="relative aspect-[16/7] md:aspect-auto md:min-h-[260px]">
+        <div className="relative aspect-[16/7] md:aspect-auto md:min-h-[200px]">
           {image && <FitImage src={image.src} alt={image.alt} sizes="(min-width: 768px) 50vw, 100vw" />}
         </div>
-        <div className="p-6 md:p-10">
+        <div className="p-5 md:p-8">
           <p className="eyebrow text-gold-soft">{data.eyebrow}</p>
           <h2 id="final-h" className="mt-2 text-[1.6rem] leading-[1.1] md:text-display-m">
             {data.title} <span className="italic text-gold-soft">{data.accent}</span>

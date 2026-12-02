@@ -58,7 +58,7 @@ export function ProductGallery({ video, images }: { video?: { src: string; poste
       <div className="relative">
         <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain" aria-roledescription="галерия">
           {slides.map((s, i) => (
-            <div key={s.src} data-i={i} className="relative aspect-square w-full shrink-0 snap-center overflow-hidden rounded-[22px] bg-cream-deep md:aspect-auto md:h-[min(80vh,760px)]">
+            <div key={s.src} data-i={i} className="relative aspect-square w-full shrink-0 snap-center overflow-hidden rounded-[22px] bg-cream-deep md:aspect-auto md:h-[min(68vh,600px)]">
               {s.kind === "image" ? (
                 <FitImage src={s.src} alt={s.alt} priority={i === 0} sizes="(min-width: 768px) 50vw, 100vw" />
               ) : (
