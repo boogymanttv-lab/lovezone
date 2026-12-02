@@ -19,6 +19,7 @@ const groups: { title?: string; items: Item[] }[] = [
     title: "Клиенти",
     items: [
       { href: "/admin/messages", label: "Съобщения", perm: "messages.view" },
+      { href: "/admin/subscribers", label: "Абонати", perm: "marketing.manage" },
       { href: "/admin/reviews", label: "Отзиви", perm: "reviews.manage" },
     ],
   },

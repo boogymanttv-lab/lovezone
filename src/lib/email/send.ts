@@ -6,7 +6,7 @@ import { maskEmail } from "@/lib/validation/phone";
 let client: Resend | null = null;
 export const emailConfigured = () => Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
 
-type Msg = { to: string; subject: string; html: string; replyTo?: string; template: string; orderId?: string | null };
+type Msg = { to: string; subject: string; html: string; replyTo?: string; template: string; orderId?: string | null; headers?: Record<string, string> };
 
 // Изпраща имейл и записва резултата в email_log (без пълния адрес).
 export async function sendEmail(m: Msg): Promise<boolean> {
@@ -21,7 +21,7 @@ export async function sendEmail(m: Msg): Promise<boolean> {
   let lastError = "";
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const { data, error } = await client.emails.send({ from: process.env.EMAIL_FROM!, to: m.to, subject: m.subject, html: m.html, replyTo: m.replyTo });
+      const { data, error } = await client.emails.send({ from: process.env.EMAIL_FROM!, to: m.to, subject: m.subject, html: m.html, replyTo: m.replyTo, headers: m.headers });
       if (error) throw new Error(error.message);
       if (logId) await sql()`update email_log set status='sent', attempts=${attempt}, provider_id=${data?.id ?? null}, last_error=null where id=${logId}`;
       return true;
