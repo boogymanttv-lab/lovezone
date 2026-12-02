@@ -2,8 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { defaultContent, defaultOffers, defaultProduct, defaultSettings } from "@/data/defaults";
 import type { ClientStore, Content, Offer, Product, PublicReview, Settings, StoreData } from "@/lib/types";
-import { hasDb, sql, withTimeout } from "@/lib/db/client";
-import { cached } from "@/lib/db/cache";
+import { failSoft, hasDb, markBuildDbDown, sql, withTimeout } from "@/lib/db/client";
 
 type Row = Record<string, unknown>;
 
@@ -80,23 +79,24 @@ const fallback = (): StoreData => ({
   fromDatabase: false,
 });
 
-// Последните успешно прочетени данни се пазят в паметта: ако базата се забави, посетителят
-// получава тях веднага, а не чака. Таймаутът е кратък — по-добре стари данни, отколкото въртене.
+// Страниците са готови (статични) и се обновяват при промяна от админа или на 5 минути.
+// Ако базата не отговори при обновяване: на живо — остава последната готова версия; при build — резервни данни.
 const mem = globalThis as unknown as { __lzLastStore?: StoreData };
 
 export const getStore = cache(async (): Promise<StoreData> => {
   if (!hasDb()) return fallback();
   try {
-    const data = await withTimeout(readStoreCached(), 3500);
+    const data = await withTimeout(readStore(), 4000);
     if (data.fromDatabase) mem.__lzLastStore = data;
     return data;
   } catch (e) {
-    console.error("[store] базата не отговори навреме:", (e as Error).message);
-    return mem.__lzLastStore ?? fallback();
+    console.error("[store] базата не отговори:", (e as Error).message);
+    markBuildDbDown();
+    if (mem.__lzLastStore) return mem.__lzLastStore;
+    if (failSoft()) return fallback();
+    throw e;
   }
 });
-
-const readStoreCached = cached(() => readStore(), "store-v1");
 
 async function readStore(): Promise<StoreData> {
   {

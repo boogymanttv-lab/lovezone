@@ -1,6 +1,5 @@
 import "server-only";
-import { hasDb, sql, withTimeout } from "@/lib/db/client";
-import { cached } from "@/lib/db/cache";
+import { failSoft, hasDb, markBuildDbDown, sql, withTimeout } from "@/lib/db/client";
 
 export type Post = {
   id: string;
@@ -35,32 +34,28 @@ const map = (r: Record<string, unknown>): Post => ({
 });
 
 // Публично се виждат само публикувани статии с дата, която вече е настъпила (позволява планиране)
-// Вътрешните функции хвърлят при грешка (за да не се кешира празен резултат), външните връщат празно
-const readList = cached(
-  async (limit: number, excludeSlug: string): Promise<Post[]> => {
-    const rows = await withTimeout(sql()`
+// При грешка на живо се хвърля нагоре, за да остане последната готова версия на страницата (а не празна/404)
+async function readList(limit: number, excludeSlug: string): Promise<Post[]> {
+  const rows = await withTimeout(sql()`
       select * from blog_posts
       where status = 'published' and published_at <= now() and slug <> ${excludeSlug}
-      order by published_at desc limit ${limit}`);
-    return rows.map(map);
-  },
-  "blog-list-v1",
-);
+    order by published_at desc limit ${limit}`);
+  return rows.map(map);
+}
 
-const readOne = cached(
-  async (slug: string): Promise<Post | null> => {
-    const [r] = await withTimeout(sql()`select * from blog_posts where slug = ${slug} and status = 'published' and published_at <= now()`);
-    return r ? map(r) : null;
-  },
-  "blog-post-v1",
-);
+async function readOne(slug: string): Promise<Post | null> {
+  const [r] = await withTimeout(sql()`select * from blog_posts where slug = ${slug} and status = 'published' and published_at <= now()`);
+  return r ? map(r) : null;
+}
 
 export async function listPublished(limit = 100, excludeSlug?: string): Promise<Post[]> {
   if (!hasDb()) return [];
   try {
     return await readList(limit, excludeSlug ?? "");
-  } catch {
-    return [];
+  } catch (e) {
+    markBuildDbDown();
+    if (failSoft()) return [];
+    throw e;
   }
 }
 
@@ -68,8 +63,10 @@ export async function getPublished(slug: string): Promise<Post | null> {
   if (!hasDb()) return null;
   try {
     return await readOne(slug);
-  } catch {
-    return null;
+  } catch (e) {
+    markBuildDbDown();
+    if (failSoft()) return null;
+    throw e;
   }
 }
 

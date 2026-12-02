@@ -13,9 +13,9 @@ import { articleLd, buildMeta, postBreadcrumbLd } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
-// Статиите се генерират при първо посещение и се опресняват на всеки 5 минути (ISR)
+// Публикуваните статии са готови още при build; нови се правят при първо посещение. Обновяване: при запис в админа или на 5 минути.
 export async function generateStaticParams() {
-  return [];
+  return (await listPublished(500)).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props) {
