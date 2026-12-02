@@ -42,6 +42,18 @@ export async function saveStore(f: FormData) {
   back(P, { ok: mode === "live" && cur.mode !== "live" ? "Сайтът е публичен и индексируем." : "Запазено" });
 }
 
+export async function saveBrand(f: FormData) {
+  const u = await requireAdmin("settings.manage");
+  const url = (k: string) => {
+    const v = str(f, k);
+    if (v && !/^(\/|https:\/\/)/.test(v)) back(P, { err: "Адресът на снимката трябва да започва с / или https://" });
+    return v.slice(0, 500);
+  };
+  const h = Math.round(Number(str(f, "logoHeight")) || 40);
+  await save("brand", { logoUrl: url("logoUrl"), faviconUrl: url("faviconUrl"), logoHeight: Math.min(72, Math.max(20, h)) }, u);
+  back(P, { ok: "Логото е запазено" });
+}
+
 export async function saveCompany(f: FormData) {
   const u = await requireAdmin("settings.manage");
   const eik = str(f, "eik");

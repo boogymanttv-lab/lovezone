@@ -1,7 +1,8 @@
 import { requireAdmin } from "@/lib/auth/session";
 import { loadSettings } from "@/lib/content/store";
 import { Btn, Card, Check, Flash, Input, PageHead, Select } from "@/components/admin/ui";
-import { saveCompany, saveContact, saveShipping, saveStore } from "./actions";
+import { ImageField } from "@/components/admin/ImageField";
+import { saveBrand, saveCompany, saveContact, saveShipping, saveStore } from "./actions";
 
 const eur = (m: number | null) => (m === null ? "" : (m / 100).toFixed(2).replace(".", ","));
 
@@ -28,6 +29,15 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
               <Input label="Версия на политиката за бисквитки" name="consentVersion" defaultValue={s.store.consentVersion} hint="Смяна = банерът се показва отново на всички" />
               <Input label="% код за следваща поръчка (0 = изкл.)" name="nextOrderPercent" type="number" min={0} max={50} defaultValue={s.store.nextOrderPercent} />
             </div>
+            <Btn>Запази</Btn>
+          </form>
+        </Card>
+
+        <Card title="Лого и иконка">
+          <form action={saveBrand} className="space-y-4">
+            <ImageField label="Лого (горе вляво на сайта)" name="logoUrl" defaultValue={s.brand.logoUrl} hint="Най-добре PNG или WebP с прозрачен фон. Празно = текстово „LoveZone“." />
+            <Input label="Височина на логото (px)" name="logoHeight" type="number" min={20} max={72} defaultValue={s.brand.logoHeight} hint="На телефон се смалява автоматично. Препоръчително 36–56." />
+            <ImageField label="Иконка на раздела в браузъра (favicon)" name="faviconUrl" defaultValue={s.brand.faviconUrl} hint="Квадратна снимка, поне 256×256 px. Празно = стандартната." />
             <Btn>Запази</Btn>
           </form>
         </Card>

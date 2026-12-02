@@ -1,22 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { siteUrl } from "@/lib/seo/site-url";
+import { getStore } from "@/lib/content/store";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl()),
-  title: { default: "LoveZone — настолна игра за двойки", template: "%s | LoveZone" },
-  applicationName: "LoveZone",
-  icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
-  formatDetection: { telephone: false },
-  // Потвърждение на собственост над сайта (Google Search Console, Bing Webmaster, Meta Business) — само ако са зададени
-  verification: {
-    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
-    other: {
-      ...(process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {}),
-      ...(process.env.META_DOMAIN_VERIFICATION ? { "facebook-domain-verification": process.env.META_DOMAIN_VERIFICATION } : {}),
+export async function generateMetadata(): Promise<Metadata> {
+  let icon = "/images/logo.png";
+  try {
+    icon = (await getStore()).settings.brand.faviconUrl || icon;
+  } catch {}
+  return {
+    metadataBase: new URL(siteUrl()),
+    title: { default: "LoveZone — настолна игра за двойки", template: "%s | LoveZone" },
+    applicationName: "LoveZone",
+    icons: { icon, apple: icon },
+    formatDetection: { telephone: false },
+    // Потвърждение на собственост над сайта (Google Search Console, Bing Webmaster, Meta Business) — само ако са зададени
+    verification: {
+      ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+      other: {
+        ...(process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {}),
+        ...(process.env.META_DOMAIN_VERIFICATION ? { "facebook-domain-verification": process.env.META_DOMAIN_VERIFICATION } : {}),
+      },
     },
-  },
-};
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#0A0409", width: "device-width", initialScale: 1, viewportFit: "cover" };
 

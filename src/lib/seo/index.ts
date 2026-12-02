@@ -68,7 +68,7 @@ export function organizationLd(s: Settings) {
     name: "LoveZone",
     ...(s.company.legalName ? { legalName: s.company.legalName } : {}),
     url: siteUrl(),
-    logo: abs("/images/logo.png"),
+    logo: s.brand.logoUrl ? abs(s.brand.logoUrl) : abs("/images/logo.png"),
     ...(s.contact.email ? { email: s.contact.email } : {}),
     ...(s.contact.phone ? { telephone: s.contact.phone } : {}),
     ...(sameAs.length ? { sameAs } : {}),

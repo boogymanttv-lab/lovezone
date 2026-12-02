@@ -69,8 +69,11 @@ export type ContactSettings = {
   social: { instagram: string; facebook: string; tiktok: string };
 };
 
+export type BrandSettings = { logoUrl: string; logoHeight: number; faviconUrl: string };
+
 export type Settings = {
   store: StoreSettings;
+  brand: BrandSettings;
   company: CompanySettings;
   contact: ContactSettings;
   shipping: ShippingSettings;

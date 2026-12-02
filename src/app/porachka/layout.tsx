@@ -15,7 +15,7 @@ export default async function CheckoutLayout({ children }: { children: React.Rea
       <PreviewBanner mode={store.settings.store.mode} fromDatabase={store.fromDatabase} />
       <header className="border-b border-cream-line">
         <div className="shell flex h-header items-center justify-between md:h-header-lg">
-          <Logo className="text-[26px] md:text-[30px]" />
+          <Logo className="text-[26px] md:text-[30px]" scale={0.85} />
           {phone && (
             <a href={`tel:${phone.replace(/\s/g, "")}`} className="text-right text-[12px] leading-tight text-ink-soft md:text-sm">
               <span className="block text-ink-mute">Помощ с поръчката</span>

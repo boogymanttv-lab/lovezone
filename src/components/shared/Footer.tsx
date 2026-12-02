@@ -26,7 +26,7 @@ export function Footer({ settings }: { settings: Settings }) {
         </div>
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <Logo className="text-[34px]" />
+            <Logo className="text-[34px]" scale={1.1} />
             <p className="mt-4 max-w-xs text-sm leading-6 text-ink-soft">Настолна игра за двойки. Изпращаме в неутрална опаковка.</p>
             <div className="mt-6 space-y-1 text-sm">
               {contact.phone && <a className="block hover:text-wine" href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>}
