@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/shared/FitImage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BlogCard } from "@/components/shared/BlogCard";
@@ -61,8 +62,9 @@ export default async function PostPage({ params }: Props) {
 
       {post.coverUrl && (
         <div className="shell mt-10">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={post.coverUrl} alt={post.coverAlt || post.title} className="aspect-[16/9] w-full object-cover" />
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] bg-cream-deep">
+            <FitImage plain priority lazy={false} src={post.coverUrl} alt={post.coverAlt || post.title} />
+          </div>
         </div>
       )}
 

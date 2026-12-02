@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/shared/FitImage";
 import Image from "next/image";
 import Link from "next/link";
 import { formatMoney } from "@/lib/money";
@@ -20,8 +21,8 @@ export function DiscreetDelivery({ data, shipping }: { data: Content["discreet"]
           </ul>
           <Link href="/dostavka-i-plashtane" className="link mt-8 inline-block text-sm">Цени и срокове за доставка</Link>
         </div>
-        <div className="relative aspect-[4/3] overflow-hidden md:col-span-6 md:col-start-7">
-          <Image src={data.image} alt={data.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+        <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] md:col-span-6 md:col-start-7">
+          <FitImage src={data.image} alt={data.alt} sizes="(min-width: 768px) 50vw, 100vw" />
         </div>
       </div>
     </section>

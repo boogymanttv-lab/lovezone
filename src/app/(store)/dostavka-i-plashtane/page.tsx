@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/shared/FitImage";
 import Image from "next/image";
 import { PageIntro } from "@/components/shared/PageIntro";
 import { JsonLd } from "@/components/shared/JsonLd";
@@ -53,8 +54,8 @@ export default async function DeliveryPage() {
           <ul>{content.discreet.points.map((p) => <li key={p}>{p}</li>)}</ul>
         </div>
         <aside className="mt-12 md:col-span-4 md:col-start-9 md:mt-16">
-          <div className="relative aspect-[4/3] overflow-hidden bg-cream-deep">
-            <Image src={content.discreet.image} alt={content.discreet.alt} fill sizes="(min-width: 768px) 30vw, 100vw" className="object-cover" />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[22px] bg-cream-deep">
+            <FitImage src={content.discreet.image} alt={content.discreet.alt} sizes="(min-width: 768px) 30vw, 100vw" />
           </div>
         </aside>
       </div>

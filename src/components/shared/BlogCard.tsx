@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/shared/FitImage";
 import Link from "next/link";
 import { formatDate, type Post } from "@/lib/blog/repo";
 import { readingMinutes } from "@/lib/blog/slug";
@@ -7,15 +8,9 @@ export function BlogCard({ post, priority = false, heading: H = "h3" }: { post: 
   return (
     <article className="group">
       <Link href={`/blog/${post.slug}`} className="flex items-start gap-4 md:block">
-        <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden bg-cream-deep sm:w-36 md:aspect-[16/9] md:w-full">
+        <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden rounded-2xl bg-cream-deep sm:w-36 md:aspect-[16/9] md:w-full">
           {post.coverUrl ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={post.coverUrl}
-              alt={post.coverAlt || post.title}
-              loading={priority ? "eager" : "lazy"}
-              className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            />
+            <FitImage plain src={post.coverUrl} alt={post.coverAlt || post.title} lazy={!priority} priority={priority} className="transition-transform duration-700 group-hover:scale-[1.03]" />
           ) : (
             <span aria-hidden className="absolute inset-0 grid place-items-center font-serif text-3xl italic text-wine/70 md:text-4xl">LZ</span>
           )}

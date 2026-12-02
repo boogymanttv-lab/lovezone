@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/shared/FitImage";
 import Image from "next/image";
 import type { Content } from "@/lib/types";
 
@@ -9,8 +10,8 @@ export function InTheBox({ data }: { data: Content["specs"] }) {
   if (!rows.length) return null;
   return (
     <section aria-labelledby="kutia-h" className="shell mt-20 md:mt-32 md:grid md:grid-cols-12 md:items-start md:gap-10">
-      <div className="relative aspect-[4/5] overflow-hidden bg-cream-deep md:col-span-5">
-        <Image src={data.image} alt={data.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-cream-deep md:col-span-5">
+        <FitImage src={data.image} alt={data.alt} sizes="(min-width: 768px) 40vw, 100vw" />
       </div>
       <div className="mt-8 md:col-span-6 md:col-start-7 md:mt-10">
         <p className="eyebrow">В кутията</p>

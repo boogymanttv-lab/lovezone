@@ -1,3 +1,4 @@
+import { FitImage } from "@/components/shared/FitImage";
 import Image from "next/image";
 import type { Content, ProductImage } from "@/lib/types";
 import { AddToCartButton } from "./AddToCartButton";
@@ -8,7 +9,7 @@ export function FinalCta({ data, image }: { data: Content["finalCta"]; image?: P
     <section aria-labelledby="final-h" className="shell mt-20 md:mt-32">
       <div className="neon-panel grid overflow-hidden rounded-[28px] text-snow md:grid-cols-[5fr_7fr]">
         <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[380px]">
-          {image && <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />}
+          {image && <FitImage src={image.src} alt={image.alt} sizes="(min-width: 768px) 50vw, 100vw" />}
         </div>
         <div className="p-7 md:p-14 lg:p-20">
           <p className="eyebrow text-gold-soft">{data.eyebrow}</p>

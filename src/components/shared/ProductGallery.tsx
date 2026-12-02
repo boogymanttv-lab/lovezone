@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { FitImage } from "./FitImage";
 import { useStore } from "./StoreProvider";
 
 // Една галерия за всички устройства: на мобилен — плъзгане с палец (4:5), на десктоп — голяма снимка + миниатюри.
@@ -42,7 +43,7 @@ export function ProductGallery({ video }: { video?: { src: string; poster: strin
             aria-selected={i === index}
             aria-label={`Снимка ${i + 1}`}
             onClick={() => go(i)}
-            className={`relative aspect-[4/5] w-full overflow-hidden bg-cream-deep transition-opacity ${i === index ? "opacity-100 outline outline-1 outline-offset-2 outline-wine" : "opacity-60 hover:opacity-100"}`}
+            className={`relative aspect-square w-full overflow-hidden rounded-xl bg-cream-deep transition-opacity ${i === index ? "opacity-100 outline outline-1 outline-offset-2 outline-wine" : "opacity-60 hover:opacity-100"}`}
           >
             {s.kind === "image" ? (
               <Image src={s.src} alt="" fill sizes="76px" className="object-cover" />
@@ -56,17 +57,9 @@ export function ProductGallery({ video }: { video?: { src: string; poster: strin
       <div className="relative">
         <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain" aria-roledescription="галерия">
           {slides.map((s, i) => (
-            <div key={s.src} data-i={i} className="relative aspect-[4/5] w-full shrink-0 snap-center bg-cream-deep">
+            <div key={s.src} data-i={i} className="relative aspect-square w-full shrink-0 snap-center overflow-hidden rounded-[22px] bg-cream-deep md:aspect-auto md:h-[min(80vh,760px)]">
               {s.kind === "image" ? (
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  fill
-                  priority={i === 0}
-                  fetchPriority={i === 0 ? "high" : "auto"}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  className="object-cover"
-                />
+                <FitImage src={s.src} alt={s.alt} priority={i === 0} sizes="(min-width: 768px) 50vw, 100vw" />
               ) : (
                 <GalleryVideo src={s.src} poster={s.poster} />
               )}

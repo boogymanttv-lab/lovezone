@@ -79,7 +79,7 @@ export function ImageField({ name, label, defaultValue = "", hint, onValue }: { 
         <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-soft bg-cream-deep text-ink-mute">
           {url ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={url} alt="" className="h-full w-full object-cover" onError={() => setErr("Снимката не се зарежда — проверете адреса")} onLoad={() => setErr((e) => (e.startsWith("Снимката не се зарежда") ? "" : e))} />
+            <img src={url} alt="" className="h-full w-full object-contain" onError={() => setErr("Снимката не се зарежда — проверете адреса")} onLoad={() => setErr((e) => (e.startsWith("Снимката не се зарежда") ? "" : e))} />
           ) : (
             <svg aria-hidden viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.5" /><path d="m21 16-5-5-8 8" /></svg>
           )}
@@ -158,7 +158,7 @@ export function GalleryField({ name, label, defaultValue, hint }: { name: string
         {items.map((it, i) => (
           <li key={i} className="flex items-center gap-3 rounded-soft border border-cream-line bg-white p-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={it.src} alt="" className="h-16 w-16 shrink-0 rounded-soft bg-cream-deep object-cover" />
+            <img src={it.src} alt="" className="h-16 w-16 shrink-0 rounded-soft bg-cream-deep object-contain" />
             <div className="min-w-0 flex-1">
               <input
                 type="text"
