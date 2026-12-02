@@ -286,7 +286,7 @@ function CheckoutInner() {
               </Field>
             </>
           )}
-          <label className="flex cursor-pointer items-start gap-3 rounded-soft border border-cream-line bg-white p-4">
+          <label className="flex cursor-pointer items-start gap-3 rounded-soft border border-cream-line bg-cream-deep p-4">
             <input type="checkbox" checked={discreet} onChange={(e) => setDiscreet(e.target.checked)} className="mt-0.5 h-5 w-5 accent-wine" />
             <span className="text-sm leading-5">
               <span className="font-medium">Неутрална опаковка без лого</span>

@@ -18,9 +18,9 @@ export function PackageSelector({ name, compact = false }: { name: string; compa
           return (
             <label
               key={p.code}
-              className={`relative flex cursor-pointer items-start gap-4 rounded-soft border bg-white/60 transition-all duration-300 ease-calm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine ${
+              className={`relative flex cursor-pointer items-start gap-4 rounded-soft border bg-cream-deep/60 transition-all duration-300 ease-calm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine ${
                 compact ? "px-4 py-3.5" : "px-5 py-4"
-              } ${active ? "border-wine bg-white shadow-[0_0_0_1px_theme(colors.wine.DEFAULT)]" : "border-cream-line hover:border-ink/30"}`}
+              } ${active ? "border-wine bg-cream-deep shadow-[0_0_0_1px_theme(colors.wine.DEFAULT),0_0_36px_-6px_rgb(255_45_85/.55)]" : "border-cream-line hover:border-ink/30"}`}
             >
               <input
                 type="radio"
@@ -52,7 +52,7 @@ export function PackageSelector({ name, compact = false }: { name: string; compa
                   </span>
                 </span>
               </span>
-              {p.badge && <span className="absolute -top-2 right-4 bg-gold px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">{p.badge}</span>}
+              {p.badge && <span className="absolute -top-2 right-4 rounded-full bg-gradient-to-r from-wine to-gold px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a0614] shadow-[0_0_14px_rgba(255,45,85,.6)]">{p.badge}</span>}
             </label>
           );
         })}

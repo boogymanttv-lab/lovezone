@@ -10,7 +10,7 @@ export function EditorialBenefits({ benefits }: { benefits: Content["benefits"] 
         <div className="col-span-7">
           <p className="eyebrow">Защо LoveZone</p>
           <h2 id="zashto-d" className="mt-4 text-display-l">
-            Не поредната игра с карти, <span className="italic text-wine">а повод</span> да бъдете заедно
+            Не поредната игра с карти, <span className="neon-text italic">а повод</span> да бъдете заедно
           </h2>
         </div>
       </div>

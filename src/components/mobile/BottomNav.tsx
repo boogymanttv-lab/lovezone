@@ -62,7 +62,7 @@ export function BottomNav() {
     <>
       <nav
         aria-label="Навигация"
-        className={`fixed inset-x-0 bottom-0 z-50 border-t border-cream-line bg-cream/95 pb-safe backdrop-blur-[2px] md:hidden ${cartOpen ? "invisible" : ""}`}
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-cream-line bg-cream/80 pb-safe backdrop-blur-xl shadow-[0_-8px_30px_-12px_rgba(255,45,85,.4)] md:hidden ${cartOpen ? "invisible" : ""}`}
       >
         <div className="flex h-[58px]">
           {tabs.map((t) => (
@@ -81,12 +81,12 @@ export function BottomNav() {
       {mounted &&
         createPortal(
           <div role="dialog" aria-modal="true" aria-label="Меню" hidden={!open} className="fixed inset-0 z-[72] md:hidden">
-            <button type="button" aria-label="Затвори менюто" onClick={() => setOpen(false)} className="absolute inset-0 bg-ink/45" />
+            <button type="button" aria-label="Затвори менюто" onClick={() => setOpen(false)} className="absolute inset-0 bg-black/60" />
             <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-rise overflow-y-auto rounded-t-[18px] bg-cream px-4 pb-safe pt-3">
               <span aria-hidden className="mx-auto mb-4 block h-1 w-10 rounded-full bg-cream-line" />
               <div className="grid grid-cols-2 gap-3">
                 {more.map((m) => (
-                  <Link key={m.href} href={m.href} onClick={() => setOpen(false)} className="rounded-soft border border-cream-line bg-white p-4 active:bg-cream-deep">
+                  <Link key={m.href} href={m.href} onClick={() => setOpen(false)} className="rounded-soft border border-cream-line bg-cream-deep p-4 active:bg-cream-deep">
                     <span className="block font-serif text-[1.15rem] leading-tight">{m.title}</span>
                     <span className="mt-1 block text-[12px] leading-4 text-ink-mute">{m.text}</span>
                   </Link>

@@ -47,7 +47,7 @@ export function ProductGallery({ video }: { video?: { src: string; poster: strin
             {s.kind === "image" ? (
               <Image src={s.src} alt="" fill sizes="76px" className="object-cover" />
             ) : (
-              <span className="absolute inset-0 flex items-center justify-center bg-ink text-cream">▶</span>
+              <span className="absolute inset-0 flex items-center justify-center bg-cream-deep text-snow">▶</span>
             )}
           </button>
         ))}

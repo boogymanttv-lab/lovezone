@@ -18,20 +18,20 @@ export function CartDrawer() {
         type="button"
         tabIndex={open ? 0 : -1}
         aria-label="Затвори"
-        className={`absolute inset-0 bg-ink/30 transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
+        className={`absolute inset-0 bg-black/60 backdrop-blur-[3px] transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`}
         onClick={close}
       />
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="Количка"
-        className={`absolute right-0 top-0 flex h-full w-[440px] flex-col border-l border-cream-line bg-cream transition-transform duration-[400ms] ease-calm ${open ? "translate-x-0" : "translate-x-full"}`}
+        className={`glass absolute bottom-4 right-4 top-4 flex w-[440px] flex-col overflow-hidden rounded-[28px] transition-transform duration-[400ms] ease-calm ${open ? "translate-x-0" : "translate-x-[calc(100%+2rem)]"}`}
       >
-        <div className="flex items-center justify-between px-7 pb-4 pt-6">
-          <p className="font-serif text-3xl">Количка</p>
-          <button type="button" tabIndex={open ? 0 : -1} onClick={close} className="h-11 w-11 text-3xl leading-none text-ink-soft hover:text-ink" aria-label="Затвори количката">×</button>
+        <div className="flex items-center justify-between px-6 pb-4 pt-6">
+          <p className="neon-text font-serif text-3xl font-bold">Количка</p>
+          <button type="button" tabIndex={open ? 0 : -1} onClick={close} className="flex h-10 w-10 items-center justify-center rounded-full border border-wine/40 text-2xl leading-none text-ink-soft transition-all hover:border-wine hover:text-ink hover:shadow-[0_0_18px_rgba(255,45,85,.6)]" aria-label="Затвори количката">×</button>
         </div>
-        <div className="mx-7 mb-4 h-px bg-gold/60" />
+        <div className="rule mx-6 mb-4 !w-auto" />
         {open && <CartContents onClose={close} />}
       </aside>
     </div>

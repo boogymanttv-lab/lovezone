@@ -61,7 +61,7 @@ export default async function SuccessPage({ searchParams }: { searchParams: Prom
 
       <div className="mt-12 md:col-span-5 md:col-start-8 md:mt-0">
         {confirmed && order.nextOrderCode && settings.store.nextOrderPercent > 0 && (
-          <div className="bg-wine p-7 text-cream">
+          <div className="neon-panel rounded-[24px] p-7 text-snow">
             <p className="eyebrow text-gold-soft">За следващия път</p>
             <p className="mt-3 font-serif text-2xl leading-snug">−{settings.store.nextOrderPercent}% за следваща поръчка — еднократен код</p>
             <CopyCode code={order.nextOrderCode} />

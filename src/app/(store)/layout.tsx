@@ -19,7 +19,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
     <StoreProvider value={toClientStore(store)}>
       <PublicChromeHead version={v} />
       <JsonLd data={organizationLd(store.settings)} />
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:bg-ink focus:px-4 focus:py-2 focus:text-cream">
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[80] focus:bg-wine focus:px-4 focus:py-2 focus:text-snow">
         Към съдържанието
       </a>
       <PreviewBanner mode={store.settings.store.mode} fromDatabase={store.fromDatabase} />

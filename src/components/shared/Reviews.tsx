@@ -3,7 +3,7 @@ import type { PublicReview } from "@/lib/types";
 const Stars = ({ n }: { n: number }) => (
   <span aria-label={`${n} от 5 звезди`} className="tracking-[0.15em] text-gold">
     {"★".repeat(n)}
-    <span className="text-cream-line">{"★".repeat(5 - n)}</span>
+    <span className="text-snow-line">{"★".repeat(5 - n)}</span>
   </span>
 );
 

@@ -10,7 +10,7 @@ export function DiscreetDelivery({ data, shipping }: { data: Content["discreet"]
         <div className="md:col-span-5">
           <p className="eyebrow">Доставка</p>
           <h2 id="diskretno-h" className="mt-3 text-[2rem] leading-[1.08] md:text-display-l">
-            {data.title} <span className="italic text-wine">{data.accent}</span>
+            {data.title} <span className="neon-text italic">{data.accent}</span>
           </h2>
           <ul className="mt-8 space-y-4 text-[15px] leading-6 text-ink-soft">
             {data.points.map((p) => (

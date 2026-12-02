@@ -24,7 +24,7 @@ export default async function BlogIndex() {
       <JsonLd data={breadcrumbLd("Блог", "/blog")} />
       <PageIntro
         eyebrow="Блог"
-        title={<>Идеи за <span className="italic text-wine">вашата вечер</span></>}
+        title={<>Идеи за <span className="neon-text italic">вашата вечер</span></>}
         lead="Практични идеи за двойки: игри, въпроси за разговор и малки ритуали, които ви доближават."
       />
       {posts.length ? (

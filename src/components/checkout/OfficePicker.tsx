@@ -80,7 +80,7 @@ export function OfficePicker({
     return (
       <div>
         <span className="label">{label}</span>
-        <div className="flex items-center justify-between gap-3 rounded-soft border border-wine bg-white px-4 py-3">
+        <div className="flex items-center justify-between gap-3 rounded-soft border border-wine bg-cream-deep px-4 py-3">
           <span className="text-[15px] leading-tight">
             {value.name}
             <span className="block text-xs text-ink-mute">{value.city}</span>
@@ -120,7 +120,7 @@ export function OfficePicker({
       />
       {error && <p className="mt-1.5 text-xs text-wine" role="alert">{error}</p>}
       {open && q.length >= 2 && (
-        <ul id={`${id}-l`} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-soft border border-cream-line bg-white shadow-lg">
+        <ul id={`${id}-l`} role="listbox" className="absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-soft border border-cream-line bg-cream-deep shadow-lg">
           {list.length === 0 && <li className="px-4 py-3 text-sm text-ink-mute">Няма намерени офиси</li>}
           {list.map((o, i) => (
             <li

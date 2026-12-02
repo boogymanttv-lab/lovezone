@@ -6,7 +6,7 @@ import { SelectedPrice } from "./Price";
 export function FinalCta({ data, image }: { data: Content["finalCta"]; image?: ProductImage }) {
   return (
     <section aria-labelledby="final-h" className="shell mt-20 md:mt-32">
-      <div className="grid overflow-hidden bg-wine text-cream md:grid-cols-[5fr_7fr]">
+      <div className="neon-panel grid overflow-hidden rounded-[28px] text-snow md:grid-cols-[5fr_7fr]">
         <div className="relative aspect-[16/9] md:aspect-auto md:min-h-[380px]">
           {image && <Image src={image.src} alt={image.alt} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />}
         </div>
@@ -17,9 +17,9 @@ export function FinalCta({ data, image }: { data: Content["finalCta"]; image?: P
           </h2>
           <SelectedPrice className="mt-6 !flex font-serif text-3xl md:text-4xl" />
           <div className="mt-6">
-            <AddToCartButton className="h-14 w-full !bg-cream text-[15px] !text-wine hover:!bg-white md:w-auto md:min-w-[260px] md:px-12" />
+            <AddToCartButton className="h-14 w-full !bg-white !bg-none text-[15px] !text-[#be123c] !animate-none md:w-auto md:min-w-[260px] md:px-12" />
           </div>
-          <p className="mt-4 text-[13px] text-cream/70">{data.note}</p>
+          <p className="mt-4 text-[13px] text-snow/70">{data.note}</p>
         </div>
       </div>
     </section>

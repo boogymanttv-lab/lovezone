@@ -6,10 +6,12 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cream: { DEFAULT: "#FAF8F5", deep: "#F3EEE7", line: "#E8E0D4" },
-        ink: { DEFAULT: "#1A1817", soft: "#4A4542", mute: "#6A635D" },
-        wine: { DEFAULT: "#7A1C32", dark: "#5E1426", light: "#F4E7EA" },
-        gold: { DEFAULT: "#C5A065", dark: "#8A6A2B", soft: "#E6D5B5" },
+        // Цветовете идват от CSS променливи (виж globals.css): неонова тъмна тема в магазина, светла в админа.
+        cream: { DEFAULT: "rgb(var(--c-cream) / <alpha-value>)", deep: "rgb(var(--c-cream-deep) / <alpha-value>)", line: "rgb(var(--c-cream-line) / <alpha-value>)" },
+        ink: { DEFAULT: "rgb(var(--c-ink) / <alpha-value>)", soft: "rgb(var(--c-ink-soft) / <alpha-value>)", mute: "rgb(var(--c-ink-mute) / <alpha-value>)" },
+        wine: { DEFAULT: "rgb(var(--c-wine) / <alpha-value>)", dark: "rgb(var(--c-wine-dark) / <alpha-value>)", light: "rgb(var(--c-wine-light) / <alpha-value>)" },
+        gold: { DEFAULT: "rgb(var(--c-gold) / <alpha-value>)", dark: "rgb(var(--c-gold-dark) / <alpha-value>)", soft: "rgb(var(--c-gold-soft) / <alpha-value>)" },
+        snow: "rgb(var(--c-snow) / <alpha-value>)",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
@@ -23,12 +25,14 @@ const config: Config = {
       },
       spacing: { header: "52px", "header-lg": "72px", field: "48px" },
       maxWidth: { shell: "1840px", prose: "68ch" },
-      borderRadius: { soft: "3px" },
+      borderRadius: { soft: "var(--r-soft)" },
       transitionTimingFunction: { calm: "cubic-bezier(.22,.61,.36,1)" },
       keyframes: {
         pop: { "0%": { transform: "scale(1)" }, "40%": { transform: "scale(1.28)" }, "100%": { transform: "scale(1)" } },
         rise: { from: { transform: "translateY(100%)" }, to: { transform: "translateY(0)" } },
         fade: { from: { opacity: "0" }, to: { opacity: "1" } },
+        flow: { "0%": { backgroundPosition: "0% 50%" }, "50%": { backgroundPosition: "100% 50%" }, "100%": { backgroundPosition: "0% 50%" } },
+        drift: { "0%": { transform: "translate3d(0,0,0) scale(1)" }, "50%": { transform: "translate3d(-3%,2%,0) scale(1.08)" }, "100%": { transform: "translate3d(0,0,0) scale(1)" } },
       },
       animation: {
         pop: "pop .45s cubic-bezier(.22,.61,.36,1)",

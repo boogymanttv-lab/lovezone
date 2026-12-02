@@ -7,11 +7,12 @@ import { track } from "@/lib/analytics/client";
 import { useCartLines, useStore } from "./StoreProvider";
 
 export function QtyStepper({ value, onChange, label }: { value: number; onChange: (n: number) => void; label: string }) {
+  const b = "flex h-full w-9 items-center justify-center text-lg text-ink-soft transition-colors hover:text-wine disabled:opacity-30";
   return (
-    <div className="inline-flex h-10 items-center rounded-soft border border-cream-line" role="group" aria-label={`Количество за ${label}`}>
-      <button type="button" className="h-full w-10 text-lg text-ink-soft hover:text-wine" onClick={() => onChange(value - 1)} aria-label={value === 1 ? "Премахни" : "Намали"}>−</button>
-      <span className="w-6 text-center text-sm tabular-nums" aria-live="polite">{value}</span>
-      <button type="button" className="h-full w-10 text-lg text-ink-soft hover:text-wine disabled:opacity-30" disabled={value >= 10} onClick={() => onChange(value + 1)} aria-label="Увеличи">+</button>
+    <div className="inline-flex h-10 items-center rounded-full border border-wine/40 bg-black/30" role="group" aria-label={`Количество за ${label}`}>
+      <button type="button" className={b} onClick={() => onChange(value - 1)} aria-label={value === 1 ? "Премахни" : "Намали"}>−</button>
+      <span className="w-6 text-center text-sm font-semibold tabular-nums" aria-live="polite">{value}</span>
+      <button type="button" className={b} disabled={value >= 10} onClick={() => onChange(value + 1)} aria-label="Увеличи">+</button>
     </div>
   );
 }
@@ -22,12 +23,15 @@ export function FreeShippingMeter({ amountMinor }: { amountMinor: number }) {
   const left = Math.max(0, shipping.freeOverMinor - amountMinor);
   const pct = Math.min(100, (amountMinor / shipping.freeOverMinor) * 100);
   return (
-    <div>
+    <div className="rounded-2xl border border-wine/30 bg-wine/10 px-4 py-3">
       <p className="text-[13px] text-ink-soft">
-        {left > 0 ? <>Още <b className="font-semibold text-ink">{formatMoney(left)}</b> до безплатна доставка</> : <span className="text-wine">Доставката е безплатна</span>}
+        {left > 0 ? <>Още <b className="font-semibold text-ink">{formatMoney(left)}</b> до безплатна доставка</> : <span className="font-semibold text-wine">Доставката е безплатна</span>}
       </p>
-      <div className="mt-2 h-[3px] w-full bg-cream-line" aria-hidden>
-        <div className="h-full bg-gold transition-[width] duration-500 ease-calm" style={{ width: `${pct}%` }} />
+      <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-black/50" aria-hidden>
+        <div
+          className="h-full rounded-full bg-gradient-to-r from-wine via-[#ff3d8b] to-gold shadow-[0_0_14px_rgba(255,45,110,.9)] transition-[width] duration-700 ease-calm"
+          style={{ width: `${Math.max(pct, 4)}%` }}
+        />
       </div>
     </div>
   );
@@ -42,6 +46,7 @@ export function CartContents({ onClose }: { onClose: () => void }) {
   if (!lines.length)
     return (
       <div className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
+        <span aria-hidden className="mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-wine/50 text-2xl text-wine shadow-[0_0_30px_-4px_rgba(255,45,85,.7)]">♡</span>
         <p className="font-serif text-2xl">Количката е празна</p>
         <p className="mt-2 text-sm text-ink-soft">Изберете пакет, за да започнете.</p>
         <a href="/#produkt" onClick={onClose} className="btn-primary mt-6 h-12 px-8">Към пакетите</a>
@@ -50,33 +55,33 @@ export function CartContents({ onClose }: { onClose: () => void }) {
 
   return (
     <>
-      <div className="px-5 pt-1 md:px-7"><FreeShippingMeter amountMinor={subtotal} /></div>
-      <ul className="flex-1 divide-y divide-cream-line overflow-y-auto px-5 md:px-7">
+      <div className="px-5 pt-1 md:px-6"><FreeShippingMeter amountMinor={subtotal} /></div>
+      <ul className="flex-1 space-y-3 overflow-y-auto px-5 py-4 md:px-6">
         {lines.map((l) => (
-          <li key={l.code} className="flex gap-4 py-5">
-            <div className="relative h-24 w-[76px] shrink-0 overflow-hidden bg-cream-deep">
+          <li key={l.code} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 shadow-[0_0_24px_-12px_rgba(255,45,85,.5)]">
+            <div className="relative h-24 w-[76px] shrink-0 overflow-hidden rounded-xl bg-cream-deep ring-1 ring-wine/40">
               {product.images[0] && <Image src={product.images[0].src} alt="" fill sizes="76px" className="object-cover" />}
             </div>
             <div className="flex flex-1 flex-col">
               <div className="flex justify-between gap-3">
                 <div>
-                  <p className="font-serif text-lg leading-tight">{l.offer.title}</p>
+                  <p className="font-serif text-base font-semibold leading-tight">{l.offer.title}</p>
                   <p className="mt-0.5 text-xs text-ink-mute">{l.offer.short}</p>
                 </div>
-                <p className="text-sm font-medium tabular-nums">{formatMoney(l.offer.priceMinor * l.qty)}</p>
+                <p className="text-sm font-semibold tabular-nums text-ink">{formatMoney(l.offer.priceMinor * l.qty)}</p>
               </div>
               <div className="mt-auto flex items-center justify-between pt-2">
                 <QtyStepper value={l.qty} label={l.offer.title} onChange={(n) => setQty(l.code, n)} />
-                <button type="button" className="text-xs text-ink-mute underline underline-offset-4 hover:text-wine" onClick={() => setQty(l.code, 0)}>Премахни</button>
+                <button type="button" className="text-xs text-ink-mute underline underline-offset-4 transition-colors hover:text-wine" onClick={() => setQty(l.code, 0)}>Премахни</button>
               </div>
             </div>
           </li>
         ))}
       </ul>
-      <div className="border-t border-cream-line px-5 pb-safe pt-4 md:px-7 md:pb-7">
+      <div className="border-t border-wine/25 px-5 pb-safe pt-4 md:px-6 md:pb-6">
         <div className="flex items-baseline justify-between">
           <span className="text-sm text-ink-soft">Междинна сума</span>
-          <span className="font-serif text-2xl tabular-nums">{formatMoney(subtotal)}</span>
+          <span className="neon-text font-serif text-3xl font-bold tabular-nums">{formatMoney(subtotal)}</span>
         </div>
         <p className="mt-1 text-xs text-ink-mute">Доставката и отстъпките се изчисляват при поръчка.</p>
         <Link
@@ -85,9 +90,9 @@ export function CartContents({ onClose }: { onClose: () => void }) {
             track.beginCheckout(lines, subtotal);
             onClose();
           }}
-          className="btn-primary mb-4 mt-4 h-12 w-full text-[15px]"
+          className="btn-primary mb-4 mt-4 h-14 w-full text-base"
         >
-          Към поръчка
+          Към поръчка <span aria-hidden>→</span>
         </Link>
       </div>
     </>
