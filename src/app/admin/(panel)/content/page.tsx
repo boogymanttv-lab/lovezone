@@ -1,4 +1,5 @@
 import { requireAdmin } from "@/lib/auth/session";
+import { ImageField } from "@/components/admin/ImageField";
 import { loadContent } from "@/lib/content/store";
 import { Btn, Card, Flash, Input, PageHead, Textarea } from "@/components/admin/ui";
 import { saveBlock } from "./actions";
@@ -48,7 +49,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
               </div>
               <Textarea label="Текст" name={`b.${i}.text`} rows={2} defaultValue={b?.text} />
               <div className="grid gap-2 sm:grid-cols-2">
-                <Input label="Снимка" name={`b.${i}.image`} defaultValue={b?.image} />
+                <ImageField label="Снимка" name={`b.${i}.image`} defaultValue={b?.image} />
                 <Input label="Описание на снимката (alt)" name={`b.${i}.alt`} defaultValue={b?.alt} />
               </div>
             </fieldset>
@@ -73,7 +74,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
         <Block id="specs" title="В кутията (характеристики)">
           <Input label="Заглавие" name="title" defaultValue={c.specs.title} />
           <div className="grid gap-3 sm:grid-cols-2">
-            <Input label="Снимка" name="image" defaultValue={c.specs.image} />
+            <ImageField label="Снимка" name="image" defaultValue={c.specs.image} />
             <Input label="Alt" name="alt" defaultValue={c.specs.alt} />
           </div>
           <Textarea label="Редове: Характеристика | Стойност" name="rows" rows={7} defaultValue={c.specs.rows.map((r) => r.join(" | ")).join("\n")} hint="Редове със „[ПОПЪЛНЕТЕ…]“ не се показват на сайта." />
@@ -86,7 +87,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
           </div>
           <Textarea label="Точки (по една на ред)" name="points" rows={4} defaultValue={c.discreet.points.join("\n")} hint="Не обещавайте „анонимна“ доставка — данните на подателя присъстват в товарителницата." />
           <div className="grid gap-3 sm:grid-cols-2">
-            <Input label="Снимка" name="image" defaultValue={c.discreet.image} />
+            <ImageField label="Снимка" name="image" defaultValue={c.discreet.image} />
             <Input label="Alt" name="alt" defaultValue={c.discreet.alt} />
           </div>
         </Block>

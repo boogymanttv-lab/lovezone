@@ -3,9 +3,9 @@ import { requireAdmin } from "@/lib/auth/session";
 import { can } from "@/lib/auth/permissions";
 import { mapOffer, mapProduct } from "@/lib/content/store";
 import { formatMoney } from "@/lib/money";
-import { uploadsConfigured } from "@/lib/admin/upload";
+import { GalleryField, ImageField } from "@/components/admin/ImageField";
 import { Btn, Card, Check, Flash, Input, PageHead, Textarea, fmtDate } from "@/components/admin/ui";
-import { adjustStock, inventorySettings, saveOffer, saveProduct, uploadAction } from "./actions";
+import { adjustStock, inventorySettings, saveOffer, saveProduct } from "./actions";
 
 const eur = (m: number | null) => (m === null ? "" : (m / 100).toFixed(2).replace(".", ","));
 
@@ -41,10 +41,10 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
                   <Input label="Минимална възраст" name="minAge" type="number" defaultValue={p.minAge ?? ""} />
                   <Input label="GTIN / баркод (само ако е реален)" name="gtin" defaultValue={p.gtin ?? ""} />
                 </div>
-                <Textarea label="Снимки — по една на ред: адрес | описание (alt)" name="images" rows={6} defaultValue={p.images.map((i) => `${i.src} | ${i.alt}`).join("\n")} hint="Първата снимка е основната (LCP). Препоръчително 1600×2000 px (4:5)." />
+                <GalleryField label="Снимки" name="images" defaultValue={p.images.map((i) => ({ src: i.src, alt: i.alt }))} hint="Първата снимка е основната. Препоръчително във формат 4:5 (например 1600×2000 px). Всяка снимка се смалява автоматично." />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Input label="Видео (MP4/WebM адрес, по желание)" name="videoSrc" defaultValue={p.video?.src ?? ""} />
-                  <Input label="Постер на видеото" name="videoPoster" defaultValue={p.video?.poster ?? ""} />
+                  <ImageField label="Постер на видеото" name="videoPoster" defaultValue={p.video?.poster ?? ""} />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Input label="SEO заглавие (≤ 60 символа)" name="seoTitle" maxLength={70} defaultValue={p.seoTitle ?? ""} />
@@ -105,20 +105,6 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
               ))}
             </ul>
           </Card>
-
-          {catalog && (
-            <Card title="Качване на медия">
-              {uploadsConfigured() ? (
-                <form action={uploadAction} className="space-y-3">
-                  <input type="file" name="file" accept="image/jpeg,image/png,image/webp,image/avif,video/mp4,video/webm" className="block w-full text-sm" required />
-                  <Btn variant="ghost">Качи</Btn>
-                  <p className="text-xs text-ink-mute">JPG/PNG/WebP/AVIF до 6 MB, видео до 25 MB. Сайтът ги сервира автоматично като AVIF/WebP.</p>
-                </form>
-              ) : (
-                <p className="text-sm text-ink-soft">Качването на снимки още не е включено. Дотогава въведете адрес на готова снимка.</p>
-              )}
-            </Card>
-          )}
 
           <Card title="Цени накратко">
             <ul className="text-sm">

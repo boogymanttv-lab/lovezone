@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { sql } from "@/lib/db/client";
 import { requireAdmin } from "@/lib/auth/session";
 import { renderMarkdown } from "@/lib/blog/markdown";
-import { uploadsConfigured } from "@/lib/admin/upload";
+import { ImageField } from "@/components/admin/ImageField";
 import { Btn, Card, Check, Flash, Input, LinkBtn, PageHead, Select, Textarea } from "@/components/admin/ui";
 import { deletePost, savePost } from "../actions";
 
@@ -58,14 +58,9 @@ export default async function EditPost({ params, searchParams }: { params: Promi
             </div>
           </Card>
           <Card title="Корица">
-            <div className="grid gap-3 sm:grid-cols-2">
-              <Input label="Адрес на изображение" name="coverUrl" defaultValue={(p?.cover_url as string) ?? ""} placeholder="https://…" />
+            <div className="space-y-3">
+              <ImageField label="Снимка" name="coverUrl" defaultValue={(p?.cover_url as string) ?? ""} hint="Подходяща е хоризонтална снимка (например 1600×900 px)." />
               <Input label="Описание на изображението (alt)" name="coverAlt" defaultValue={(p?.cover_alt as string) ?? ""} />
-              <label className="block sm:col-span-2">
-                <span className="mb-1 block text-xs font-medium text-ink-soft">Или качете файл (JPG, PNG, WebP до 6 MB)</span>
-                <input type="file" name="cover" accept="image/jpeg,image/png,image/webp" disabled={!uploadsConfigured()} className="text-sm" />
-                {!uploadsConfigured() && <span className="mt-1 block text-[11px] text-ink-mute">Качването на снимки още не е включено. Дотогава поставете адрес на готова снимка.</span>}
-              </label>
             </div>
           </Card>
           <Card title="SEO (по желание)">

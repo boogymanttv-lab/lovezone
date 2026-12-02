@@ -3,7 +3,6 @@ import { revalidatePath } from "next/cache";
 import { sql } from "@/lib/db/client";
 import { auditLog, requireAdmin } from "@/lib/auth/session";
 import { back, bool, str } from "@/lib/admin/flash";
-import { uploadMedia } from "@/lib/admin/upload";
 import { isValidSlug, slugify } from "@/lib/blog/slug";
 
 const P = "/admin/blog";
@@ -30,16 +29,7 @@ export async function savePost(f: FormData) {
   const dup = await db`select id from blog_posts where slug = ${slug} and id <> ${id || "00000000-0000-0000-0000-000000000000"}`;
   if (dup.length) back(here, { err: "Вече има статия с този адрес — променете го" });
 
-  // Корица: качен файл има предимство пред въведен адрес
-  let coverUrl = str(f, "coverUrl") || null;
-  const file = f.get("cover");
-  if (file instanceof File && file.size) {
-    try {
-      coverUrl = await uploadMedia(file);
-    } catch (e) {
-      back(here, { err: (e as Error).message });
-    }
-  }
+  const coverUrl = str(f, "coverUrl") || null;
   if (coverUrl && !/^(https:\/\/|\/(?!\/))/.test(coverUrl)) back(here, { err: "Адресът на корицата трябва да започва с https:// или /" });
 
   const [before] = id ? await db`select * from blog_posts where id = ${id}` : [];

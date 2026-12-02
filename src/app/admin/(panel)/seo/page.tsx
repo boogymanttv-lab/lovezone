@@ -1,4 +1,5 @@
 import { sql } from "@/lib/db/client";
+import { ImageField } from "@/components/admin/ImageField";
 import { requireAdmin } from "@/lib/auth/session";
 import { Btn, Card, Check, Flash, Input, PageHead } from "@/components/admin/ui";
 import { saveSeo } from "./actions";
@@ -21,7 +22,7 @@ export default async function SeoPage({ searchParams }: { searchParams: Promise<
                 <input type="hidden" name="path" value={p.path} />
                 <Input label="Title (≤ 60 символа)" name="title" maxLength={70} defaultValue={(r?.title as string) ?? ""} />
                 <Input label="Meta description (≤ 155 символа)" name="description" maxLength={170} defaultValue={(r?.description as string) ?? ""} />
-                <Input label="Open Graph изображение (1200×630)" name="ogImage" defaultValue={(r?.og_image as string) ?? ""} />
+                <ImageField label="Снимка за споделяне (1200×630)" name="ogImage" defaultValue={(r?.og_image as string) ?? ""} />
                 <div className="flex items-center justify-between"><Check label="noindex" name="noindex" defaultChecked={Boolean(r?.noindex)} /><Btn variant="ghost">Запази</Btn></div>
               </form>
             </Card>

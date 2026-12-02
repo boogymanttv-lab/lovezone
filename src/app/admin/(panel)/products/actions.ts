@@ -4,7 +4,6 @@ import { sql } from "@/lib/db/client";
 import { auditLog, requireAdmin } from "@/lib/auth/session";
 import { back, bool, int, str } from "@/lib/admin/flash";
 import { parseMoney } from "@/lib/money";
-import { uploadMedia } from "@/lib/admin/upload";
 
 const P = "/admin/products";
 
@@ -113,17 +112,4 @@ export async function inventorySettings(f: FormData) {
   await auditLog(u, "inventory.settings", "inventory", null, null, data);
   revalidatePath("/", "layout");
   back(P, { ok: "Настройките за наличност са запазени" });
-}
-
-export async function uploadAction(f: FormData) {
-  await requireAdmin("catalog.manage");
-  const file = f.get("file");
-  if (!(file instanceof File) || !file.size) back(P, { err: "Изберете файл" });
-  let url = "";
-  try {
-    url = await uploadMedia(file as File);
-  } catch (e) {
-    back(P, { err: (e as Error).message });
-  }
-  back(P, { ok: `Качено: ${url} — добавете го в списъка със снимки` });
 }

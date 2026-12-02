@@ -6,7 +6,6 @@ import { emailConfigured } from "@/lib/email/send";
 import { capiConfigured } from "@/lib/analytics/capi";
 import { ADS_ID, ADS_PURCHASE_LABEL, GA4_ID } from "@/lib/analytics/config";
 import { ga4Configured } from "@/lib/analytics/ga4";
-import { uploadsConfigured } from "@/lib/admin/upload";
 import { siteUrl } from "@/lib/seo/site-url";
 import { Badge, Btn, StatusPill, Card, Flash, PageHead, Table, fmtDate, td } from "@/components/admin/ui";
 import { pollAction, resolveAction, retryAction, syncAction } from "./actions";
@@ -28,7 +27,6 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
       items: [
         ["База данни", true],
         ["Сигурност на поръчките", (process.env.APP_SECRET ?? "").length >= 32],
-        ["Качване на снимки", uploadsConfigured()],
       ],
     },
     {
