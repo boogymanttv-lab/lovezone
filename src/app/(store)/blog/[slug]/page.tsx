@@ -87,7 +87,7 @@ export default async function PostPage({ params }: Props) {
       {more.length > 0 && (
         <section aria-labelledby="more-h" className="shell mt-20 md:mt-28">
           <h2 id="more-h" className="text-[1.8rem] leading-tight md:text-display-l">Още от блога</h2>
-          <div className="mt-10 grid gap-10 md:grid-cols-3">
+          <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-3 md:gap-8">
             {more.map((p) => <BlogCard key={p.id} post={p} />)}
           </div>
         </section>

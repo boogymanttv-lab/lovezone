@@ -45,7 +45,7 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
         </div>
         <Link href="/blog" className="link hidden text-sm md:inline">Всички статии</Link>
       </div>
-      <div className="mt-10 grid gap-10 md:grid-cols-3">
+      <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-3 md:gap-8">
         {posts.map((p) => <BlogCard key={p.id} post={p} />)}
       </div>
       <Link href="/blog" className="link mt-8 inline-block text-sm md:hidden">Всички статии</Link>
