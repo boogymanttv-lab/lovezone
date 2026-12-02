@@ -33,23 +33,43 @@ export function ScrollLine() {
     const { w, h } = size;
     if (!w || !h) return;
     const mobile = w < 768;
-    const left = w * (mobile ? 0.045 : 0.02);
-    const right = w * (mobile ? 0.955 : 0.98);
-    const step = mobile ? 520 : 640;
-    let y = 150;
-    let x = left;
-    let path = `M ${x} ${y}`;
-    let dir = 1;
-    while (y < h - 120) {
-      const ny = Math.min(y + step, h - 60);
-      const nx = dir > 0 ? right : left;
-        path += ` C ${x} ${y + (ny - y) * 0.62}, ${nx} ${ny - (ny - y) * 0.62}, ${nx} ${ny}`;
-      // малка примка в края — като линията на кутията
-      const r = mobile ? 14 : 20;
-      path += ` c ${dir * r} ${r * 0.6}, ${dir * r} ${r * 2.4}, ${-dir * 2} ${r * 2.4}`;
-      y = ny + r * 2.4;
-      x = nx - dir * 2;
-      dir = -dir;
+    // Мотив, снет от линията на кутията (координати спрямо началото; ширина ~933)
+    const M: number[][] = [
+      [40, 10, 55, 68, 90, 66],
+      [120, 64, 112, 22, 152, 10],
+      [185, 0, 235, 0, 240, 30],
+      [245, 60, 195, 65, 185, 38],
+      [178, 15, 215, 25, 255, 45],
+      [320, 85, 400, 85, 470, 62],
+      [540, 40, 600, 95, 670, 72],
+      [740, 50, 750, -96, 828, -98],
+      [885, -100, 933, -12, 933, 52],
+    ];
+    const margin = w * (mobile ? 0.04 : 0.03);
+    const r = mobile ? 26 : 46; // радиус на завоя в края
+    const ml = margin + r;
+    const sx = (w - margin - ml) / 933;
+    const sy = Math.min(1, Math.max(0.55, sx * 1.15));
+    const gap = mobile ? 480 : 580;
+    let y0 = 150;
+    let path = "";
+    for (let row = 0; y0 < h - 200; row++) {
+      const flip = row % 2 === 1;
+      const X = (v: number) => (flip ? w - ml - v * sx : ml + v * sx);
+      const Y = (v: number) => y0 + v * sy;
+      if (row === 0) path += `M ${X(0)} ${Y(0)}`;
+      for (const [a1, b1, a2, b2, a3, b3] of M) path += ` C ${X(a1)} ${Y(b1)}, ${X(a2)} ${Y(b2)}, ${X(a3)} ${Y(b3)}`;
+      const E = X(933);
+      const inw = flip ? 1 : -1;
+      const endY = Y(52);
+      const ny = y0 + gap;
+      const D = ny - r - endY;
+      const bulge = (mobile ? 28 : 56) * (row % 2 ? 1 : 0.8);
+      // слизане покрай ръба с лек S-завой, после заоблен завой навътре към следващия ред
+      path += ` C ${E} ${endY + D * 0.2}, ${E + inw * bulge} ${endY + D * 0.3}, ${E + inw * bulge} ${endY + D * 0.5}`;
+      path += ` C ${E + inw * bulge} ${endY + D * 0.7}, ${E} ${endY + D * 0.7}, ${E} ${ny - r}`;
+      path += ` C ${E} ${ny - r * 0.4}, ${E + inw * r * 0.4} ${ny}, ${E + inw * r} ${ny}`;
+      y0 = ny;
     }
     setD(path);
   }, [size]);
@@ -84,20 +104,20 @@ export function ScrollLine() {
   }, [d]);
 
   if (!size.h) return <div aria-hidden />;
-  const sw = size.w < 768 ? 1.25 : 1.6;
+  const sw = size.w < 768 ? 2.1 : 3;
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 overflow-hidden" style={{ height: size.h }}>
       <svg width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`} className="block" fill="none" stroke="#fff" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">
-        <path ref={pathRef} d={d} opacity={size.w < 768 ? 0.3 : 0.42} style={{ strokeDashoffset: 0 }} />
+        <path ref={pathRef} d={d} opacity={size.w < 768 ? 0.5 : 0.6} style={{ strokeDashoffset: 0 }} />
         {/* ♀ в началото */}
-        <g opacity="0.85" transform={`translate(${size.w * (size.w < 768 ? 0.045 : 0.02)} 150) scale(1.3)`}>
+        <g opacity="0.85" transform={`translate(${size.w * (size.w < 768 ? 0.04 : 0.03) + (size.w < 768 ? 26 : 46)} 150) scale(1.3)`}>
           <circle cx="0" cy="-16" r="9" fill="#08050f" />
           <path d="M0 -7 V12 M-6 5 H6" />
         </g>
         {/* ♂ на върха */}
         <g ref={maleRef} opacity="0.9">
-          <circle cx="-5" cy="5" r="9" fill="#08050f" />
-          <path d="M1.5 -1.5 L13 -13 M5 -13 H13 V-5" />
+          <circle cx="5" cy="-5" r="9" fill="#08050f" />
+          <path d="M-1.5 1.5 L-13 13 M-13 5 V13 H-5" />
         </g>
       </svg>
     </div>
