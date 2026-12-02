@@ -9,7 +9,7 @@ import { useEffect, useRef, useState } from "react";
 export function ScrollLine() {
   const pathRef = useRef<SVGPathElement>(null);
   const maleRef = useRef<SVGGElement>(null);
-  const [size, setSize] = useState({ w: 0, h: 0 });
+  const [size, setSize] = useState({ w: 0, h: 0, m: 0 });
   const [d, setD] = useState("");
 
   // размери на страницата → нов път
@@ -17,7 +17,10 @@ export function ScrollLine() {
     const measure = () => {
       const w = document.documentElement.clientWidth;
       const h = document.documentElement.scrollHeight;
-      setSize((s) => (Math.abs(s.w - w) < 2 && Math.abs(s.h - h) < 8 ? s : { w, h }));
+      // линията живее само в съдържанието (до края на <main>), не и във футъра
+      const main = document.getElementById("main");
+      const m = main ? main.getBoundingClientRect().bottom + window.scrollY : h;
+      setSize((s) => (Math.abs(s.w - w) < 2 && Math.abs(s.h - h) < 8 && Math.abs(s.m - m) < 8 ? s : { w, h, m }));
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -30,7 +33,7 @@ export function ScrollLine() {
   }, []);
 
   useEffect(() => {
-    const { w, h } = size;
+    const { w, h, m } = size;
     if (!w || !h) return;
     const mobile = w < 768;
     // Мотив, снет от линията на кутията (координати спрямо началото; ширина ~933)
@@ -53,12 +56,13 @@ export function ScrollLine() {
     const gap = mobile ? 480 : 580;
     let y0 = 150;
     let path = "";
-    for (let row = 0; y0 < h - 200; row++) {
+    for (let row = 0; ; row++) {
       const flip = row % 2 === 1;
       const X = (v: number) => (flip ? w - ml - v * sx : ml + v * sx);
       const Y = (v: number) => y0 + v * sy;
       if (row === 0) path += `M ${X(0)} ${Y(0)}`;
       for (const [a1, b1, a2, b2, a3, b3] of M) path += ` C ${X(a1)} ${Y(b1)}, ${X(a2)} ${Y(b2)}, ${X(a3)} ${Y(b3)}`;
+      if (y0 + gap + 140 > m) break; // последният ред свършва тук — линията не излиза извън съдържанието
       const E = X(933);
       const inw = flip ? 1 : -1;
       const endY = Y(52);
@@ -84,8 +88,9 @@ export function ScrollLine() {
     let raf = 0;
     const update = () => {
       raf = 0;
-      const doc = document.documentElement;
-      const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+      const main = document.getElementById("main");
+      const end = main ? main.getBoundingClientRect().bottom + window.scrollY : document.documentElement.scrollHeight;
+      const max = Math.max(1, end - window.innerHeight);
       const p = reduce ? 1 : Math.min(1, Math.max(0.015, (window.scrollY / max) * 0.92 + 0.04));
       const len = total * p;
       path.style.strokeDashoffset = `${total - len}`;
