@@ -71,6 +71,9 @@ export type ContactSettings = {
 
 export type BrandSettings = { logoUrl: string; logoHeight: number; faviconUrl: string };
 
+// Долният ред на сайта (футър) — въвежда се от админ панела
+export type FooterSettings = { copyright: string; creditName: string; creditUrl: string };
+
 export type AutomationSettings = {
   cartEnabled: boolean;
   cartDelaysHours: [number, number, number]; // след колко часа се пращат 3-те напомняния
@@ -93,6 +96,7 @@ export type WeeklySettings = {
 export type Settings = {
   store: StoreSettings;
   brand: BrandSettings;
+  footer: FooterSettings;
   automation: AutomationSettings;
   weekly: WeeklySettings;
   company: CompanySettings;

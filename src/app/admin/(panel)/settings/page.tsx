@@ -2,7 +2,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { loadSettings } from "@/lib/content/store";
 import { Btn, Card, Check, Flash, Input, PageHead, Select } from "@/components/admin/ui";
 import { ImageField } from "@/components/admin/ImageField";
-import { saveBrand, saveCompany, saveContact, saveShipping, saveStore } from "./actions";
+import { saveBrand, saveFooter, saveCompany, saveContact, saveShipping, saveStore } from "./actions";
 
 const eur = (m: number | null) => (m === null ? "" : (m / 100).toFixed(2).replace(".", ","));
 
@@ -38,6 +38,18 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <ImageField label="Лого (горе вляво на сайта)" name="logoUrl" defaultValue={s.brand.logoUrl} hint="Най-добре PNG или WebP с прозрачен фон. Празно = текстово „LoveZone“." />
             <Input label="Височина на логото (px)" name="logoHeight" type="number" min={20} max={72} defaultValue={s.brand.logoHeight} hint="На телефон се смалява автоматично. Препоръчително 36–56." />
             <ImageField label="Иконка на раздела в браузъра (favicon)" name="faviconUrl" defaultValue={s.brand.faviconUrl} hint="Квадратна снимка, поне 256×256 px. Празно = стандартната." />
+            <Btn>Запази</Btn>
+          </form>
+        </Card>
+
+        <Card title="Долен ред на сайта (футър)">
+          <form action={saveFooter} className="space-y-3">
+            <Input label="Текст за авторски права" name="copyright" defaultValue={s.footer.copyright} hint="Годината се добавя автоматично: „© 2026 …“." />
+            <div className="grid gap-3 sm:grid-cols-2">
+              <Input label="Създадено от (име)" name="creditName" defaultValue={s.footer.creditName} hint="Празно = не се показва." />
+              <Input label="Връзка към създателя (по желание)" name="creditUrl" defaultValue={s.footer.creditUrl} placeholder="https://" />
+            </div>
+            <p className="text-xs text-ink-mute">Данните на фирмата (ЕИК, адрес) се показват в Контакти, Общите условия и Поверителност — те се редактират в „Търговец“.</p>
             <Btn>Запази</Btn>
           </form>
         </Card>

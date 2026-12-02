@@ -11,7 +11,7 @@ const cols: { title: string; links: [string, string][] }[] = [
 ];
 
 export function Footer({ settings }: { settings: Settings }) {
-  const { company: c, contact } = settings;
+  const { contact } = settings;
   const social = Object.entries(contact.social).filter(([, v]) => v) as [string, string][];
   const names: Record<string, string> = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
   return (
@@ -43,7 +43,13 @@ export function Footer({ settings }: { settings: Settings }) {
         </div>
         <div className="mt-8 flex flex-col gap-3 border-t border-cream-line md:mt-12 pt-6 text-xs text-ink-mute md:flex-row md:items-center md:justify-between">
           <p>
-            © {new Date().getFullYear()} {[c.legalName, c.eik && `ЕИК ${c.eik}`, c.address].filter(Boolean).join(" · ") || "LoveZone"}
+            © {new Date().getFullYear()} {settings.footer.copyright || "LoveZone"}
+            {settings.footer.creditName && (
+              <>
+                {" · created by: "}
+                {settings.footer.creditUrl ? <a href={settings.footer.creditUrl} rel="noopener" target="_blank" className="underline hover:text-ink">{settings.footer.creditName}</a> : settings.footer.creditName}
+              </>
+            )}
           </p>
           <div className="flex gap-5">
             {social.map(([k, v]) => (

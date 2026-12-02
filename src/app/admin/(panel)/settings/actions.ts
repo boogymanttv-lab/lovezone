@@ -54,6 +54,14 @@ export async function saveBrand(f: FormData) {
   back(P, { ok: "Логото е запазено" });
 }
 
+export async function saveFooter(f: FormData) {
+  const u = await requireAdmin("settings.manage");
+  const url = str(f, "creditUrl");
+  if (url && !/^https:\/\//.test(url)) back(P, { err: "Адресът трябва да започва с https://" });
+  await save("footer", { copyright: str(f, "copyright").slice(0, 160), creditName: str(f, "creditName").slice(0, 80), creditUrl: url.slice(0, 300) }, u);
+  back(P, { ok: "Долният ред на сайта е запазен" });
+}
+
 export async function saveCompany(f: FormData) {
   const u = await requireAdmin("settings.manage");
   const eik = str(f, "eik");
