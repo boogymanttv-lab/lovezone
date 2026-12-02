@@ -35,7 +35,7 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
 
         <Card title="Лого и иконка">
           <form action={saveBrand} className="space-y-4">
-            <ImageField label="Лого (горе вляво на сайта)" name="logoUrl" defaultValue={s.brand.logoUrl} hint="Най-добре PNG или WebP с прозрачен фон. Празно = текстово „LoveZone“." />
+            <ImageField label="Лого (горе вляво на сайта)" name="logoUrl" defaultValue={s.brand.logoUrl} hint="Най-добре SVG (остава рязко при всякакъв размер) или PNG/WebP с прозрачен фон. Празно = текстово „LoveZone“." />
             <Input label="Височина на логото (px)" name="logoHeight" type="number" min={20} max={72} defaultValue={s.brand.logoHeight} hint="На телефон се смалява автоматично. Препоръчително 36–56." />
             <ImageField label="Иконка на раздела в браузъра (favicon)" name="faviconUrl" defaultValue={s.brand.faviconUrl} hint="Квадратна снимка, поне 256×256 px. Празно = стандартната." />
             <Btn>Запази</Btn>

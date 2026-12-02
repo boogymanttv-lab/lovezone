@@ -44,9 +44,9 @@ export function ImageField({ name, label, defaultValue = "", hint, onValue }: { 
   }, [apply]);
 
   const takeFile = (files: FileList | null | undefined) => {
-    const f = files && Array.from(files).find((x) => x.type.startsWith("image/"));
+    const f = files && Array.from(files).find((x) => x.type.startsWith("image/") || /\.svg$/i.test(x.name));
     if (f) void run(f);
-    else if (files?.length) setErr("Пуснете снимка (JPG, PNG, WebP, AVIF)");
+    else if (files?.length) setErr("Пуснете снимка (JPG, PNG, WebP, AVIF, SVG)");
   };
 
   const takeText = (t: string) => {
@@ -110,7 +110,7 @@ export function ImageField({ name, label, defaultValue = "", hint, onValue }: { 
             </p>
           )}
         </div>
-        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" className="hidden" onChange={(e) => { takeFile(e.target.files); e.target.value = ""; }} />
+        <input ref={fileRef} type="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml,.svg" className="hidden" onChange={(e) => { takeFile(e.target.files); e.target.value = ""; }} />
       </div>
       {err && <p role="alert" className="mt-1 text-xs text-[#A11A1A]">{err}</p>}
       {hint && !err && <p className="mt-1 text-[11px] text-ink-mute">{hint}</p>}
@@ -210,7 +210,7 @@ export function GalleryField({ name, label, defaultValue, hint }: { name: string
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); takeLinks(draft); setDraft(""); } }}
           className="mt-3 h-9 w-full max-w-md rounded-soft border border-cream-line bg-white px-3 text-sm focus:border-wine focus:outline-none"
         />
-        <input ref={fileRef} type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/gif" className="hidden" onChange={(e) => { const f = Array.from(e.target.files ?? []); e.target.value = ""; if (f.length) void add(f); }} />
+        <input ref={fileRef} type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml,.svg" className="hidden" onChange={(e) => { const f = Array.from(e.target.files ?? []); e.target.value = ""; if (f.length) void add(f); }} />
       </div>
       {err && <p role="alert" className="mt-1 text-xs text-[#A11A1A]">{err}</p>}
       {hint && !err && <p className="mt-1 text-[11px] text-ink-mute">{hint}</p>}

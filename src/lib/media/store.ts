@@ -27,20 +27,63 @@ export async function ensureMediaTable() {
 }
 
 // Разпознава формата по първите байтове (не вярваме на разширението или на заявения тип)
-export function sniffImage(b: Uint8Array): "jpeg" | "png" | "webp" | "avif" | "gif" | null {
+const SVG_START = /^\s*(?:<\?xml[^>]*\?>\s*)?(?:<!--[\s\S]*?-->\s*)*(?:<!DOCTYPE[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<svg[\s>]/i;
+
+export function sniffImage(b: Uint8Array): "jpeg" | "png" | "webp" | "avif" | "gif" | "svg" | null {
   const hex = Buffer.from(b.slice(0, 16)).toString("hex");
   if (hex.startsWith("ffd8ff")) return "jpeg";
   if (hex.startsWith("89504e47")) return "png";
   if (hex.startsWith("52494646") && hex.slice(16, 24) === "57454250") return "webp";
   if (hex.slice(8, 16) === "66747970" && /^(61766966|61766973)/.test(hex.slice(16, 24))) return "avif";
   if (hex.startsWith("47494638")) return "gif";
+  const head = Buffer.from(b.slice(0, 4096)).toString("utf8").replace(/^\uFEFF/, "");
+  if (SVG_START.test(head)) return "svg";
   return null;
+}
+
+export const MAX_SVG_BYTES = 1024 * 1024;
+
+// SVG е код, не пиксели — затова го пускаме само „чист“: без скриптове, външни препратки и вградени страници.
+// При съмнение файлът се отказва (не се „поправя“ мълчаливо). Качените SVG се показват само през <img> и се
+// сервират с ограничаваща политика, така че дори да е пропуснато нещо, не може да се изпълни код.
+export function sanitizeSvg(input: Buffer): string {
+  if (input.length > MAX_SVG_BYTES) throw new MediaError("SVG файлът е твърде голям (макс. 1 MB)");
+  let t = input.toString("utf8").replace(/^\uFEFF/, "");
+  if (/<!ENTITY/i.test(t)) throw new MediaError("SVG файлът съдържа недопустими елементи (ENTITY)");
+  t = t.replace(/<\?xml[\s\S]*?\?>/gi, "").replace(/<!DOCTYPE[^>[]*(?:\[[\s\S]*?\])?\s*>/gi, "").replace(/<!--[\s\S]*?-->/g, "").trim();
+  const bad: [RegExp, string][] = [
+    [/<\s*script/i, "скриптове"],
+    [/<\s*foreignObject/i, "вградено съдържание (foreignObject)"],
+    [/<\s*(iframe|embed|object|audio|video|link|meta|base|form|input)\b/i, "вградени елементи"],
+    [/<\s*(?:animate|set)\b[^>]*attributeName\s*=\s*["']?\s*(?:href|xlink:href)/i, "анимация на препратки"],
+    [/\son[a-z]+\s*=/i, "обработчици на събития (onclick…)"],
+    [/(?:java|vb)script\s*:/i, "javascript: адреси"],
+    [/\b(?:xlink:)?href\s*=\s*["']?\s*(?:https?:|\/\/|file:|ftp:)/i, "външни препратки"],
+    [/data\s*:\s*text\/html/i, "вграден HTML"],
+    [/@import|url\(\s*["']?\s*(?:https?:|\/\/)/i, "външни ресурси в стилове"],
+  ];
+  for (const [re, what] of bad) if (re.test(t)) throw new MediaError(`SVG файлът съдържа недопустимо съдържание: ${what}. Експортирайте го наново (по възможност „Outline text“ и без вградени скриптове)`);
+  const m = /<svg\b[^>]*>/i.exec(t);
+  if (!m) throw new MediaError("Това не е валиден SVG файл");
+  let root = m[0];
+  if (!/\sxmlns\s*=/.test(root)) root = root.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+  // Без viewBox браузърът не знае пропорциите — вземаме ги от width/height, ако ги има
+  if (!/\sviewBox\s*=/i.test(root)) {
+    const w = /\swidth\s*=\s*["']?\s*([\d.]+)\s*(?:px)?\s*["']/i.exec(root)?.[1];
+    const h = /\sheight\s*=\s*["']?\s*([\d.]+)\s*(?:px)?\s*["']/i.exec(root)?.[1];
+    if (w && h) root = root.replace(/<svg\b/i, `<svg viewBox="0 0 ${w} ${h}"`);
+  }
+  return t.replace(m[0], root);
 }
 
 // Оразмерява до 2400 px и превръща в WebP (малък файл, запазва прозрачност). Ако sharp липсва — запазва оригинала.
 export async function processImage(input: Buffer): Promise<{ data: Buffer; contentType: string; ext: string; width: number | null; height: number | null }> {
   const kind = sniffImage(input);
-  if (!kind) throw new MediaError("Това не е снимка (поддържани: JPG, PNG, WebP, AVIF, GIF)");
+  if (!kind) throw new MediaError("Това не е снимка (поддържани: JPG, PNG, WebP, AVIF, GIF, SVG)");
+  if (kind === "svg") {
+    const data = Buffer.from(sanitizeSvg(input), "utf8");
+    return { data, contentType: "image/svg+xml", ext: "svg", width: null, height: null };
+  }
   let sharp: (typeof import("sharp"))["default"] | null = null;
   try {
     sharp = (await import("sharp")).default;
