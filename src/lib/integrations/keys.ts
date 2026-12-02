@@ -74,7 +74,7 @@ export const KEY_GROUPS: KeyGroup[] = [
     ],
   },
   {
-    id: "verify", title: "Потвърждение на сайта", help: "Само стойността от мета-етикета, не целият етикет.",
+    id: "verify", title: "Потвърждение на сайта", help: "Само стойността от мета-етикета, не целият етикет. Ако сайтът е потвърден по друг начин (DNS, импорт от Google), въведете verified-other — реда става зелен, без да се излъчва етикет.",
     keys: [
       { name: "GOOGLE_SITE_VERIFICATION", label: "Google Search Console", secret: false, pattern: /^[A-Za-z0-9_-]{10,100}$/, patternMsg: "Невалиден код" },
       { name: "BING_SITE_VERIFICATION", label: "Bing Webmaster", secret: false, pattern: /^[A-Za-z0-9_-]{10,100}$/, patternMsg: "Невалиден код" },

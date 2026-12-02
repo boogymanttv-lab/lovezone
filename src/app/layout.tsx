@@ -4,6 +4,8 @@ import { siteUrl } from "@/lib/seo/site-url";
 import { getStore } from "@/lib/content/store";
 import { ensureKeys } from "@/lib/integrations/keys";
 
+const real = (v?: string) => Boolean(v) && v !== "verified-other";
+
 export async function generateMetadata(): Promise<Metadata> {
   await ensureKeys();
   let icon = "/images/logo.png";
@@ -17,11 +19,12 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: { icon, apple: icon },
     formatDetection: { telephone: false },
     // Потвърждение на собственост над сайта (Google Search Console, Bing Webmaster, Meta Business) — само ако са зададени
+    // Стойност „verified-other“ = потвърдено по друг начин (DNS, импорт) — отбелязва се като готово, но етикет не се излъчва
     verification: {
-      ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+      ...(real(process.env.GOOGLE_SITE_VERIFICATION) ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
       other: {
-        ...(process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : {}),
-        ...(process.env.META_DOMAIN_VERIFICATION ? { "facebook-domain-verification": process.env.META_DOMAIN_VERIFICATION } : {}),
+        ...(real(process.env.BING_SITE_VERIFICATION) ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION! } : {}),
+        ...(real(process.env.META_DOMAIN_VERIFICATION) ? { "facebook-domain-verification": process.env.META_DOMAIN_VERIFICATION! } : {}),
       },
     },
   };
