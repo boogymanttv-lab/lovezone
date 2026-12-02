@@ -16,7 +16,7 @@ export function HomeExplore() {
       <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
         {items.map((it, i) => (
           <li key={it.href}>
-            <Link href={it.href} className="neon-card group flex h-full flex-col p-4 md:p-5">
+            <Link href={it.href} className="group flex h-full flex-col border-y border-cream-line px-1 py-4 transition-colors hover:border-wine md:py-5">
               <span aria-hidden className="font-serif text-lg italic text-gold">{i + 1}</span>
               <span className="mt-1 text-[1.05rem] leading-tight transition-colors group-hover:text-wine md:text-[1.15rem]">{it.title}</span>
               <span className="mt-1.5 line-clamp-3 text-[13px] leading-5 text-ink-soft">{it.text}</span>
