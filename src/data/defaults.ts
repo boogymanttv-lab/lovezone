@@ -38,6 +38,16 @@ export const defaultOffers: Offer[] = [
 export const defaultSettings: Settings = {
   store: { mode: "preview", salesEnabled: true, termsVersion: "2026-12-01", consentVersion: "2026-12-01", legalReviewed: false, nextOrderPercent: 10 },
   brand: { logoUrl: "", logoHeight: 40, faviconUrl: "" },
+  weekly: {
+    enabled: false,
+    weekday: 5,
+    hour: 8,
+    subject: "Идея за вашата вечер",
+    title: "Идея за тази седмица",
+    body: "Подарете си час само за двама — без телефони и без бързане.\n\nИзберете тема, налейте нещо вкусно и оставете играта да ви води.",
+    ctaLabel: "Към играта",
+    ctaUrl: "",
+  },
   automation: { cartEnabled: true, cartDelaysHours: [1, 24, 72], cartDiscountPercent: 10, reviewEnabled: true, reviewDelayDays: 5 },
   company: { legalName: "", eik: "", vatNumber: "", address: "", manager: "" },
   contact: { phone: "", email: "", viber: "", workingHours: "", social: { instagram: "", facebook: "", tiktok: "" } },

@@ -13,6 +13,10 @@ describe("абонати", () => {
   it("SQL за автоматизациите е същият като в миграцията", () => {
     expect(AUTOMATION_DDL).toBe(readFileSync("supabase/migrations/0006_automation.sql", "utf8"));
   });
+  it("SQL за кампаниите е същият като в миграцията", async () => {
+    const { CAMPAIGNS_DDL } = await import("@/lib/marketing/schema");
+    expect(CAMPAIGNS_DDL).toBe(readFileSync("supabase/migrations/0008_campaigns.sql", "utf8"));
+  });
   it("SQL за акаунтите е същият като в миграцията", async () => {
     const { ACCOUNTS_DDL } = await import("@/lib/account/schema");
     expect(ACCOUNTS_DDL).toBe(readFileSync("supabase/migrations/0007_accounts.sql", "utf8"));

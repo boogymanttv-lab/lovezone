@@ -79,10 +79,22 @@ export type AutomationSettings = {
   reviewDelayDays: number; // след колко дни от доставката се иска отзив
 };
 
+export type WeeklySettings = {
+  enabled: boolean;
+  weekday: number; // 1 = понеделник … 7 = неделя (часова зона София)
+  hour: number; // най-рано от кой час (0–23)
+  subject: string;
+  title: string;
+  body: string;
+  ctaLabel: string;
+  ctaUrl: string;
+};
+
 export type Settings = {
   store: StoreSettings;
   brand: BrandSettings;
   automation: AutomationSettings;
+  weekly: WeeklySettings;
   company: CompanySettings;
   contact: ContactSettings;
   shipping: ShippingSettings;
