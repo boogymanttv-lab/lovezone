@@ -80,7 +80,7 @@ export default async function PostPage({ params }: Props) {
             <SelectedPrice className="mt-4 font-serif text-2xl" />
           </div>
           <div className="px-7 pb-7 md:p-12">
-            <AddToCartButton className="h-14 w-full !bg-white !bg-none text-[15px] !text-[#be123c] !animate-none md:w-auto md:px-10" />
+            <AddToCartButton className="h-14 w-full !bg-white !bg-none text-[15px] !text-[#6d0c2a] !animate-none md:w-auto md:px-10" />
             <Link href="/produkt" className="mt-4 block text-center text-[13px] text-snow/80 underline">Какво включва кутията</Link>
           </div>
         </div>

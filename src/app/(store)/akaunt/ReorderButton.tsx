@@ -10,7 +10,7 @@ export function ReorderButton({ items }: { items: { code: string; quantity: numb
   return (
     <button
       type="button"
-      className="btn-ghost h-10 px-5 text-[13px]"
+      className="btn-secondary h-10 px-5 text-[13px]"
       onClick={() => {
         const valid = new Set(offers.map((o) => o.code));
         const lines = items.filter((i) => valid.has(i.code)).map((i) => ({ code: i.code, qty: Math.min(10, i.quantity) }));

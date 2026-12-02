@@ -93,7 +93,7 @@ export function CatalogFilter({ items, categories, descendants, initial = [], em
         <div className="mb-4 flex items-center justify-between gap-3 md:hidden">
           <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="btn-ghost h-10 gap-2 px-4 text-[13px]">
             <svg aria-hidden viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
-            Филтри{picked.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-wine px-1 text-[11px] text-snow">{picked.length}</span>}
+            Филтри{picked.length > 0 && <span className="grid h-5 min-w-5 place-items-center rounded-full bg-wine px-1 text-[11px] font-semibold text-[#04121f]">{picked.length}</span>}
           </button>
           <span className="text-[13px] text-ink-mute" aria-live="polite">{shown.length} {shown.length === 1 ? "продукт" : "продукта"}</span>
         </div>
@@ -103,7 +103,7 @@ export function CatalogFilter({ items, categories, descendants, initial = [], em
       {open && (
         <div className="fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Филтри">
           <button type="button" aria-label="Затвори" className="absolute inset-0 bg-black/70" onClick={() => setOpen(false)} />
-          <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-[24px] border-t border-wine/40 bg-cream p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-20px_60px_-10px_rgba(255,45,85,.45)]">
+          <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-[24px] border-t border-wine/40 bg-cream p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-20px_60px_-10px_rgba(40,190,255,.45)]">
             <div className="flex items-center justify-between px-2 pb-2">
               <p className="font-serif text-xl">Категории</p>
               {clear}

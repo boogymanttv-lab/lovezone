@@ -68,7 +68,7 @@ export default async function CatalogProductPage({ params }: P) {
           </div>
           <div className="mt-5 grid gap-3 md:grid-cols-[1fr_auto]">
             <AddToCartButton id="main-cta-mobile" className="h-14 text-base" />
-            <AddToCartButton mode="checkout" className="hidden h-14 px-8 text-[15px] md:inline-flex" label="Купи сега" />
+            <AddToCartButton mode="checkout" variant="secondary" className="hidden h-14 px-8 text-[15px] md:inline-flex" label="Купи сега" />
           </div>
           <Assurances shipping={store.settings.shipping} className="mt-6" />
         </div>

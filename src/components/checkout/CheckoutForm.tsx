@@ -354,7 +354,7 @@ function CheckoutInner() {
             <label htmlFor="promo" className="label">Промо код</label>
             <div className="flex gap-2">
               <input id="promo" className="field uppercase" value={promoInput} onChange={(e) => setPromoInput(e.target.value)} onKeyDown={(e) => e.key === "Enter" && (e.preventDefault(), applyPromo())} />
-              <button type="button" onClick={applyPromo} className="btn-ghost h-field shrink-0 px-5 text-sm">Приложи</button>
+              <button type="button" onClick={applyPromo} className="btn-secondary h-field shrink-0 px-5 text-sm">Приложи</button>
             </div>
             {(promoMsg || err("discountCode")) && <p className={`mt-1.5 text-xs ${promo && !err("discountCode") ? "text-ink-soft" : "text-wine"}`} role="status">{err("discountCode") ?? promoMsg}</p>}
           </div>

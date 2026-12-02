@@ -62,7 +62,7 @@ export function BottomNav() {
     <>
       <nav
         aria-label="Навигация"
-        className={`fixed inset-x-0 bottom-0 z-50 border-t border-cream-line bg-cream/80 pb-safe backdrop-blur-xl shadow-[0_-8px_30px_-12px_rgba(255,45,85,.4)] md:hidden ${cartOpen ? "invisible" : ""}`}
+        className={`fixed inset-x-0 bottom-0 z-50 border-t border-cream-line bg-cream/80 pb-safe backdrop-blur-xl shadow-[0_-8px_30px_-12px_rgba(40,190,255,.4)] md:hidden ${cartOpen ? "invisible" : ""}`}
       >
         <div className="flex h-[58px]">
           {tabs.map((t) => (

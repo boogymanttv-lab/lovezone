@@ -18,7 +18,7 @@ export function FinalCta({ data, image }: { data: Content["finalCta"]; image?: P
           </h2>
           <SelectedPrice className="mt-4 !flex font-serif text-2xl md:text-3xl" />
           <div className="mt-4">
-            <AddToCartButton className="h-14 w-full !bg-white !bg-none text-[15px] !text-[#be123c] !animate-none md:w-auto md:min-w-[260px] md:px-12" />
+            <AddToCartButton className="h-14 w-full !bg-white !bg-none text-[15px] !text-[#6d0c2a] !animate-none md:w-auto md:min-w-[260px] md:px-12" />
           </div>
           <p className="mt-3 text-[13px] text-snow/70">{data.note}</p>
         </div>

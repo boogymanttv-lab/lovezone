@@ -15,7 +15,7 @@ export function StickyPurchasePanel({ product, shipping }: { product: Product; s
       </div>
       <div className="mt-5 grid grid-cols-[1fr_auto] gap-3">
         <AddToCartButton id="main-cta-desktop" className="h-14 text-[15px]" />
-        <AddToCartButton mode="checkout" className="h-14 px-8 text-[15px]" label="Купи сега" />
+        <AddToCartButton mode="checkout" variant="secondary" className="h-14 px-8 text-[15px]" label="Купи сега" />
       </div>
       <Assurances shipping={shipping} className="mt-6" />
     </div>

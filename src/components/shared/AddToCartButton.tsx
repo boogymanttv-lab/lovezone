@@ -6,9 +6,9 @@ import { track } from "@/lib/analytics/client";
 import { linesSubtotal } from "@/lib/pricing";
 import { useSelectedOffer, useStore } from "./StoreProvider";
 
-type Props = { mode?: "cart" | "checkout"; className?: string; label?: string; id?: string };
+type Props = { mode?: "cart" | "checkout"; className?: string; label?: string; id?: string; variant?: "primary" | "secondary" };
 
-export function AddToCartButton({ mode = "cart", className = "", label, id }: Props) {
+export function AddToCartButton({ mode = "cart", className = "", label, id, variant = "primary" }: Props) {
   const { offers, products, salesEnabled } = useStore();
   const offer = useSelectedOffer();
   const soldOut = Boolean(products[offer.productId]?.soldOut);
@@ -43,7 +43,7 @@ export function AddToCartButton({ mode = "cart", className = "", label, id }: Pr
   const text = unavailable ? (soldOut ? "Временно изчерпано" : "Скоро в продажба") : label ?? (mode === "checkout" ? "Купи сега" : "Добави в количката");
 
   return (
-    <button id={id} type="button" onClick={onClick} disabled={unavailable} aria-busy={state === "busy"} className={`btn-primary relative overflow-hidden ${className}`}>
+    <button id={id} type="button" onClick={onClick} disabled={unavailable} aria-busy={state === "busy"} className={`${variant === "secondary" ? "btn-secondary" : "btn-primary"} relative overflow-hidden ${className}`}>
       <span className={`transition-all duration-300 ease-calm ${state === "done" ? "-translate-y-6 opacity-0" : ""}`}>{state === "busy" ? "Зареждане…" : text}</span>
       <span aria-hidden={state !== "done"} className={`absolute inset-0 flex items-center justify-center gap-2 transition-all duration-300 ease-calm ${state === "done" ? "" : "translate-y-6 opacity-0"}`}>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="m5 12 5 5L20 7" /></svg>

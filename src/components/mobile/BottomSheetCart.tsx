@@ -37,7 +37,7 @@ export function BottomSheetCart() {
         }}
       >
         <div className="flex justify-center pt-2.5">
-          <span className="h-1 w-10 rounded-full bg-gradient-to-r from-wine to-gold shadow-[0_0_10px_rgba(255,45,85,.8)]" />
+          <span className="h-1 w-10 rounded-full bg-gradient-to-r from-wine to-gold shadow-[0_0_10px_rgba(40,190,255,.8)]" />
         </div>
         <div className="flex items-center justify-between px-5 pb-3 pt-2">
           <p className="neon-text font-serif text-2xl font-bold">Вашата количка</p>

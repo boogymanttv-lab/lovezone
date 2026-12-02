@@ -29,7 +29,7 @@ export function FreeShippingMeter({ amountMinor }: { amountMinor: number }) {
       </p>
       <div className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-black/50" aria-hidden>
         <div
-          className="h-full rounded-full bg-gradient-to-r from-wine via-[#ff3d8b] to-gold shadow-[0_0_14px_rgba(255,45,110,.9)] transition-[width] duration-700 ease-calm"
+          className="h-full rounded-full bg-gradient-to-r from-[#8f1239] via-wine to-gold shadow-[0_0_14px_rgba(40,190,255,.9)] transition-[width] duration-700 ease-calm"
           style={{ width: `${Math.max(pct, 4)}%` }}
         />
       </div>
@@ -45,7 +45,7 @@ export function CartContents({ onClose }: { onClose: () => void }) {
   if (!lines.length)
     return (
       <div className="flex flex-1 flex-col items-center justify-center px-6 py-16 text-center">
-        <span aria-hidden className="mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-wine/50 text-2xl text-wine shadow-[0_0_30px_-4px_rgba(255,45,85,.7)]">♡</span>
+        <span aria-hidden className="mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-wine/50 text-2xl text-wine shadow-[0_0_30px_-4px_rgba(40,190,255,.7)]">♡</span>
         <p className="font-serif text-2xl">Количката е празна</p>
         <p className="mt-2 text-sm text-ink-soft">Изберете пакет, за да започнете.</p>
         <a href="/#produkt" onClick={onClose} className="btn-primary mt-6 h-12 px-8">Към пакетите</a>
@@ -57,7 +57,7 @@ export function CartContents({ onClose }: { onClose: () => void }) {
       <div className="px-5 pt-1 md:px-6"><FreeShippingMeter amountMinor={subtotal} /></div>
       <ul className="flex-1 space-y-3 overflow-y-auto px-5 py-4 md:px-6">
         {lines.map((l) => (
-          <li key={l.code} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 shadow-[0_0_24px_-12px_rgba(255,45,85,.5)]">
+          <li key={l.code} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3 shadow-[0_0_24px_-12px_rgba(40,190,255,.5)]">
             <div className="relative h-24 w-[76px] shrink-0 overflow-hidden rounded-xl bg-cream-deep ring-1 ring-wine/40">
               {l.image && <Image src={l.image} alt="" fill sizes="76px" className="object-cover" />}
             </div>

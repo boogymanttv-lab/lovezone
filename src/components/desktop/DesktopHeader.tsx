@@ -15,7 +15,7 @@ export function DesktopHeader() {
         ))}
       </nav>
       <div className="flex items-center justify-end gap-5">
-        <Link href="/#paketi-d" className="btn-ghost h-10 px-5 text-[13px]">
+        <Link href="/#paketi-d" className="btn-secondary h-10 px-5 text-[13px]">
           Бърза поръчка
         </Link>
         <Link href="/akaunt" aria-label="Моят акаунт" className="text-ink-soft transition-colors hover:text-ink">
