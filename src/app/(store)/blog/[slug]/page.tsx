@@ -5,6 +5,7 @@ import { AddToCartButton } from "@/components/shared/AddToCartButton";
 import { SelectedPrice } from "@/components/shared/Price";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { formatDate, getPublished, listPublished } from "@/lib/blog/repo";
+import { buildDbDown } from "@/lib/db/client";
 import { renderMarkdown } from "@/lib/blog/markdown";
 import { readingMinutes } from "@/lib/blog/slug";
 import { getStore } from "@/lib/content/store";
@@ -33,7 +34,11 @@ export async function generateMetadata({ params }: Props) {
 export default async function PostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPublished(slug);
-  if (!post) notFound();
+  if (!post) {
+    // Базата падна по време на build: не записваме статията като „няма такава“ — build-ът спира и остава старата версия на сайта
+    if (buildDbDown()) throw new Error("Базата не отговори при build — пуснете Redeploy");
+    notFound();
+  }
   const [more, { product }] = await Promise.all([listPublished(3, slug), getStore()]);
   const description = post.seoDescription || post.excerpt;
 
