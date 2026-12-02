@@ -12,7 +12,7 @@ export function HowItWorks({ data }: { data: Content["howItWorks"] }) {
       </div>
       <ol className="mt-6 grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(240px,1fr))] md:gap-5">
         {data.steps.map((s, i) => (
-          <li key={s.title} className="neon-card flex gap-4 p-5 md:block md:p-6">
+          <li key={s.title} className="line-card flex gap-4 py-5 md:block md:py-6">
             <span aria-hidden className="neon-text font-serif text-[2.2rem] italic leading-none md:text-[3rem]">{i + 1}</span>
             <div>
               <h3 className="text-[1.2rem] leading-snug md:mt-4 md:text-[1.35rem]">{s.title}</h3>

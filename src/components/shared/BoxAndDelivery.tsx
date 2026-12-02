@@ -11,7 +11,7 @@ export function BoxAndDelivery({ specs, discreet, shipping }: { specs: Content["
   return (
     <section className="shell mt-10 grid gap-5 md:mt-14 md:grid-cols-2">
       {rows.length > 0 && (
-        <article aria-labelledby="kutia-h" className="neon-card flex flex-col overflow-hidden">
+        <article aria-labelledby="kutia-h" className="line-card flex flex-col overflow-hidden">
           <div className="relative aspect-[16/9] bg-cream-deep md:aspect-[2/1]">
             <FitImage src={specs.image} alt={specs.alt} sizes="(min-width: 768px) 50vw, 100vw" />
           </div>
@@ -29,7 +29,7 @@ export function BoxAndDelivery({ specs, discreet, shipping }: { specs: Content["
           </div>
         </article>
       )}
-      <article aria-labelledby="diskretno-h" className="neon-card flex flex-col overflow-hidden">
+      <article aria-labelledby="diskretno-h" className="line-card flex flex-col overflow-hidden">
         <div className="relative aspect-[16/9] bg-cream-deep md:aspect-[2/1]">
           <FitImage src={discreet.image} alt={discreet.alt} sizes="(min-width: 768px) 50vw, 100vw" />
         </div>

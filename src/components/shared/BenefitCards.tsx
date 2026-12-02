@@ -15,7 +15,7 @@ export function BenefitCards({ benefits }: { benefits: Content["benefits"] }) {
       <div className="shell">
         <div className="no-scrollbar -mx-5 mt-6 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0">
         {benefits.map((b, i) => (
-          <article key={b.title} className="neon-card w-[78%] shrink-0 snap-start overflow-hidden md:w-auto">
+          <article key={b.title} className="line-card w-[78%] shrink-0 snap-start overflow-hidden md:w-auto">
             <div className="relative aspect-[16/10] bg-cream-deep">
               <FitImage src={b.image} alt={b.alt} sizes="(min-width: 768px) 33vw, 78vw" />
               <span className="absolute left-3 top-3 rounded-full bg-cream/95 px-2.5 py-0.5 font-serif text-sm italic">0{i + 1}</span>

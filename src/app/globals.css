@@ -61,6 +61,8 @@
   /* Стъклени панели и неонови карти */
   .glass { background: linear-gradient(160deg, rgb(48 10 30 / .8), rgb(12 6 18 / .88)); border: 1px solid rgb(179 41 91 / .35); }
   .neon-card { @apply rounded-soft border border-cream-line bg-cream-deep/70; transition: border-color .3s; }
+  .line-card { @apply border-y border-cream-line; transition: border-color .3s; }
+  .line-card:hover { border-color: rgb(179 41 91 / .8); }
   .neon-card:hover { border-color: rgb(179 41 91 / .55); }
   .neon-text { background: linear-gradient(100deg, #b3295b, #d9568a 55%, #ffc8de); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s ease-in-out infinite; }
   .neon-panel { background: linear-gradient(120deg, #4f0820, #7d0f31 55%, #5a0a25); }
