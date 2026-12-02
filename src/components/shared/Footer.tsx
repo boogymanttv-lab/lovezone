@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Settings } from "@/lib/types";
 import { Logo } from "./Logo";
-import { SubscribeForm } from "@/components/marketing/SubscribeForm";
+import { OpenSubscribe } from "@/components/marketing/SubscribePopup";
 import { CookieSettingsLink } from "./CookieBanner";
 
 const cols: { title: string; links: [string, string][] }[] = [
@@ -17,13 +17,6 @@ export function Footer({ settings }: { settings: Settings }) {
   return (
     <footer className="mt-24 border-t border-cream-line bg-cream-deep pb-28 pt-16 md:pb-12">
       <div className="shell">
-        <div className="neon-card mb-14 grid gap-6 rounded-[24px] p-6 md:grid-cols-[1fr_1.1fr] md:items-center md:p-10">
-          <div>
-            <h2 className="font-serif text-2xl leading-tight md:text-3xl">Идеи за вашата вечер — всяка седмица</h2>
-            <p className="mt-2 text-sm leading-6 text-ink-soft">Един въпрос или идея на седмица и личен код за −10% от първата поръчка.</p>
-          </div>
-          <SubscribeForm source="footer" compact />
-        </div>
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo className="text-[34px]" scale={1.1} />
@@ -42,6 +35,7 @@ export function Footer({ settings }: { settings: Settings }) {
                   <li key={href}><Link href={href} className="hover:text-ink">{label}</Link></li>
                 ))}
                 {col.title === "Правна информация" && <li><CookieSettingsLink /></li>}
+                {col.title === "Магазин" && <li><OpenSubscribe /></li>}
               </ul>
             </div>
           ))}

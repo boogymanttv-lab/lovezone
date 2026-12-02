@@ -7,6 +7,16 @@ import { SUB_DISCOUNT_PERCENT } from "@/lib/marketing/consent";
 import { SubscribeForm } from "./SubscribeForm";
 
 const KEY = "lz_sub";
+const OPEN_EVENT = "lz:open-subscribe";
+
+// Връзка (напр. във футъра), която отваря прозореца за абонамент по всяко време
+export function OpenSubscribe({ className = "hover:text-ink" }: { className?: string }) {
+  return (
+    <button type="button" className={className} onClick={() => window.dispatchEvent(new Event(OPEN_EVENT))}>
+      Абонирай се · −10%
+    </button>
+  );
+}
 const SKIP = ["/porachka", "/abonament", "/otpisvane", "/prosledi-porachka"];
 
 type Mark = { s: "dismissed" | "done"; at: number };
@@ -24,8 +34,8 @@ const write = (s: Mark["s"]) => {
   } catch {}
 };
 
-// Не се показва веднага: чака избор за бисквитките, после ~25 сек. (или опит за напускане на компютър /
-// скрол до средата на телефон). След затваряне мълчи 14 дни, след абонамент — 180.
+// Не се показва веднага: чака избор за бисквитките, после ~6 сек. (или опит за напускане на компютър /
+// малко скрол на телефон). След затваряне мълчи 14 дни, след абонамент — 180.
 export function SubscribePopup({ version }: { version: string }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -42,6 +52,17 @@ export function SubscribePopup({ version }: { version: string }) {
     return lockBodyScroll();
   }, [open]);
 
+  // Ръчно отваряне от връзка във футъра (независимо от таймера и от по-ранно затваряне)
+  useEffect(() => {
+    const manual = () => {
+      shown.current = true;
+      setDone(false);
+      setOpen(true);
+    };
+    window.addEventListener(OPEN_EVENT, manual);
+    return () => window.removeEventListener(OPEN_EVENT, manual);
+  }, []);
+
   useEffect(() => {
     if (shown.current || SKIP.some((p) => path.startsWith(p))) return;
     const m = read();
@@ -49,9 +70,12 @@ export function SubscribePopup({ version }: { version: string }) {
 
     const desktop = window.matchMedia("(hover: hover) and (min-width: 768px)").matches;
     const started = Date.now();
+    let consentSeen: number | null = null;
     const show = () => {
       if (shown.current) return;
       if (!readConsent(version)) return; // първо банерът за бисквитки
+      consentSeen ??= Date.now();
+      if (Date.now() - consentSeen < 2_000) return; // кратка пауза след избора за бисквитките
       // не върху отворена количка (затворените остават в страницата със aria-hidden или hidden)
       const cartOpen = Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"]')).some((el) => !el.closest('[aria-hidden="true"],[hidden]'));
       if (cartOpen) return;
@@ -61,14 +85,14 @@ export function SubscribePopup({ version }: { version: string }) {
     const tick = window.setInterval(() => {
       const age = Date.now() - started;
       if (desktop) {
-        if (age > 25_000) show();
+        if (age > 6_000) show();
       } else {
         const depth = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
-        if ((age > 15_000 && depth > 0.5) || age > 60_000) show();
+        if ((age > 6_000 && depth > 0.2) || age > 20_000) show();
       }
     }, 1000);
     const leave = (e: MouseEvent) => {
-      if (desktop && e.clientY <= 0 && Date.now() - started > 8_000) show();
+      if (desktop && e.clientY <= 0 && Date.now() - started > 4_000) show();
     };
     document.addEventListener("mouseout", leave);
     return () => {
