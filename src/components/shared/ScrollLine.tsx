@@ -16,15 +16,17 @@ export function ScrollLine() {
   useEffect(() => {
     const measure = () => {
       const w = document.documentElement.clientWidth;
-      const h = document.documentElement.scrollHeight;
-      // линията живее само в съдържанието (до края на <main>), не и във футъра
+      // Височината се взема само от <main> (не от scrollHeight) — иначе самата линия
+      // държи страницата дълга и след преминаване към по-къса страница остава празно място.
       const main = document.getElementById("main");
-      const m = main ? main.getBoundingClientRect().bottom + window.scrollY : h;
-      setSize((s) => (Math.abs(s.w - w) < 2 && Math.abs(s.h - h) < 8 && Math.abs(s.m - m) < 8 ? s : { w, h, m }));
+      const m = main ? Math.round(main.getBoundingClientRect().bottom + window.scrollY) : 0;
+      setSize((s) => (Math.abs(s.w - w) < 2 && Math.abs(s.m - m) < 8 ? s : { w, h: m, m }));
     };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(document.body);
+    const mainEl = document.getElementById("main");
+    if (mainEl) ro.observe(mainEl);
     window.addEventListener("resize", measure);
     return () => {
       ro.disconnect();
