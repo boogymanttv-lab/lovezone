@@ -29,7 +29,7 @@ export function CartDrawer() {
       >
         <div className="flex items-center justify-between px-6 pb-4 pt-6">
           <p className="neon-text font-serif text-3xl font-bold">Количка</p>
-          <button type="button" tabIndex={open ? 0 : -1} onClick={close} className="flex h-10 w-10 items-center justify-center rounded-full border border-wine/40 text-2xl leading-none text-ink-soft transition-all hover:border-wine hover:text-ink hover:shadow-[0_0_18px_rgba(0,209,255,.6)]" aria-label="Затвори количката">×</button>
+          <button type="button" tabIndex={open ? 0 : -1} onClick={close} className="flex h-10 w-10 items-center justify-center rounded-full border border-wine/40 text-2xl leading-none text-ink-soft transition-all hover:border-wine hover:text-ink" aria-label="Затвори количката">×</button>
         </div>
         <div className="rule mx-6 mb-4 !w-auto" />
         {open && <CartContents onClose={close} />}

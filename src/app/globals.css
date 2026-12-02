@@ -42,32 +42,30 @@
 
 @layer components {
   .shell { @apply mx-auto w-full max-w-shell px-5 md:px-12 2xl:px-16; }
-  .eyebrow { @apply font-sans text-eyebrow uppercase text-wine; text-shadow: 0 0 14px rgb(0 209 255 / .55); }
-  .rule { @apply h-px w-16 bg-gradient-to-r from-wine to-gold; box-shadow: 0 0 10px rgb(0 209 255 / .7); }
+  .eyebrow { @apply font-sans text-eyebrow uppercase text-wine;  }
+  .rule { @apply h-px w-16 bg-gradient-to-r from-wine to-gold;  }
   /* Бутони — три нива:
      1) основен (бордо, леко сияние) — главното действие: „Добави в количката“, „Към поръчка“;
      2) вторичен (неоново синьо, контур) — „Купи сега“ и допълващи действия;
      3) тих (почти без рамка) — навигационни и второстепенни действия. */
   .btn { @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold transition-all duration-300 ease-calm disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-primary { @apply btn text-snow; background: linear-gradient(110deg, #6d0c2a, #8f1239 50%, #6d0c2a 100%); background-size: 220% 100%; box-shadow: 0 0 0 1px rgb(255 200 222 / .28) inset, 0 8px 28px -10px rgb(143 18 57 / .9), 0 0 20px -8px rgb(0 209 255 / .35); animation: flow 9s ease-in-out infinite; }
-  .btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgb(255 226 238 / .28) 50%, transparent 62%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
-  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 0 0 1px rgb(255 200 222 / .5) inset, 0 12px 36px -10px rgb(160 20 66 / .95), 0 0 28px -4px rgb(0 209 255 / .5); }
-  .btn-primary:hover:not(:disabled)::after { transform: translateX(120%); }
+  .btn-primary { @apply btn text-snow; background: #7d0f31; }
+  .btn-primary:hover:not(:disabled) { background: #8f1239; }
   .btn-primary:active:not(:disabled) { transform: translateY(0) scale(.98); }
-  .btn-secondary { @apply btn border text-wine; border-color: rgb(0 209 255 / .75); background: rgb(0 209 255 / .08); box-shadow: 0 0 18px -6px rgb(0 209 255 / .55), 0 0 12px -6px rgb(0 209 255 / .45) inset; }
-  .btn-secondary:hover:not(:disabled) { background: rgb(0 209 255 / .18); color: #fff; border-color: rgb(110 232 255); box-shadow: 0 0 34px -2px rgb(0 209 255 / .85); }
+  .btn-secondary { @apply btn border text-wine; border-color: rgb(0 209 255 / .75); background: rgb(0 209 255 / .08); }
+  .btn-secondary:hover:not(:disabled) { background: rgb(0 209 255 / .18); color: #fff; border-color: rgb(110 232 255); }
   .btn-ghost { @apply btn border border-cream-line bg-white/[.03] text-ink; }
   .btn-ghost:hover:not(:disabled) { border-color: rgb(0 209 255 / .6); background: rgb(0 209 255 / .08); }
-  .btn-light { @apply btn bg-white; color: #6d0c2a; box-shadow: 0 10px 30px -10px rgb(0 0 0 / .6); }
-  .btn-light:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 14px 40px -8px rgb(255 255 255 / .35); }
+  .btn-light { @apply btn bg-white; color: #6d0c2a; }
+  .btn-light:hover:not(:disabled) { transform: translateY(-1px); }
   /* Стъклени панели и неонови карти */
-  .glass { background: linear-gradient(160deg, rgb(48 10 30 / .8), rgb(12 6 18 / .88)); border: 1px solid rgb(0 209 255 / .35); box-shadow: 0 0 0 1px rgb(255 255 255 / .04) inset, 0 0 60px -14px rgb(0 209 255 / .4), 0 30px 80px -20px rgb(0 0 0 / .8); }
-  .neon-card { @apply rounded-soft border border-cream-line bg-cream-deep/70; transition: border-color .3s, box-shadow .3s; }
-  .neon-card:hover { border-color: rgb(0 209 255 / .55); box-shadow: 0 0 30px -10px rgb(0 209 255 / .45); }
-  .neon-text { background: linear-gradient(100deg, #00d9ff, #3d9bff 55%, #ffc8de); background-size: 200% 100%; filter: drop-shadow(0 0 10px rgb(0 209 255 / .5)); -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s ease-in-out infinite; }
-  .neon-panel { background: linear-gradient(120deg, #4f0820, #7d0f31 55%, #5a0a25); box-shadow: 0 0 60px -14px rgb(0 209 255 / .45), 0 0 0 1px rgb(0 209 255 / .25) inset; }
+  .glass { background: linear-gradient(160deg, rgb(48 10 30 / .8), rgb(12 6 18 / .88)); border: 1px solid rgb(0 209 255 / .35); }
+  .neon-card { @apply rounded-soft border border-cream-line bg-cream-deep/70; transition: border-color .3s; }
+  .neon-card:hover { border-color: rgb(0 209 255 / .55); }
+  .neon-text { background: linear-gradient(100deg, #00d9ff, #3d9bff 55%, #ffc8de); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: flow 8s ease-in-out infinite; }
+  .neon-panel { background: linear-gradient(120deg, #4f0820, #7d0f31 55%, #5a0a25); }
   .link { @apply underline decoration-gold decoration-1 underline-offset-4 hover:text-wine; }
-  .field { @apply h-field w-full rounded-soft border border-cream-line bg-cream-deep px-4 text-ink placeholder:text-ink-mute transition-all focus:border-wine focus:outline-none focus:shadow-[0_0_0_3px_rgb(0_209_255/.25)]; }
+  .field { @apply h-field w-full rounded-soft border border-cream-line bg-cream-deep px-4 text-ink placeholder:text-ink-mute transition-all focus:border-wine focus:outline-none; }
   .label { @apply mb-1.5 block text-sm font-medium text-ink-soft; }
   .prose-lz { @apply max-w-prose text-[15px] leading-7 text-ink-soft; }
   .prose-lz h2 { @apply mt-12 mb-4 font-serif text-display-m text-ink; }
@@ -88,7 +86,7 @@
 }
 
 /* Неонов фон: бавно преливащи сини и бордо сияния */
-body::before { content: ""; position: fixed; inset: -10%; z-index: -1; pointer-events: none; background: radial-gradient(45% 38% at 85% 0%, rgb(40 150 255 / .2), transparent 70%), radial-gradient(40% 35% at 0% 35%, rgb(125 15 49 / .3), transparent 70%), radial-gradient(50% 40% at 70% 100%, rgb(100 12 45 / .32), transparent 70%); animation: drift 22s ease-in-out infinite; }
+body::before { content: none; }
 .theme-light .btn { border-radius: 3px; }
 .theme-light .btn-primary { @apply bg-wine text-snow; background-image: none; animation: none; box-shadow: none; }
 .theme-light .btn-primary::after { display: none; }
