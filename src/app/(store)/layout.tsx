@@ -6,6 +6,7 @@ import { CartDrawer } from "@/components/desktop/CartDrawer";
 import { StoreProvider } from "@/components/shared/StoreProvider";
 import { PreviewBanner, PublicChromeHead, PublicChromeTail } from "@/components/shared/PublicChrome";
 import { SubscribePopup } from "@/components/marketing/SubscribePopup";
+import { ScrollLine } from "@/components/shared/ScrollLine";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { getStore, toClientStore } from "@/lib/content/store";
 import { organizationLd } from "@/lib/seo";
@@ -26,6 +27,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
         Към съдържанието
       </a>
       <PreviewBanner mode={store.settings.store.mode} fromDatabase={store.fromDatabase} />
+      <ScrollLine />
       <Header />
       <main id="main">{children}</main>
       <div className="pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0">
