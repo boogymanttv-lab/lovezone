@@ -1,5 +1,5 @@
 import "server-only";
-import { failSoft, hasDb, markBuildDbDown, sql, withTimeout } from "@/lib/db/client";
+import { failSoft, hasDb, markBuildDbDown, retryAtBuild, sql, withTimeout } from "@/lib/db/client";
 
 export type Post = {
   id: string;
@@ -51,7 +51,7 @@ async function readOne(slug: string): Promise<Post | null> {
 export async function listPublished(limit = 100, excludeSlug?: string): Promise<Post[]> {
   if (!hasDb()) return [];
   try {
-    return await readList(limit, excludeSlug ?? "");
+    return await retryAtBuild(() => readList(limit, excludeSlug ?? ""));
   } catch (e) {
     markBuildDbDown();
     if (failSoft()) return [];
@@ -62,7 +62,7 @@ export async function listPublished(limit = 100, excludeSlug?: string): Promise<
 export async function getPublished(slug: string): Promise<Post | null> {
   if (!hasDb()) return null;
   try {
-    return await readOne(slug);
+    return await retryAtBuild(() => readOne(slug));
   } catch (e) {
     markBuildDbDown();
     if (failSoft()) return null;

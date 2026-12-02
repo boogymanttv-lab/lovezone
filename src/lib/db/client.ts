@@ -96,6 +96,22 @@ export class DbTimeout extends Error {
   }
 }
 
+// При build: до 3 опита с нови връзки (единичен засечен отговор от pooler-а не бива да остави страница с резервни данни)
+export async function retryAtBuild<T>(fn: () => Promise<T>): Promise<T> {
+  if (!isBuild()) return fn();
+  let last: unknown;
+  for (let i = 0; i < 3; i++) {
+    try {
+      return await fn();
+    } catch (e) {
+      last = e;
+      resetPool();
+      await new Promise((r) => setTimeout(r, 300));
+    }
+  }
+  throw last;
+}
+
 // Твърд лимит за заявки към базата: ако връзката увисне, сайтът показва резервните данни, а не чака минути
 export const DB_TIMEOUT_MS = process.env.NEXT_PHASE === "phase-production-build" ? 6000 : 5000;
 export function withTimeout<T>(p: PromiseLike<T>, ms = DB_TIMEOUT_MS): Promise<T> {

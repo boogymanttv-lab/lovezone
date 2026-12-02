@@ -1,7 +1,7 @@
 import "server-only";
 import type { Metadata } from "next";
 import { cache } from "react";
-import { failSoft, hasDb, markBuildDbDown, sql } from "@/lib/db/client";
+import { failSoft, hasDb, markBuildDbDown, retryAtBuild, sql } from "@/lib/db/client";
 import { getStore } from "@/lib/content/store";
 import type { Content, Settings, StoreData } from "@/lib/types";
 import { siteUrl } from "./site-url";
@@ -18,7 +18,7 @@ type MetaInput = {
 const seoOverrides = cache(async () => {
   if (!hasDb()) return new Map<string, { title: string | null; description: string | null; og_image: string | null; noindex: boolean }>();
   try {
-    const rows = await sql()`select path, title, description, og_image, noindex from page_seo`;
+    const rows = await retryAtBuild(async () => await sql()`select path, title, description, og_image, noindex from page_seo`);
     return new Map(rows.map((r) => [r.path as string, r as unknown as { title: string | null; description: string | null; og_image: string | null; noindex: boolean }]));
   } catch (e) {
     markBuildDbDown();

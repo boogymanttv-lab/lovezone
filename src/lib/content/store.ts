@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { defaultContent, defaultOffers, defaultProduct, defaultSettings } from "@/data/defaults";
 import type { ClientStore, Content, Offer, Product, PublicReview, Settings, StoreData } from "@/lib/types";
-import { failSoft, hasDb, markBuildDbDown, sql, withTimeout } from "@/lib/db/client";
+import { failSoft, hasDb, markBuildDbDown, retryAtBuild, sql, withTimeout } from "@/lib/db/client";
 
 type Row = Record<string, unknown>;
 
@@ -86,7 +86,7 @@ const mem = globalThis as unknown as { __lzLastStore?: StoreData };
 export const getStore = cache(async (): Promise<StoreData> => {
   if (!hasDb()) return fallback();
   try {
-    const data = await withTimeout(readStore(), 4000);
+    const data = await retryAtBuild(() => withTimeout(readStore(), 4000));
     if (data.fromDatabase) mem.__lzLastStore = data;
     return data;
   } catch (e) {
