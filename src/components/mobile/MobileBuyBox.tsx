@@ -2,10 +2,9 @@ import type { Product, ShippingSettings } from "@/lib/types";
 import { PackageSelector } from "../shared/PackageSelector";
 import { AddToCartButton } from "../shared/AddToCartButton";
 import { SelectedPrice } from "../shared/Price";
-import { Assurances } from "../shared/Assurances";
 
 // Мобилна йерархия: заглавие → звезди → описание → цена → пакети → бутони → отметки.
-export function MobileBuyBox({ product, shipping }: { product: Product; shipping: ShippingSettings }) {
+export function MobileBuyBox({ product }: { product: Product; shipping: ShippingSettings }) {
   return (
     <div className="md:hidden">
       <p className="mt-3 text-[14px] leading-[1.45] text-ink">{product.subhead}</p>
@@ -17,7 +16,6 @@ export function MobileBuyBox({ product, shipping }: { product: Product; shipping
         <AddToCartButton id="main-cta-mobile" className="h-12 text-[15px]" />
         <AddToCartButton mode="checkout" variant="secondary" className="h-12 text-[15px]" label="Купи сега" />
       </div>
-      <Assurances shipping={shipping} className="mt-5" />
     </div>
   );
 }

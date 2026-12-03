@@ -1,4 +1,5 @@
 import { SplitHero } from "@/components/desktop/SplitHero";
+import { TrustStrip } from "@/components/shared/TrustStrip";
 import { ScrollTopBar } from "@/components/desktop/ScrollTopBar";
 import { BenefitCards } from "@/components/shared/BenefitCards";
 import { StickyBuyBar } from "@/components/mobile/StickyBuyBar";
@@ -25,6 +26,7 @@ export default async function ProductPage() {
       <JsonLd data={breadcrumbLd("Продукт", "/produkt")} />
       <ViewItem />
       <SplitHero store={store} />
+      <TrustStrip items={content.trust} />
       <BenefitCards benefits={content.benefits} />
       <BoxAndDelivery specs={content.specs} discreet={content.discreet} shipping={settings.shipping} />
       <div className="teal-grad mt-4 pb-14 md:pb-20">
