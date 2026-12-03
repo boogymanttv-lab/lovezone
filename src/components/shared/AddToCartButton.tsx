@@ -40,7 +40,7 @@ export function AddToCartButton({ mode = "cart", className = "", label, id, vari
     setOpen(true);
   };
 
-  const text = unavailable ? (soldOut ? "Временно изчерпано" : "Скоро в продажба") : label ?? (mode === "checkout" ? "Купи сега" : "Добави в количката");
+  const text = unavailable ? (soldOut ? "Временно изчерпано" : "Скоро в продажба") : label ?? (mode === "checkout" ? "Купи сега" : "Добави в количка");
 
   return (
     <button id={id} type="button" onClick={onClick} disabled={unavailable} aria-busy={state === "busy"} className={`${variant === "secondary" ? "btn-secondary" : "btn-primary"} relative overflow-hidden ${className}`}>

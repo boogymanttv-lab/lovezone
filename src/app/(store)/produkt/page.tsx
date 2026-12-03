@@ -27,7 +27,9 @@ export default async function ProductPage() {
       <SplitHero store={store} />
       <BenefitCards benefits={content.benefits} />
       <BoxAndDelivery specs={content.specs} discreet={content.discreet} shipping={settings.shipping} />
-      <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />
+      <div className="teal-grad mt-4 pb-14 md:pb-20">
+        <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />
+      </div>
       <StickyBuyBar />
       <ScrollTopBar />
     </>

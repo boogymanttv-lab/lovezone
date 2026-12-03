@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { FitImage } from "./FitImage";
 import { useStore } from "./StoreProvider";
 
@@ -33,34 +33,14 @@ export function ProductGallery({ video, images }: { video?: { src: string; poste
   };
 
   return (
-    <div className="md:grid md:grid-cols-[60px_1fr] md:gap-3">
-      {/* Миниатюри (десктоп) */}
-      <div className="hidden flex-col gap-2 md:flex" role="tablist" aria-label="Снимки на продукта">
-        {slides.map((s, i) => (
-          <button
-            key={s.src}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            aria-label={`Снимка ${i + 1}`}
-            onClick={() => go(i)}
-            className={`relative aspect-square w-full overflow-hidden rounded-[6px] bg-black/10 transition-opacity ${i === index ? "opacity-100 outline outline-1 outline-offset-2 outline-wine" : "opacity-60 hover:opacity-100"}`}
-          >
-            {s.kind === "image" ? (
-              <Image src={s.src} alt="" fill sizes="76px" className="object-cover" />
-            ) : (
-              <span className="absolute inset-0 flex items-center justify-center bg-cream-deep text-snow">▶</span>
-            )}
-          </button>
-        ))}
-      </div>
-
-      <div className="relative">
+    <div className="px-5 pt-5 md:px-0 md:pt-0">
+      {/* Основна снимка върху светъл полупрозрачен панел */}
+      <div className="relative overflow-hidden rounded-[28px] bg-white/[.08] md:rounded-[40px]">
         <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain" aria-roledescription="галерия">
           {slides.map((s, i) => (
-            <div key={s.src} data-i={i} className="relative aspect-[5/4] w-full shrink-0 snap-center overflow-hidden rounded-[6px] bg-black/10 md:aspect-auto md:h-[min(46vh,400px)]">
+            <div key={s.src} data-i={i} className="relative aspect-[5/4] w-full shrink-0 snap-center md:aspect-auto md:h-[min(44vh,400px)]">
               {s.kind === "image" ? (
-                <FitImage src={s.src} alt={s.alt} priority={i === 0} sizes="(min-width: 768px) 50vw, 100vw" />
+                <FitImage src={s.src} alt={s.alt} priority={i === 0} sizes="(min-width: 768px) 45vw, 100vw" bare />
               ) : (
                 <GalleryVideo src={s.src} poster={s.poster} />
               )}
@@ -68,14 +48,38 @@ export function ProductGallery({ video, images }: { video?: { src: string; poste
           ))}
         </div>
         {/* Брояч (мобилен) */}
-        <div className="pointer-events-none absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5 md:hidden" aria-hidden>
-          {slides.map((s, i) => (
-            <span key={s.src} className={`h-[3px] rounded-full bg-cream transition-all duration-300 ${i === index ? "w-6 opacity-100" : "w-2 opacity-60"}`} />
-          ))}
-        </div>
-        <span className="absolute right-4 top-4 bg-cream/90 px-2 py-1 text-[11px] tabular-nums tracking-widest text-ink-soft md:hidden">
-          {index + 1} / {slides.length}
-        </span>
+        {slides.length > 1 && (
+          <div className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5 md:hidden" aria-hidden>
+            {slides.map((s, i) => (
+              <span key={s.src} className={`h-[3px] rounded-full bg-white transition-all duration-300 ${i === index ? "w-6 opacity-100" : "w-2 opacity-50"}`} />
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Миниатюри (десктоп): ред под снимката, със стрелки между тях */}
+      <div className="mt-5 hidden items-center gap-3 md:flex" role="tablist" aria-label="Снимки на продукта">
+        {slides.map((s, i) => (
+          <Fragment key={s.src}>
+            {i > 0 && (
+              <svg aria-hidden width="18" height="34" viewBox="0 0 18 34" fill="none" stroke="rgb(255 255 255 / .18)" strokeWidth="1.5"><path d="m3 3 12 14L3 31" /></svg>
+            )}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === index}
+              aria-label={`Снимка ${i + 1}`}
+              onClick={() => go(i)}
+              className={`relative h-[84px] w-[84px] shrink-0 overflow-hidden rounded-2xl bg-[#161616] shadow-[0_10px_24px_rgb(0_0_0/.45)] transition-opacity ${i === index ? "opacity-100 ring-1 ring-wine" : "opacity-70 hover:opacity-100"}`}
+            >
+              {s.kind === "image" ? (
+                <Image src={s.src} alt="" fill sizes="84px" className="object-cover" />
+              ) : (
+                <span className="absolute inset-0 flex items-center justify-center text-snow">▶</span>
+              )}
+            </button>
+          </Fragment>
+        ))}
       </div>
     </div>
   );

@@ -1,26 +1,25 @@
 import { FitImage } from "@/components/shared/FitImage";
-import Image from "next/image";
 import type { Content, ProductImage } from "@/lib/types";
 import { AddToCartButton } from "./AddToCartButton";
-import { SelectedPrice } from "./Price";
+import { SelectedPrice, SelectedPackLabel } from "./Price";
 
+// Финален призив: малиново „хапче“ в центъра, върху циан преливане (секцията около него го рисува).
 export function FinalCta({ data, image }: { data: Content["finalCta"]; image?: ProductImage }) {
   return (
-    <section aria-labelledby="final-h" className="shell mt-8 md:mt-10">
-      <div className="neon-panel grid overflow-hidden text-snow md:grid-cols-[4fr_8fr]">
-        <div className="relative aspect-[16/7] md:aspect-auto md:min-h-[200px]">
-          {image && <FitImage src={image.src} alt={image.alt} sizes="(min-width: 768px) 50vw, 100vw" />}
+    <section aria-labelledby="final-h" className="shell pt-12 md:pt-16">
+      <div className="mx-auto flex max-w-[820px] flex-col items-center gap-5 rounded-[36px] bg-wine px-6 py-7 text-snow shadow-[0_24px_50px_rgb(0_0_0/.4)] md:flex-row md:gap-10 md:rounded-full md:py-8 md:pl-20 md:pr-16">
+        <div className="relative h-[170px] w-[200px] shrink-0 md:h-[200px] md:w-[230px]">
+          {image && <FitImage src={image.src} alt={image.alt} sizes="240px" bare />}
         </div>
-        <div className="p-5 md:p-8">
-          <p className="eyebrow">{data.eyebrow}</p>
-          <h2 id="final-h" className="mt-2 text-[1.6rem] leading-[1.1] md:text-display-m">
-            {data.title} <span className="neon-text">{data.accent}</span>
+        <div className="text-center md:text-left">
+          <h2 id="final-h" className="text-[1.5rem] font-bold leading-[1.15] md:text-[1.75rem]">
+            {data.title}
+            <br />
+            <span className="italic">{data.accent}</span>
           </h2>
-          <SelectedPrice className="mt-4 !flex font-serif text-2xl md:text-3xl" />
-          <div className="mt-4">
-            <AddToCartButton className="h-14 w-full text-[15px] md:w-auto md:min-w-[260px] md:px-12" />
-          </div>
-          <p className="mt-3 text-[13px] text-snow/70">{data.note}</p>
+          <SelectedPackLabel className="mt-1 text-[13px] text-snow/90" />
+          <SelectedPrice className="mt-2 !flex justify-center text-[1.9rem] md:justify-start" />
+          <AddToCartButton className="mt-4 h-11 px-8 text-[15px] !bg-white !text-wine hover:!bg-[#ffeaf2]" />
         </div>
       </div>
     </section>

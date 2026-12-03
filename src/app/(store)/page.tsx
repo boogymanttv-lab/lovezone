@@ -34,8 +34,10 @@ export default async function HomePage() {
       <TrustStrip items={content.trust} />
       <HomeExplore />
       <HomeShop store={store} />
-      <LatestPosts posts={posts} />
-      <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />
+      <div className="teal-grad mt-4 pb-14 md:pb-20">
+        <LatestPosts posts={posts} />
+        <FinalCta data={content.finalCta} image={product.images[4] ?? product.images[0]} />
+      </div>
       <StickyBuyBar />
       <ScrollTopBar />
     </>

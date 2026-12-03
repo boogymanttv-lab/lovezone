@@ -15,7 +15,7 @@ export function Footer({ settings, categories = [] }: { settings: Settings; cate
   const social = Object.entries(contact.social).filter(([, v]) => v) as [string, string][];
   const names: Record<string, string> = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok" };
   return (
-    <footer className="mt-8 border-t border-white/15 bg-cream-deep/80 pb-28 pt-8 md:mt-10 md:pb-8 md:pt-10">
+    <footer className="mt-8 border-t border-white/10 bg-black pb-28 pt-8 md:mt-10 md:pb-8 md:pt-10">
       <div className="shell">
         <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:gap-12">
           <div className="col-span-2 md:col-span-1">

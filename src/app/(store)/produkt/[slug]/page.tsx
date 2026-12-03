@@ -49,6 +49,7 @@ export default async function CatalogProductPage({ params }: P) {
     <ProductScope productId={product.id}>
       <JsonLd data={productLd(store, entry)} />
       <ViewItem />
+      <div className="hero-grad pb-8 md:pb-12">
       <div className="shell pt-6 md:pt-8">
         <nav aria-label="Път" className="text-[13px] text-ink-mute">
           <Link href="/magazin" className="hover:text-ink">Продукти</Link>
@@ -57,22 +58,23 @@ export default async function CatalogProductPage({ params }: P) {
           ))}
         </nav>
       </div>
-      <section aria-label={product.name} className="md:shell md:grid md:grid-cols-[55fr_45fr] md:gap-14 md:pt-8 lg:gap-20">
+      <section aria-label={product.name} className="md:shell md:grid md:grid-cols-[48fr_52fr] md:items-start md:gap-12 md:pt-8 lg:gap-16">
         <ProductGallery video={product.video} images={product.images} />
-        <div className="px-5 pt-6 md:sticky md:top-[96px] md:self-start md:px-0 md:pt-0">
-          <h1 className="mt-0 font-serif text-[2.1rem] leading-[1.06] md:text-display-l">{product.fullName || product.name}</h1>
-          <SelectedPrice className="mt-3 font-serif text-[1.9rem] md:text-[2.2rem]" />
-          {product.subhead && <p className="mt-3 max-w-[46ch] text-[15px] leading-7 text-ink-soft">{product.subhead}</p>}
-          <div id="paketi" className="mt-6 scroll-mt-24">
-            <PackageSelector name="pkg-product" compact />
+        <div className="px-5 pt-6 md:px-0 md:pt-0">
+          <h1 className="mt-0 font-sans text-[1.9rem] font-bold leading-[1.1] md:text-[2.15rem]">{product.fullName || product.name}</h1>
+          <SelectedPrice className="mt-3 text-[1.9rem] md:text-[2rem]" />
+          {product.subhead && <p className="mt-3 max-w-[52ch] text-[14px] leading-[1.45] text-ink">{product.subhead}</p>}
+          <div id="paketi" className="mt-4 scroll-mt-24">
+            <PackageSelector name="pkg-product" />
           </div>
-          <div className="mt-5 grid gap-3 md:grid-cols-[1fr_auto]">
-            <AddToCartButton id="main-cta-mobile" className="h-14 text-base" />
-            <AddToCartButton mode="checkout" variant="secondary" className="hidden h-14 px-8 text-[15px] md:inline-flex" label="Купи сега" />
+          <div className="mt-4 grid grid-cols-[1.5fr_1fr] gap-3">
+            <AddToCartButton id="main-cta-mobile" className="h-12 text-[15px] md:h-11" />
+            <AddToCartButton mode="checkout" variant="secondary" className="h-12 px-6 text-[15px] md:h-11" label="Купи сега" />
           </div>
-          <Assurances shipping={store.settings.shipping} className="mt-6" />
+          <Assurances shipping={store.settings.shipping} className="mt-5" />
         </div>
       </section>
+      </div>
       {paragraphs.length > 0 && (
         <section className="shell mt-10 md:mt-14" aria-label="Описание">
           <div className="rule mb-5" />
