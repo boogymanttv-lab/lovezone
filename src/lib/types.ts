@@ -87,7 +87,7 @@ export type ContactSettings = {
   social: { instagram: string; facebook: string; tiktok: string };
 };
 
-export type BrandSettings = { logoUrl: string; logoHeight: number; faviconUrl: string };
+export type BrandSettings = { logoUrl: string; logoHeight: number; faviconUrl: string; snow: boolean };
 
 // Долният ред на сайта (футър) — въвежда се от админ панела
 export type FooterSettings = { copyright: string; creditName: string; creditUrl: string };

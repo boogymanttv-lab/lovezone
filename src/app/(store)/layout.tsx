@@ -6,6 +6,7 @@ import { CartDrawer } from "@/components/desktop/CartDrawer";
 import { StoreProvider } from "@/components/shared/StoreProvider";
 import { PreviewBanner, PublicChromeHead, PublicChromeTail } from "@/components/shared/PublicChrome";
 import { SubscribePopup } from "@/components/marketing/SubscribePopup";
+import { Snow } from "@/components/shared/Snow";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { getStore, toClientStore } from "@/lib/content/store";
 import { organizationLd } from "@/lib/seo";
@@ -35,6 +36,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <BottomSheetCart />
       <CartDrawer />
       <SubscribePopup version={v} />
+      {store.settings.brand.snow && <Snow />}
       <PublicChromeTail version={v} />
     </StoreProvider>
   );

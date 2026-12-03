@@ -42,7 +42,7 @@ export const defaultOffers: Offer[] = [
 export const defaultSettings: Settings = {
   store: { mode: "preview", salesEnabled: true, termsVersion: "2026-12-01", consentVersion: "2026-12-01", legalReviewed: false, nextOrderPercent: 10 },
   footer: { copyright: "Copyright Reserved by LoveZone", creditName: "", creditUrl: "" },
-  brand: { logoUrl: "", logoHeight: 40, faviconUrl: "" },
+  brand: { logoUrl: "", logoHeight: 40, faviconUrl: "", snow: true },
   weekly: {
     enabled: false,
     weekday: 5,

@@ -50,8 +50,18 @@ export async function saveBrand(f: FormData) {
     return v.slice(0, 500);
   };
   const h = Math.round(Number(str(f, "logoHeight")) || 40);
-  await save("brand", { logoUrl: url("logoUrl"), faviconUrl: url("faviconUrl"), logoHeight: Math.min(72, Math.max(20, h)) }, u);
+  const cur = (await loadSettings()).brand;
+  await save("brand", { ...cur, logoUrl: url("logoUrl"), faviconUrl: url("faviconUrl"), logoHeight: Math.min(72, Math.max(20, h)) }, u);
   back(P, { ok: "Логото е запазено" });
+}
+
+// Празнична украса — падащ сняг по магазина
+export async function saveEffects(f: FormData) {
+  const u = await requireAdmin("settings.manage");
+  const cur = (await loadSettings()).brand;
+  const snow = bool(f, "snow");
+  await save("brand", { ...cur, snow }, u);
+  back(P, { ok: snow ? "Снегът е включен" : "Снегът е изключен" });
 }
 
 export async function saveFooter(f: FormData) {

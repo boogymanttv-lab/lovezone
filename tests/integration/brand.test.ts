@@ -11,7 +11,7 @@ describe.skipIf(!TEST_URL)("лого от настройките", () => {
     const { sql } = await import("@/lib/db/client");
     const { organizationLd } = await import("@/lib/seo");
     const before = await loadSettings();
-    expect(before.brand).toEqual({ logoUrl: "", logoHeight: 40, faviconUrl: "" });
+    expect(before.brand).toEqual({ logoUrl: "", logoHeight: 40, faviconUrl: "", snow: true });
     expect(before.footer).toEqual({ copyright: "Copyright Reserved by LoveZone", creditName: "", creditUrl: "" });
     const db = sql();
     await db`insert into site_settings (key, value) values ('brand', ${db.json({ logoUrl: "/media/abc123.webp", logoHeight: 52 } as never)}) on conflict (key) do update set value = excluded.value`;

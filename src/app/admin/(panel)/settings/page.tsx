@@ -2,7 +2,7 @@ import { requireAdmin } from "@/lib/auth/session";
 import { loadSettings } from "@/lib/content/store";
 import { Btn, Card, Check, Flash, Input, PageHead, Select } from "@/components/admin/ui";
 import { ImageField } from "@/components/admin/ImageField";
-import { saveBrand, saveFooter, saveCompany, saveContact, saveShipping, saveStore } from "./actions";
+import { saveBrand, saveEffects, saveFooter, saveCompany, saveContact, saveShipping, saveStore } from "./actions";
 
 const eur = (m: number | null) => (m === null ? "" : (m / 100).toFixed(2).replace(".", ","));
 
@@ -38,6 +38,14 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
             <ImageField label="Лого (горе вляво на сайта)" name="logoUrl" defaultValue={s.brand.logoUrl} hint="Най-добре SVG (остава рязко при всякакъв размер) или PNG/WebP с прозрачен фон. Празно = текстово „LoveZone“." />
             <Input label="Височина на логото (px)" name="logoHeight" type="number" min={20} max={72} defaultValue={s.brand.logoHeight} hint="На телефон се смалява автоматично. Препоръчително 36–56." />
             <ImageField label="Иконка на раздела в браузъра (favicon)" name="faviconUrl" defaultValue={s.brand.faviconUrl} hint="Квадратна снимка, поне 256×256 px. Празно = стандартната." />
+            <Btn>Запази</Btn>
+          </form>
+        </Card>
+
+        <Card title="Празнична украса">
+          <form action={saveEffects} className="space-y-3">
+            <Check label="Падащ сняг по сайта" name="snow" defaultChecked={s.brand.snow} />
+            <p className="text-xs text-ink-mute">Снежинките падат над магазина, без да пречат на кликовете. Не се показват в админа, при поръчката и на хора с включено „намалено движение“.</p>
             <Btn>Запази</Btn>
           </form>
         </Card>
