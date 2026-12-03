@@ -44,7 +44,7 @@ export function ProductGallery({ video, images }: { video?: { src: string; poste
             aria-selected={i === index}
             aria-label={`Снимка ${i + 1}`}
             onClick={() => go(i)}
-            className={`relative aspect-square w-full overflow-hidden rounded-xl bg-cream-deep transition-opacity ${i === index ? "opacity-100 outline outline-1 outline-offset-2 outline-wine" : "opacity-60 hover:opacity-100"}`}
+            className={`relative aspect-square w-full overflow-hidden rounded-[6px] bg-black/10 transition-opacity ${i === index ? "opacity-100 outline outline-1 outline-offset-2 outline-wine" : "opacity-60 hover:opacity-100"}`}
           >
             {s.kind === "image" ? (
               <Image src={s.src} alt="" fill sizes="76px" className="object-cover" />
@@ -58,7 +58,7 @@ export function ProductGallery({ video, images }: { video?: { src: string; poste
       <div className="relative">
         <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain" aria-roledescription="галерия">
           {slides.map((s, i) => (
-            <div key={s.src} data-i={i} className="relative aspect-square w-full shrink-0 snap-center overflow-hidden rounded-[22px] bg-cream-deep md:aspect-auto md:h-[min(68vh,600px)]">
+            <div key={s.src} data-i={i} className="relative aspect-[5/4] w-full shrink-0 snap-center overflow-hidden rounded-[6px] bg-black/10 md:aspect-auto md:h-[min(54vh,480px)]">
               {s.kind === "image" ? (
                 <FitImage src={s.src} alt={s.alt} priority={i === 0} sizes="(min-width: 768px) 50vw, 100vw" />
               ) : (

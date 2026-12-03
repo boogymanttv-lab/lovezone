@@ -32,7 +32,7 @@ export function SubscribeForm({ source, compact = false, onDone }: { source: str
 
   if (state === "done")
     return (
-      <div role="status" className="rounded-2xl border border-wine/40 bg-wine/10 p-5 text-sm leading-6">
+      <div role="status" className="rounded-[6px] border border-wine/40 bg-wine/10 p-5 text-sm leading-6">
         <p className="font-semibold text-ink">Проверете имейла си</p>
         <p className="mt-1 text-ink-soft">Изпратихме ви писмо — натиснете бутона в него, за да потвърдите абонамента. Личният ви код идва веднага след това. Ако не го виждате, погледнете и в „Спам“.</p>
       </div>

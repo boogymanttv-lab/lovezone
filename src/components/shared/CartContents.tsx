@@ -9,7 +9,7 @@ import { useCartLines, useStore } from "./StoreProvider";
 export function QtyStepper({ value, onChange, label }: { value: number; onChange: (n: number) => void; label: string }) {
   const b = "flex h-full w-9 items-center justify-center text-lg text-ink-soft transition-colors hover:text-wine disabled:opacity-30";
   return (
-    <div className="inline-flex h-10 items-center rounded-full border border-wine/40 bg-black/30" role="group" aria-label={`Количество за ${label}`}>
+    <div className="inline-flex h-10 items-center rounded-lg border border-wine/40 bg-black/30" role="group" aria-label={`Количество за ${label}`}>
       <button type="button" className={b} onClick={() => onChange(value - 1)} aria-label={value === 1 ? "Премахни" : "Намали"}>−</button>
       <span className="w-6 text-center text-sm font-semibold tabular-nums" aria-live="polite">{value}</span>
       <button type="button" className={b} disabled={value >= 10} onClick={() => onChange(value + 1)} aria-label="Увеличи">+</button>
@@ -35,7 +35,7 @@ export function FreeShippingMeter({ amountMinor, compact = false, note }: { amou
       </div>
     );
   return (
-    <div className="rounded-2xl border border-wine/30 bg-wine/10 px-4 py-3">
+    <div className="rounded-[6px] border border-wine/30 bg-wine/10 px-4 py-3">
       <p className="text-[13px] text-ink-soft">
         {left > 0 ? <>Още <b className="font-semibold text-ink">{formatMoney(left)}</b> до безплатна доставка</> : <span className="font-semibold text-wine">Доставката е безплатна</span>}
       </p>
@@ -69,8 +69,8 @@ export function CartContents({ onClose }: { onClose: () => void }) {
       <div className="px-5 pt-1 md:px-6"><FreeShippingMeter amountMinor={subtotal} /></div>
       <ul className="flex-1 space-y-3 overflow-y-auto px-5 py-4 md:px-6">
         {lines.map((l) => (
-          <li key={l.code} className="flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-3">
-            <div className="relative h-24 w-[76px] shrink-0 overflow-hidden rounded-xl bg-cream-deep ring-1 ring-wine/40">
+          <li key={l.code} className="flex gap-4 rounded-[6px] border border-white/10 bg-white/[0.04] p-3">
+            <div className="relative h-24 w-[76px] shrink-0 overflow-hidden rounded-[6px] bg-cream-deep ring-1 ring-wine/40">
               {l.image && <Image src={l.image} alt="" fill sizes="76px" className="object-cover" />}
             </div>
             <div className="flex flex-1 flex-col">

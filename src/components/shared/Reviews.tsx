@@ -47,7 +47,7 @@ export function Reviews({ reviews, email, standalone = false }: { reviews: Publi
           ))}
         </div>
       ) : (
-        <div className="line-card mt-2 py-6 md:grid md:grid-cols-12 md:items-center md:gap-10 md:py-8">
+        <div className="line-card mt-2 px-5 py-6 md:grid md:grid-cols-12 md:items-center md:gap-10 md:px-8 md:py-8">
           <p className="font-serif text-[1.3rem] italic leading-snug md:col-span-8 md:text-[1.5rem]">
             Събираме първите отзиви от нашите клиенти. Ако вече сте играли LoveZone — ще се радваме да споделите.
           </p>

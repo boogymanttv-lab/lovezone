@@ -24,7 +24,7 @@ export default async function DeliveryPage() {
       <JsonLd data={breadcrumbLd("Доставка и плащане", "/dostavka-i-plashtane")} />
       <PageIntro eyebrow="Доставка и плащане" title={<>Ясни цени и <span className="italic text-wine">неутрална опаковка</span></>} lead={`${sh.handlingText}. Доставката отнема ${sh.transitText}.`} />
       <div className="shell mt-8 grid gap-5 md:grid-cols-2">
-        <section className="line-card py-5 md:py-6" aria-labelledby="ceni-h">
+        <section className="line-card px-5 py-5 md:px-7 md:py-6" aria-labelledby="ceni-h">
           <h2 id="ceni-h" className="text-[1.3rem] md:text-[1.5rem]">Цени за доставка</h2>
           <table className="mt-3 w-full border-collapse text-left text-sm">
             <thead><tr className="text-ink-mute"><th className="py-2 pr-3 font-medium">Куриер</th><th className="py-2 pr-3 font-medium">До офис / автомат</th><th className="py-2 font-medium">До адрес</th></tr></thead>
@@ -37,7 +37,7 @@ export default async function DeliveryPage() {
           {sh.freeOverMinor !== null && <p className="mt-3 text-sm text-ink-soft"><b className="text-ink">Безплатна доставка</b> над {formatMoney(sh.freeOverMinor)} (след отстъпки). Крайната сума се вижда в поръчката преди потвърждение.</p>}
         </section>
 
-        <section className="line-card py-5 md:py-6" aria-labelledby="srok-h">
+        <section className="line-card px-5 py-5 md:px-7 md:py-6" aria-labelledby="srok-h">
           <h2 id="srok-h" className="text-[1.3rem] md:text-[1.5rem]">Срокове</h2>
           <ul className="mt-3 space-y-2.5 text-[14px] leading-6 text-ink-soft">
             <li className="border-l border-gold pl-3">{sh.handlingText}.</li>
@@ -46,7 +46,7 @@ export default async function DeliveryPage() {
           </ul>
         </section>
 
-        <section className="line-card py-5 md:py-6" aria-labelledby="plashtane-h">
+        <section className="line-card px-5 py-5 md:px-7 md:py-6" aria-labelledby="plashtane-h">
           <h2 id="plashtane-h" className="text-[1.3rem] md:text-[1.5rem]">Начини на плащане</h2>
           <div className="mt-3 space-y-3 text-[14px] leading-6 text-ink-soft">
             <p><b className="text-ink">Наложен платеж.</b> Плащате на куриера при получаване.{sh.codFeeMinor ? ` Такса: ${formatMoney(sh.codFeeMinor)}.` : ""}</p>

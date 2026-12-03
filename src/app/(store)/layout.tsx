@@ -28,7 +28,7 @@ export default async function StoreLayout({ children }: { children: React.ReactN
       <PreviewBanner mode={store.settings.store.mode} fromDatabase={store.fromDatabase} />
       <Header />
       <main id="main">{children}</main>
-      <div className="pb-[calc(58px+env(safe-area-inset-bottom))] md:pb-0">
+      <div>
         <Footer settings={store.settings} categories={topLevel(store.categories).filter((c) => (counts.get(c.id) ?? 0) > 0)} />
       </div>
       <BottomNav />

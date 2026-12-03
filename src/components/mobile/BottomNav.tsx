@@ -82,7 +82,7 @@ export function BottomNav() {
         createPortal(
           <div role="dialog" aria-modal="true" aria-label="Меню" hidden={!open} className="fixed inset-0 z-[72] md:hidden">
             <button type="button" aria-label="Затвори менюто" onClick={() => setOpen(false)} className="absolute inset-0 bg-black/60" />
-            <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-rise overflow-y-auto rounded-t-[18px] bg-cream px-4 pb-safe pt-3">
+            <div className="absolute inset-x-0 bottom-0 max-h-[85vh] animate-rise overflow-y-auto rounded-t-[8px] bg-cream px-4 pb-safe pt-3">
               <span aria-hidden className="mx-auto mb-4 block h-1 w-10 rounded-full bg-cream-line" />
               <div className="grid grid-cols-2 gap-3">
                 {more.map((m) => (

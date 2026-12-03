@@ -5,7 +5,7 @@ import type { Content } from "@/lib/types";
 export function BenefitCards({ benefits }: { benefits: Content["benefits"] }) {
   if (!benefits.length) return null;
   return (
-    <section aria-labelledby="zashto-h" className="mt-8 md:mt-12">
+    <section aria-labelledby="zashto-h" className="mt-6 md:mt-10">
       <div className="shell">
         <p className="eyebrow">Защо LoveZone</p>
         <h2 id="zashto-h" className="mt-2 text-[1.6rem] leading-tight md:text-display-l">
@@ -18,7 +18,7 @@ export function BenefitCards({ benefits }: { benefits: Content["benefits"] }) {
           <article key={b.title} className="line-card w-[78%] shrink-0 snap-start overflow-hidden md:w-auto">
             <div className="relative aspect-[16/10] bg-cream-deep">
               <FitImage src={b.image} alt={b.alt} sizes="(min-width: 768px) 33vw, 78vw" />
-              <span className="absolute left-3 top-3 rounded-full bg-cream/95 px-2.5 py-0.5 font-serif text-sm italic">0{i + 1}</span>
+              <span className="absolute left-3 top-3 rounded-[4px] bg-cream/95 px-2.5 py-0.5 font-serif text-sm italic">0{i + 1}</span>
             </div>
             <div className="p-4 md:p-5">
               <p className="eyebrow">{b.eyebrow}</p>

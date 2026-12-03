@@ -21,7 +21,7 @@ export function BottomSheetCart() {
       <button type="button" aria-label="Затвори" className="absolute inset-0 animate-fade bg-black/65" onClick={close} />
       <div
         ref={sheet}
-        className="absolute inset-x-0 bottom-0 flex max-h-[88vh] animate-rise flex-col rounded-t-[28px] transition-transform glass border-b-0"
+        className="absolute inset-x-0 bottom-0 flex max-h-[88vh] animate-rise flex-col rounded-t-[8px] transition-transform glass border-b-0"
         onTouchStart={(e) => (startY.current = e.touches[0].clientY)}
         onTouchMove={(e) => {
           if (startY.current === null || !sheet.current) return;
@@ -41,7 +41,7 @@ export function BottomSheetCart() {
         </div>
         <div className="flex items-center justify-between px-5 pb-3 pt-2">
           <p className="neon-text font-serif text-2xl font-bold">Вашата количка</p>
-          <button type="button" onClick={close} className="flex h-10 w-10 items-center justify-center rounded-full border border-wine/40 text-2xl leading-none text-ink-soft" aria-label="Затвори количката">×</button>
+          <button type="button" onClick={close} className="flex h-10 w-10 items-center justify-center rounded-lg border border-wine/40 text-2xl leading-none text-ink-soft" aria-label="Затвори количката">×</button>
         </div>
         <CartContents onClose={close} />
       </div>

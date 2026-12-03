@@ -7,7 +7,7 @@ type Props = { src: string; alt: string; sizes?: string; priority?: boolean; pla
 export function FitImage({ src, alt, sizes = "100vw", priority = false, plain = false, lazy = true, className = "" }: Props) {
   return (
     <>
-      <span aria-hidden className="absolute inset-0 bg-cream-deep" />
+      <span aria-hidden className="absolute inset-0 bg-black/10" />
       {plain ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt={alt} loading={lazy && !priority ? "lazy" : "eager"} decoding="async" className={`absolute inset-0 h-full w-full object-contain ${className}`} />

@@ -62,7 +62,7 @@ export default async function PostPage({ params }: Props) {
 
       {post.coverUrl && (
         <div className="shell mt-10">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-[22px] bg-cream-deep">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-[6px] bg-cream-deep">
             <FitImage plain priority lazy={false} src={post.coverUrl} alt={post.coverAlt || post.title} />
           </div>
         </div>
@@ -73,14 +73,14 @@ export default async function PostPage({ params }: Props) {
       </div>
 
       <aside aria-label="Към играта" className="shell mt-16 md:mt-24">
-        <div className="neon-panel grid overflow-hidden rounded-[28px] text-snow md:grid-cols-[1fr_auto] md:items-center">
+        <div className="neon-panel grid overflow-hidden text-snow md:grid-cols-[1fr_auto] md:items-center">
           <div className="p-7 md:p-12">
             <p className="eyebrow text-gold-soft">LoveZone</p>
             <h2 className="mt-3 text-[1.8rem] leading-tight md:text-[2.4rem]">{product.name} — играта за вечер само за двама</h2>
             <SelectedPrice className="mt-4 font-serif text-2xl" />
           </div>
           <div className="px-7 pb-7 md:p-12">
-            <AddToCartButton className="h-14 w-full !bg-white !bg-none text-[15px] !text-[#6d0c2a] !animate-none md:w-auto md:px-10" />
+            <AddToCartButton className="h-14 w-full text-[15px] md:w-auto md:px-10" />
             <Link href="/produkt" className="mt-4 block text-center text-[13px] text-snow/80 underline">Какво включва кутията</Link>
           </div>
         </div>

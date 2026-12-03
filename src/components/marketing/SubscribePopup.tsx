@@ -105,8 +105,8 @@ export function SubscribePopup({ version }: { version: string }) {
   return (
     <div className="fixed inset-0 z-[75] flex items-end justify-center p-3 md:items-center md:p-6" role="dialog" aria-modal="true" aria-labelledby="sub-h">
       <button type="button" aria-label="Затвори" className="absolute inset-0 animate-fade bg-black/70" onClick={close} />
-      <div className="glass relative w-full max-w-[460px] animate-rise rounded-[28px] p-6 pb-7 md:p-9">
-        <button type="button" onClick={close} aria-label="Затвори" className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-wine/40 text-2xl leading-none text-ink-soft transition-all hover:border-wine hover:text-ink">×</button>
+      <div className="glass relative w-full max-w-[460px] animate-rise rounded-[6px] p-6 pb-7 md:p-9">
+        <button type="button" onClick={close} aria-label="Затвори" className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg border border-wine/40 text-2xl leading-none text-ink-soft transition-all hover:border-wine hover:text-ink">×</button>
         <p className="eyebrow">Само за абонати</p>
         <p className="neon-text mt-3 font-serif text-6xl font-bold leading-none">−{SUB_DISCOUNT_PERCENT}%</p>
         <h2 id="sub-h" className="mt-4 text-[1.55rem] leading-tight">за вашата първа вечер</h2>

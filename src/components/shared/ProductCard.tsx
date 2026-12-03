@@ -17,7 +17,7 @@ export function ProductCard({ entry, flagshipSlug, priority = false }: { entry: 
       <span className="relative block aspect-square w-full overflow-hidden">
         {product.images[0] && <FitImage src={product.images[0].src} alt={product.images[0].alt} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw" priority={priority} className="transition-transform duration-500 group-hover:scale-[1.03]" />}
         {(out || badge) && (
-          <span className="absolute left-3 top-3 rounded-full bg-gradient-to-r from-wine to-gold px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a0614]">{out ? "Изчерпано" : badge}</span>
+          <span className="absolute left-3 top-3 rounded-[4px] bg-gold px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#03212b] shadow-[0_0_12px_rgb(31_216_255/.6)]">{out ? "Изчерпано" : badge}</span>
         )}
       </span>
       <span className="flex flex-1 flex-col gap-1 p-3.5">

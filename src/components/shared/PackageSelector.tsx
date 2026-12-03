@@ -12,15 +12,15 @@ export function PackageSelector({ name, compact = false }: { name: string; compa
   return (
     <fieldset>
       <legend className="eyebrow mb-3">Изберете пакет</legend>
-      <div className="space-y-2.5">
+      <div className="space-y-2">
         {offers.map((p) => {
           const active = p.code === current.code;
           return (
             <label
               key={p.code}
-              className={`relative flex cursor-pointer items-start gap-4 rounded-soft border bg-cream-deep/60 transition-all duration-300 ease-calm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine ${
-                compact ? "px-4 py-3.5" : "px-5 py-4"
-              } ${active ? "border-wine bg-cream-deep" : "border-cream-line hover:border-ink/30"}`}
+              className={`relative flex cursor-pointer items-start gap-4 rounded-soft border transition-all duration-300 ease-calm has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-wine ${
+                compact ? "px-3.5 py-2.5" : "px-4 py-3"
+              } ${active ? "border-wine bg-wine/15 shadow-[0_0_20px_rgb(255_61_143/.45)]" : "border-white/25 bg-black/25 hover:border-gold/70"}`}
             >
               <input
                 type="radio"
@@ -33,12 +33,12 @@ export function PackageSelector({ name, compact = false }: { name: string; compa
                 }}
                 className="sr-only"
               />
-              <span aria-hidden className={`mt-1 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border transition-colors ${active ? "border-wine" : "border-ink/30"}`}>
+              <span aria-hidden className={`mt-1 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border transition-colors ${active ? "border-wine" : "border-white/50"}`}>
                 <span className={`h-2 w-2 rounded-full bg-wine transition-transform duration-300 ease-calm ${active ? "scale-100" : "scale-0"}`} />
               </span>
               <span className="flex-1">
                 <span className="flex items-baseline justify-between gap-3">
-                  <span className="font-serif text-[21px] leading-tight">{p.title}</span>
+                  <span className="font-serif text-[18px] leading-tight">{p.title}</span>
                   <span className="shrink-0 text-right">
                     {p.compareAtMinor && <s className="mr-2 text-xs text-ink-mute" aria-label={`Предишна цена ${formatMoney(p.compareAtMinor)}`}>{formatMoney(p.compareAtMinor)}</s>}
                     <span className="font-medium tabular-nums">{formatMoney(p.priceMinor)}</span>
@@ -52,7 +52,7 @@ export function PackageSelector({ name, compact = false }: { name: string; compa
                   </span>
                 </span>
               </span>
-              {p.badge && <span className="absolute -top-2 right-4 rounded-full bg-gradient-to-r from-wine to-gold px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#2a0614]">{p.badge}</span>}
+              {p.badge && <span className="absolute -top-2 right-4 rounded-[4px] bg-gold px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#03212b] shadow-[0_0_12px_rgb(31_216_255/.6)]">{p.badge}</span>}
             </label>
           );
         })}

@@ -26,7 +26,7 @@ export function Choice<T extends string>({
           return (
             <label
               key={o.value}
-              className={`relative flex min-h-[48px] cursor-pointer items-center gap-3 rounded-soft border bg-cream-deep px-3.5 py-2.5 transition-all duration-200 ${
+              className={`relative flex min-h-[48px] cursor-pointer items-center gap-3 rounded-soft border bg-black/25 px-3.5 py-2.5 transition-all duration-200 ${
                 active ? "border-wine" : "border-cream-line hover:border-ink/30"
               }`}
             >

@@ -230,7 +230,7 @@ function CheckoutInner() {
 
   return (
     <form onSubmit={submit} noValidate className="shell pb-8 pt-4 md:grid md:grid-cols-[1fr_360px] md:items-start md:gap-10 md:pt-8 lg:grid-cols-[1fr_400px] [&_.field]:h-11">
-      <div className="-mx-5 mb-4 border-b border-cream-line bg-cream-deep px-5 md:hidden">
+      <div className="-mx-5 mb-4 border-b border-cream-line bg-black/25 px-5 md:hidden">
         <button type="button" onClick={() => setSummaryOpen((v) => !v)} className="flex w-full items-center justify-between py-4 text-sm" aria-expanded={summaryOpen} aria-controls="m-summary">
           <span className="text-wine underline decoration-gold underline-offset-4">{summaryOpen ? "Скрий" : "Покажи"} поръчката</span>
           <span className="font-serif text-xl tabular-nums">{formatMoney(q.totalMinor)}</span>
@@ -248,7 +248,7 @@ function CheckoutInner() {
         <p className="mt-1 text-sm text-ink-soft">Една стъпка — без регистрация.</p>
 
         {cancelToken && (
-          <div className="mt-4 border-l-2 border-gold bg-cream-deep px-4 py-3 text-sm">
+          <div className="mt-4 border-l-2 border-gold bg-black/25 px-4 py-3 text-sm">
             Плащането с карта не беше завършено. <button type="button" onClick={retryPayment} className="link">Опитай плащането отново</button> или направете нова поръчка.
           </div>
         )}
@@ -393,7 +393,7 @@ function CheckoutInner() {
       </div>
 
       <aside className="hidden md:block">
-        <div className="sticky top-6 bg-cream-deep p-5">
+        <div className="sticky top-6 glass rounded-soft p-5">
           <h2 className="font-serif text-xl">Вашата поръчка</h2>
           <div className="mt-1"><SummaryLines lines={lines} onQty={setQty} /></div>
           <SummaryTotals t={q} promoLabel={promo?.label} />

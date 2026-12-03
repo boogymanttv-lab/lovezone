@@ -7,7 +7,7 @@ export function HomeShop({ store }: { store: StoreData }) {
   const others = store.catalog.filter((c) => c.product.id !== store.product.id).slice(0, 4);
   if (!others.length) return null;
   return (
-    <section className="shell mt-10 md:mt-14" aria-labelledby="magazin-h">
+    <section className="shell mt-8 md:mt-10" aria-labelledby="magazin-h">
       <div className="flex items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Продукти</p>

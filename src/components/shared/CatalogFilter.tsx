@@ -103,7 +103,7 @@ export function CatalogFilter({ items, categories, descendants, initial = [], em
       {open && (
         <div className="fixed inset-0 z-[70] md:hidden" role="dialog" aria-modal="true" aria-label="Филтри">
           <button type="button" aria-label="Затвори" className="absolute inset-0 bg-black/70" onClick={() => setOpen(false)} />
-          <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-[24px] border-t border-wine/40 bg-cream p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <div className="absolute inset-x-0 bottom-0 max-h-[80vh] overflow-y-auto rounded-t-[8px] border-t border-wine/40 bg-cream p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <div className="flex items-center justify-between px-2 pb-2">
               <p className="font-serif text-xl">Категории</p>
               {clear}

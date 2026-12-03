@@ -21,10 +21,9 @@ export async function Logo({ className = "", scale = 1, priority = false }: { cl
     );
   }
   return (
-    <Link href="/" aria-label="LoveZone — начало" className={`group inline-flex items-baseline font-serif leading-none ${className}`}>
-      <span className="text-wine">Love</span>
-      <span className="italic text-ink transition-colors group-hover:text-wine">Zone</span>
-      <span aria-hidden className="ml-1 inline-block h-1.5 w-1.5 translate-y-[-0.2em] rounded-full bg-gold" />
+    <Link href="/" aria-label="LoveZone — начало" className={`group inline-flex flex-col font-sans font-extrabold uppercase leading-[0.86] tracking-[0.02em] ${className}`}>
+      <span className="text-[0.64em] text-[#ff4f9f] [text-shadow:0_0_14px_rgb(255_61_143/.7)]">Love</span>
+      <span className="text-[0.64em] text-[#27dcff] [text-shadow:0_0_14px_rgb(31_216_255/.7)]">Zone</span>
     </Link>
   );
 }
