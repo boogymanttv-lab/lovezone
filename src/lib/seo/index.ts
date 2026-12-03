@@ -35,7 +35,7 @@ export async function buildMeta(input: MetaInput): Promise<Metadata> {
   const o = overrides.get(input.path);
   const title = o?.title || input.title;
   const description = o?.description || input.description;
-  const image = o?.og_image || input.image || "/images/og.jpg";
+  const image = o?.og_image || input.image || "/og.png";
   const noindex = input.noindex || o?.noindex || store.settings.store.mode !== "live";
   const url = new URL(input.path, siteUrl()).toString();
   return {

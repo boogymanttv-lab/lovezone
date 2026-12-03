@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
     remotePatterns: [{ protocol: "https", hostname: "*.supabase.co", pathname: "/storage/v1/object/public/**" }],
   },
   poweredByHeader: false,
+  // Шрифтовете за снимката за споделяне (/og.png) се четат от диска — включваме ги в пакета за Vercel
+  outputFileTracingIncludes: { "/og.png": ["./assets/og/**"] },
   async redirects() {
     return shopifyRedirects;
   },
