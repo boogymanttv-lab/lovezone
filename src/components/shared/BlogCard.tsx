@@ -7,7 +7,7 @@ import { readingMinutes } from "@/lib/blog/slug";
 export function BlogCard({ post, priority = false, heading: H = "h3" }: { post: Post; priority?: boolean; heading?: "h2" | "h3" }) {
   return (
     <article className="neon-card group overflow-hidden">
-      <Link href={`/blog/${post.slug}`} className="flex items-stretch gap-3 md:block">
+      <Link href={`/blog/${post.slug}`} prefetch={false} className="flex items-stretch gap-3 md:block">
         <div className="relative aspect-[4/3] w-28 shrink-0 overflow-hidden bg-cream-deep sm:w-36 md:aspect-[16/9] md:w-full">
           {post.coverUrl ? (
             <FitImage plain src={post.coverUrl} alt={post.coverAlt || post.title} lazy={!priority} priority={priority} className="transition-transform duration-700 group-hover:scale-[1.03]" />

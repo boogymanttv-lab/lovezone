@@ -44,7 +44,7 @@ export function LatestPosts({ posts }: { posts: Post[] }) {
           <div key={p.id} className="contents">
             {i > 0 && <Chevron />}
             <article className="flex-1">
-              <Link href={`/blog/${p.slug}`} className="block rounded-[26px] bg-white/[.09] px-5 py-5 shadow-[0_12px_30px_rgb(0_0_0/.3)] transition-colors hover:bg-white/[.13] md:min-h-[170px] md:px-6 md:py-6">
+              <Link href={`/blog/${p.slug}`} prefetch={false} className="block rounded-[26px] bg-white/[.09] px-5 py-5 shadow-[0_12px_30px_rgb(0_0_0/.3)] transition-colors hover:bg-white/[.13] md:min-h-[170px] md:px-6 md:py-6">
                 <h3 className="line-clamp-2 text-[15px] font-bold leading-snug md:text-[16px]">{p.title}</h3>
                 {p.excerpt && <p className="mt-2 line-clamp-3 text-[12.5px] leading-[1.4] text-ink-soft md:text-[13px]">{p.excerpt}</p>}
                 <span className="mt-3 inline-block text-[11.5px] underline underline-offset-4">Прочети статията</span>
