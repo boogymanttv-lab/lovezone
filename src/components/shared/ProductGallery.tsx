@@ -33,9 +33,9 @@ export function ProductGallery({ video, images }: { video?: { src: string; poste
   };
 
   return (
-    <div className="md:grid md:grid-cols-[76px_1fr] md:gap-4">
+    <div className="md:grid md:grid-cols-[60px_1fr] md:gap-3">
       {/* Миниатюри (десктоп) */}
-      <div className="hidden flex-col gap-3 md:flex" role="tablist" aria-label="Снимки на продукта">
+      <div className="hidden flex-col gap-2 md:flex" role="tablist" aria-label="Снимки на продукта">
         {slides.map((s, i) => (
           <button
             key={s.src}
@@ -58,7 +58,7 @@ export function ProductGallery({ video, images }: { video?: { src: string; poste
       <div className="relative">
         <div ref={track} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain" aria-roledescription="галерия">
           {slides.map((s, i) => (
-            <div key={s.src} data-i={i} className="relative aspect-[5/4] w-full shrink-0 snap-center overflow-hidden rounded-[6px] bg-black/10 md:aspect-auto md:h-[min(54vh,480px)]">
+            <div key={s.src} data-i={i} className="relative aspect-[5/4] w-full shrink-0 snap-center overflow-hidden rounded-[6px] bg-black/10 md:aspect-auto md:h-[min(46vh,400px)]">
               {s.kind === "image" ? (
                 <FitImage src={s.src} alt={s.alt} priority={i === 0} sizes="(min-width: 768px) 50vw, 100vw" />
               ) : (

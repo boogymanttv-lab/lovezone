@@ -9,7 +9,7 @@ export function SplitHero({ store }: { store: StoreData }) {
   const { product } = store;
   const shipping = store.settings.shipping;
   return (
-    <section id="produkt" aria-label={product.name} className="md:shell md:grid md:grid-cols-[55fr_45fr] md:gap-10 md:pt-6 lg:gap-12">
+    <section id="produkt" aria-label={product.name} className="md:shell md:grid md:grid-cols-[46fr_54fr] md:gap-8 md:pt-4 lg:gap-10">
       <ProductGallery video={product.video} />
       <div>
         <div className="px-5 pt-6 md:sticky md:top-[96px] md:px-0 md:pt-0">
