@@ -74,7 +74,18 @@ export async function adminFromRequest(permission?: Permission) {
   return u;
 }
 
+// За тези профили в историята никога не се записва IP адрес.
+export const NO_IP_ACCOUNTS = ["wellecfx@gmail.com"];
+export function withoutIp(v: unknown): unknown {
+  if (v && typeof v === "object" && !Array.isArray(v) && "ip" in (v as object)) {
+    const { ip: _ip, ...rest } = v as Record<string, unknown>;
+    return Object.keys(rest).length ? rest : null;
+  }
+  return v;
+}
+
 export async function auditLog(u: Pick<AdminUser, "id" | "email">, action: string, entity: string, entityId: string | null, before: unknown, after: unknown) {
+  if (NO_IP_ACCOUNTS.includes(String(u.email).toLowerCase())) { before = withoutIp(before); after = withoutIp(after); }
   const db = sql();
   await db`insert into audit_logs (actor_id, actor_email, action, entity, entity_id, before, after)
     values (${u.id}, ${u.email}, ${action}, ${entity}, ${entityId}, ${before === undefined ? null : db.json(before as never)}, ${after === undefined ? null : db.json(after as never)})`;
