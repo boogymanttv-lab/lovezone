@@ -23,6 +23,13 @@ export const shopifyRedirects: Redirect[] = [
   { source: "/policies/privacy-policy", destination: "/poveritelnost", permanent: true },
   { source: "/policies/contact-information", destination: "/kontakti", permanent: true },
   { source: "/account/:path*", destination: "/prosledi-porachka", permanent: true },
+  // Англоезична версия, търсачка и блог-емисия на Shopify; адрес „магазин“, изписан на кирилица
+  { source: "/en/cart", destination: "/porachka", permanent: true },
+  { source: "/en", destination: "/", permanent: true },
+  { source: "/en/:path*", destination: "/", permanent: true },
+  { source: "/search", destination: "/magazin", permanent: true },
+  { source: "/blogs/:path*", destination: "/blog", permanent: true },
+  { source: "/%D0%BC%D0%B0%D0%B3%D0%B0%D0%B7%D0%B8%D0%BD", destination: "/magazin", permanent: true },
   // НЕ пренасочваме всичко неизвестно към началната страница (soft-404). Добавете точни адреси
   // от експорта на Shopify / Google Search Console — по един ред за всеки реален стар URL.
 ];
