@@ -2,7 +2,8 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/auth/session";
 import { can, roleLabel, type Permission } from "@/lib/auth/permissions";
 import { logout } from "@/lib/admin/auth-actions";
-import { AdminNav } from "@/components/admin/AdminNav";
+import { AdminNav, AdminMobileBar } from "@/components/admin/AdminNav";
+import { Logo } from "@/components/shared/Logo";
 
 type Item = { href: string; label: string; perm: Permission };
 const groups: { title?: string; items: Item[] }[] = [
@@ -53,13 +54,24 @@ export default async function PanelLayout({ children }: { children: React.ReactN
     .filter((g) => g.items.length);
   return (
     <div className="md:grid md:min-h-screen md:grid-cols-[272px_minmax(0,1fr)]">
-      <aside className="border-b border-cream-line bg-cream-deep md:sticky md:top-0 md:h-screen md:overflow-y-auto md:border-b-0 md:border-r">
-        <div className="flex items-center justify-between px-5 py-5 md:block">
-          <Link href="/admin" className="font-serif text-2xl"><span className="text-wine">Love</span><i>Zone</i> <span className="align-middle text-[10px] uppercase tracking-[0.2em] text-ink-mute">admin</span></Link>
-          <Link href="/" target="_blank" className="text-xs text-ink-mute underline md:mt-1 md:block">Към сайта ↗</Link>
+      {/* Телефон: горна лента с логото */}
+      <header className="sticky top-0 z-40 flex items-center justify-between border-b border-cream-line bg-black/95 px-4 py-3 backdrop-blur md:hidden">
+        <div className="flex items-center gap-2.5 text-[26px]">
+          <Logo href="/admin" scale={0.7} />
+          <span className="rounded-full border border-cream-line px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.18em] text-ink-mute">admin</span>
+        </div>
+        <Link href="/" target="_blank" className="btn-ghost h-9 px-4 text-xs">Към сайта ↗</Link>
+      </header>
+      <aside className="hidden border-cream-line bg-black md:sticky md:top-0 md:block md:h-screen md:overflow-y-auto md:border-r">
+        <div className="px-5 py-6">
+          <div className="flex items-center gap-3 text-[34px]">
+            <Logo href="/admin" />
+            <span className="rounded-full border border-cream-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-ink-mute">admin</span>
+          </div>
+          <Link href="/" target="_blank" className="mt-3 block text-xs text-ink-mute underline">Към сайта ↗</Link>
         </div>
         <AdminNav groups={navGroups} />
-        <div className="hidden border-t border-cream-line px-5 py-4 text-xs text-ink-mute md:block">
+        <div className="border-t border-cream-line px-5 py-4 text-xs text-ink-mute">
           <p className="font-medium text-ink">{u.name}</p>
           <p>{roleLabel[u.role]}</p>
           <div className="mt-3 flex gap-3">
@@ -68,7 +80,8 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </div>
         </div>
       </aside>
-      <main className="min-w-0 px-4 py-8 md:px-10">{children}</main>
+      <main className="min-w-0 px-4 pb-28 pt-6 md:px-10 md:py-8">{children}</main>
+      <AdminMobileBar groups={navGroups} name={u.name} role={roleLabel[u.role]} logoutAction={logout} />
     </div>
   );
 }

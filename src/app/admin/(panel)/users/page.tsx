@@ -85,10 +85,10 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
           <tr key={x.id as string}>
             <td className={td}>{x.name as string}<span className="block text-xs text-ink-mute">{x.email as string}</span></td>
             <td className={td}>
-              <form action={updateUser} className="flex gap-2">
+              <form action={updateUser} className="flex items-center gap-2 max-md:justify-end">
                 <input type="hidden" name="id" value={x.id as string} /><input type="hidden" name="op" value="role" />
                 <select name="role" defaultValue={x.role as string} className="h-8 rounded-soft border border-cream-line px-2 text-xs">{ROLES.map((r) => <option key={r} value={r}>{roleLabel[r]}</option>)}</select>
-                <button className="text-xs underline">OK</button>
+                <button className="shrink-0 text-xs underline">ОК</button>
               </form>
             </td>
             <td className={td}>{x.totp_enabled ? <Badge tone="green">Вкл.</Badge> : <Badge>Изкл.</Badge>}</td>

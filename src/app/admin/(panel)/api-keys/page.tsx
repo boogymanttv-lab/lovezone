@@ -39,7 +39,7 @@ export default async function ApiKeysPage({ searchParams }: { searchParams: Prom
                         autoComplete="new-password"
                         spellCheck={false}
                         placeholder={s.set ? s.preview : k.placeholder ?? "Поставете стойността тук"}
-                        className="w-full rounded-soft border border-cream-line bg-white px-3 py-2 text-sm"
+                        className="w-full rounded-soft border border-cream-line bg-cream px-3 py-2 text-sm"
                       />
                       {s.source === "panel" && <Btn name="del" value={k.name} variant="ghost" formNoValidate>Изтрий</Btn>}
                     </div>

@@ -34,12 +34,12 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       <nav aria-label="Продукти" className="mb-6 flex flex-wrap items-center gap-2">
         {all.map((x) => (
           <Link key={x.id as string} href={`/admin/products?p=${x.id}`} aria-current={x.id === p.id ? "page" : undefined}
-            className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm ${x.id === p.id ? "border-wine bg-wine text-cream" : "border-cream-line bg-white text-ink-soft hover:border-wine/50"}`}>
+            className={`inline-flex h-9 items-center gap-2 rounded-full border px-4 text-sm ${x.id === p.id ? "border-wine bg-wine text-white" : "border-cream-line bg-cream-deep text-ink-soft hover:border-wine/50"}`}>
             {x.name as string}{!x.active && <Badge>чернова</Badge>}
           </Link>
         ))}
         {catalog && (
-          <form action={createProduct} className="ml-auto flex items-end gap-2">
+          <form action={createProduct} className="flex w-full items-end gap-2 sm:ml-auto sm:w-auto [&>label]:min-w-0 [&>label]:flex-1">
             <Input label="Нов продукт" name="name" placeholder="Име на продукта" required />
             <Btn variant="ghost">Добави</Btn>
           </form>

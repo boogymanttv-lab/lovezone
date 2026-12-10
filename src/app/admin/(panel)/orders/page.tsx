@@ -38,7 +38,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   return (
     <>
       <PageHead title="Поръчки" sub={`${total} резултата`} actions={can(u.role, "orders.export") && <a href={`/api/admin/orders/export${qs({})}`} className="btn-ghost h-10 px-4 text-sm">Експорт CSV</a>} />
-      <form className="mb-5 grid gap-2 rounded-soft border border-cream-line bg-white p-3 sm:grid-cols-3 lg:grid-cols-7">
+      <form className="mb-5 grid gap-2 rounded-soft border border-cream-line bg-cream-deep p-3 sm:grid-cols-3 lg:grid-cols-7">
         <input name="q" defaultValue={sp.q} placeholder="Номер, име, телефон, имейл" className="h-10 rounded-soft border border-cream-line px-3 text-sm lg:col-span-2" />
         <select name="status" defaultValue={sp.status} className="h-10 rounded-soft border border-cream-line px-2 text-sm">
           <option value="">Всички статуси</option>

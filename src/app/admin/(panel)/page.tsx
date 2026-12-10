@@ -35,7 +35,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
 
   return (
     <>
-      <PageHead title="Табло" sub={`Последните ${days} дни`} actions={[7, 30, 90].map((d) => <Link key={d} href={`/admin?d=${d}`} className={`btn h-9 px-3 text-xs ${d === days ? "bg-ink text-cream" : "border border-cream-line bg-white"}`}>{d} дни</Link>)} />
+      <PageHead title="Табло" sub={`Последните ${days} дни`} actions={[7, 30, 90].map((d) => <Link key={d} href={`/admin?d=${d}`} className={`btn h-9 px-3 text-xs ${d === days ? "bg-ink text-cream" : "border border-cream-line bg-cream-deep"}`}>{d} дни</Link>)} />
       <Flash err={sp.forbidden ? "Нямате права за тази страница." : undefined} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[
@@ -47,9 +47,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           ["Доставени", String(totals.delivered)],
           ["Отказани/върнати", String(totals.cancelled)],
         ].map(([k, v]) => (
-          <div key={k} className="rounded-soft border border-cream-line bg-white p-4">
+          <div key={k} className="rounded-soft border border-cream-line bg-cream-deep p-4">
             <p className="text-[11px] uppercase tracking-[0.12em] text-ink-mute">{k}</p>
-            <p className="mt-1 font-serif text-3xl tabular-nums">{v}</p>
+            <p className="mt-1 font-serif text-2xl font-bold tabular-nums md:text-3xl">{v}</p>
           </div>
         ))}
       </div>

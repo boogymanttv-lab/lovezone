@@ -1,3 +1,4 @@
+import { Logo } from "@/components/shared/Logo";
 import { redirect } from "next/navigation";
 import { hasDb, sql } from "@/lib/db/client";
 import { currentAdmin } from "@/lib/auth/session";
@@ -53,8 +54,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
 function Shell({ title = "Админ панел", children }: { title?: string; children: React.ReactNode }) {
   return (
     <main className="flex min-h-screen items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-soft border border-cream-line bg-white p-8">
-        <p className="font-serif text-3xl"><span className="text-wine">Love</span><i>Zone</i></p>
+      <div className="w-full max-w-sm rounded-[24px] border border-cream-line bg-cream-deep p-6 sm:p-8">
+        <div className="text-[34px]"><Logo href="/admin" /></div>
         <h1 className="mb-6 mt-1 text-xs uppercase tracking-[0.2em] text-ink-mute">{title}</h1>
         {children}
       </div>

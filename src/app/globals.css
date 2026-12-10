@@ -21,16 +21,6 @@
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Светла тема — само за админ панела */
-.theme-light {
-  --c-cream: 250 248 245; --c-cream-deep: 243 238 231; --c-cream-line: 232 224 212;
-  --c-ink: 26 24 23; --c-ink-soft: 74 69 66; --c-ink-mute: 106 99 93;
-  --c-wine: 122 28 50; --c-wine-dark: 94 20 38; --c-wine-light: 244 231 234;
-  --c-gold: 197 160 101; --c-gold-dark: 138 106 43; --c-gold-soft: 230 213 181;
-  --c-snow: 250 248 245;
-  --r-soft: 3px;
-}
-
 @layer base {
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 88px; background-color: #000; }
   body { @apply bg-cream text-ink font-sans antialiased; text-rendering: optimizeLegibility; min-height: 100vh; }
@@ -87,17 +77,6 @@
   .pb-safe { padding-bottom: max(env(safe-area-inset-bottom), 0px); }
 }
 
-/* Админ панел — светъл, без промени */
-.theme-light .btn { border-radius: 3px; }
-.theme-light .btn-primary { @apply bg-wine text-snow; background-image: none; box-shadow: none; }
-.theme-light .btn-primary:hover:not(:disabled) { @apply bg-wine-dark; transform: none; }
-.theme-light .btn-ghost { @apply bg-transparent border-ink/20; }
-.theme-light .btn-ghost:hover:not(:disabled) { @apply border-ink bg-transparent; }
-.theme-light .btn-secondary { background: rgb(var(--c-wine) / .06); border-color: rgb(var(--c-wine) / .6); }
-.theme-light .btn-secondary:hover:not(:disabled) { background: rgb(var(--c-wine) / .14); }
-.theme-light .field { @apply rounded-[3px] bg-white border-cream-line focus:border-wine; }
-.theme-light .eyebrow { @apply uppercase tracking-[0.22em] text-eyebrow font-normal; }
-
 /* Плавно отваряне на <details> */
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
@@ -115,5 +94,26 @@ details[open] .lz-plus { transform: rotate(45deg); }
 /* малък текст в акцентния цвят — по-светъл нюанс за четимост на черния фон */
 html .text-wine { color: #e0598c; }
 #main h1 .text-wine, #main h2 .text-wine { color: var(--pink-text); }
-html .theme-light .text-wine, html .theme-light .eyebrow { color: rgb(var(--c-wine)); }
-html .theme-light .btn-secondary { color: rgb(var(--c-wine)); }
+
+/* Админ панел — същата тъмна тема като сайта */
+.theme-admin { color-scheme: dark; }
+.theme-admin .eyebrow { @apply text-gold; }
+.theme-admin .grid > * { min-width: 0; }
+.theme-admin input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.theme-admin select, .theme-admin textarea { background-color: #000; color: rgb(var(--c-ink)); }
+.theme-admin input:focus, .theme-admin select:focus, .theme-admin textarea:focus { border-color: rgb(var(--c-wine)); outline: none; }
+@media (max-width: 767px) {
+  .lz-table { border: 0; background: transparent; }
+  .lz-table table, .lz-table tbody, .lz-table tr, .lz-table td { display: block; width: 100%; }
+  .lz-table thead { display: none; }
+  .lz-table tbody { display: grid; gap: 10px; }
+  .lz-table tr { border: 1px solid rgb(var(--c-cream-line)); background: rgb(var(--c-cream-deep)); border-radius: 16px; padding: 10px 14px; }
+  .lz-table td { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); column-gap: 14px; padding: 5px 0 !important; text-align: right; max-width: none !important; min-width: 0; overflow-wrap: anywhere; }
+  .lz-table td > * { grid-column: 2; }
+  .lz-table td::before { content: attr(data-label); grid-column: 1; grid-row: 1; text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: rgb(var(--c-ink-mute)); padding-top: 2px; }
+  .lz-table td:empty { display: none; }
+  .lz-table td[data-label=""]::before { display: none; }
+}
+@media (min-width: 768px) {
+  .lz-table td > a:only-child, .lz-table td:last-child { white-space: nowrap; }
+}

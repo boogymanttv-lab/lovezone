@@ -71,7 +71,7 @@ export default async function IntegrationsPage({ searchParams }: { searchParams:
       <Flash ok={sp.ok} err={sp.err} />
       <div className="mb-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {groups.map((g) => (
-          <section key={g.title} className="rounded-soft border border-cream-line bg-white p-4">
+          <section key={g.title} className="rounded-soft border border-cream-line bg-cream-deep p-4">
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-ink-mute">{g.title}</h2>
             <ul className="space-y-2">
               {g.items.map(([k, ok]) => (

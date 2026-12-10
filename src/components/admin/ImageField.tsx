@@ -83,7 +83,7 @@ export function ImageField({ name, label, defaultValue = "", hint, onValue }: { 
           ) : (
             <svg aria-hidden viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="1.5" /><path d="m21 16-5-5-8 8" /></svg>
           )}
-          {busy && <span className="absolute inset-0 grid place-items-center bg-white/80 text-[11px] font-medium text-wine">Качване…</span>}
+          {busy && <span className="absolute inset-0 grid place-items-center bg-black/70 text-[11px] font-medium text-wine">Качване…</span>}
         </div>
         <div className="min-w-0 flex-1 space-y-2">
           <p className="text-xs text-ink-soft">
@@ -101,7 +101,7 @@ export function ImageField({ name, label, defaultValue = "", hint, onValue }: { 
             }}
             onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); takeText(draft); } }}
             onBlur={() => draft && takeText(draft)}
-            className="h-9 w-full rounded-soft border border-cream-line bg-white px-3 text-sm focus:border-wine focus:outline-none"
+            className="h-9 w-full rounded-soft border border-cream-line bg-cream px-3 text-sm focus:border-wine focus:outline-none"
           />
           {url && (
             <p className="flex items-center gap-3 text-[11px] text-ink-mute">
@@ -156,7 +156,7 @@ export function GalleryField({ name, label, defaultValue, hint }: { name: string
       <input type="hidden" name={name} value={value} />
       <ul className="space-y-2">
         {items.map((it, i) => (
-          <li key={i} className="flex items-center gap-3 rounded-soft border border-cream-line bg-white p-2">
+          <li key={i} className="flex items-center gap-3 rounded-soft border border-cream-line bg-cream-deep p-2">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={it.src} alt="" className="h-16 w-16 shrink-0 rounded-soft bg-cream-deep object-contain" />
             <div className="min-w-0 flex-1">
@@ -208,7 +208,7 @@ export function GalleryField({ name, label, defaultValue, hint }: { name: string
             if (/^https?:\/\//i.test(t.trim())) { e.preventDefault(); takeLinks(t); setDraft(""); }
           }}
           onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); takeLinks(draft); setDraft(""); } }}
-          className="mt-3 h-9 w-full max-w-md rounded-soft border border-cream-line bg-white px-3 text-sm focus:border-wine focus:outline-none"
+          className="mt-3 h-9 w-full max-w-md rounded-soft border border-cream-line bg-cream px-3 text-sm focus:border-wine focus:outline-none"
         />
         <input ref={fileRef} type="file" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml,.svg" className="hidden" onChange={(e) => { const f = Array.from(e.target.files ?? []); e.target.value = ""; if (f.length) void add(f); }} />
       </div>
